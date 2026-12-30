@@ -1,0 +1,19 @@
+.har-date-calendar {
+  > .clock {
+    > .header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 auto;
+      min-height: var(--space-60);
+      padding: 0 var(--space-8);
+      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+      color: var(--color-text-primary);
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-20);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+  }
+}

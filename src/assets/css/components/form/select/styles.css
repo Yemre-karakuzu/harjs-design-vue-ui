@@ -1,0 +1,369 @@
+@import url("./color.css");
+@import url("./options.css");
+@import url("./radius.css");
+@import url("./size.css");
+
+.har-select-wrapper {
+  position: relative;
+  width: 100%;
+  user-select: none;
+
+  /* Standard Select: etiket üstte sabit, alanla arasında 4px. */
+  &.has-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    > .har-input-label {
+      color: var(--color-text-primary);
+      font-family: var(--font-family-interface);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      letter-spacing: var(--letter-spacing-minus-1);
+
+      > .required {
+        color: var(--color-text-danger);
+      }
+    }
+
+    /* Etiket üstte durduğu için yüzen yer tutucu kullanılmaz. */
+    .placeholder.visible {
+      display: none;
+    }
+
+    /* Tekli seçimde etiket Input içinde çizilir; oklar etiketin altındaki alana hizalanır. */
+    > .har-select > .single > .actions {
+      top: calc(var(--line-height-20) + var(--space-4));
+    }
+  }
+
+  > .har-select {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: relative;
+    width: 100%;
+
+    /* Figma Select: temizle ve aç/kapa ikonları alanın içinde, ayrı kutu olmadan durur. */
+    > .single {
+      position: relative;
+      width: 100%;
+
+      .har-input > .input > input {
+        padding-right: calc(var(--space-16) + var(--space-24) * 2 + var(--space-4));
+        cursor: pointer;
+
+        /* Disabled alan açılmaz; imleç de bunu gösterir. */
+        &:disabled {
+          cursor: not-allowed;
+        }
+      }
+
+      > .actions {
+        position: absolute;
+        top: 0;
+        right: var(--space-16);
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        height: var(--space-52);
+        pointer-events: none;
+
+        > .clear {
+          pointer-events: auto;
+        }
+      }
+
+      &:has(.har-input-wrapper.size-xs) > .actions {
+        right: var(--space-8);
+        height: var(--space-32);
+      }
+
+      &:has(.har-input-wrapper.size-sm) > .actions {
+        right: var(--space-12);
+        height: var(--space-40);
+      }
+
+      &:has(.har-input-wrapper.size-lg) > .actions {
+        right: var(--space-16);
+        height: var(--space-60);
+      }
+
+      &:has(.har-input-wrapper.size-xl) > .actions {
+        right: var(--space-20);
+        height: var(--space-68);
+      }
+
+      &:has(.har-input-wrapper.size-2xl) > .actions {
+        right: var(--space-20);
+        height: var(--space-72);
+      }
+    }
+
+    :is(.single > .actions, .wrapper > .selections) {
+      > .clear {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: var(--space-24);
+        height: var(--space-24);
+        padding: 0;
+        border: none;
+        border-radius: var(--radius-4);
+        background: transparent;
+        color: var(--color-icon-secondary);
+        cursor: pointer;
+        outline: var(--stroke-2) solid transparent;
+
+        &:hover {
+          background-color: var(--color-transparent-neutral-8);
+          color: var(--color-icon-primary);
+        }
+
+        &:focus-visible {
+          outline-color: var(--color-border-focus);
+        }
+      }
+
+      > .toggle-arrow {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: var(--space-24);
+        height: var(--space-24);
+        color: var(--color-icon-secondary);
+        line-height: 0;
+        pointer-events: none;
+      }
+    }
+
+    > .wrapper {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      position: relative;
+      width: 100%;
+      min-height: var(--size-control-md);
+
+      /* Figma Multiple Select alanı: Input ile aynı Canvas zemin, Border default / strong / focus. */
+      > .selections {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: var(--space-8);
+        box-sizing: border-box;
+        width: 100%;
+        min-height: var(--space-52);
+        padding: var(--space-4) var(--space-16);
+        border: var(--stroke-1) solid var(--color-border-default);
+        background-color: var(--color-background-default);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-interface);
+        letter-spacing: var(--letter-spacing-minus-1);
+        outline: var(--stroke-2) solid transparent;
+        outline-offset: var(--stroke-1);
+
+        &:hover:not(:focus-within) {
+          border-color: var(--color-border-strong);
+        }
+
+        &:is(.filled, .surface-borderless) {
+          border-color: transparent;
+          background-color: var(--color-background-neutral-weaker);
+        }
+
+        &.dashed {
+          border-style: dashed;
+        }
+
+        &.borderless {
+          border-color: transparent;
+          background-color: transparent;
+        }
+
+        &.red:not(:focus-within) {
+          border-color: var(--color-border-danger);
+        }
+
+        /* Disabled çoklu seçim açılmaz: imleç, çerçeve ve metin bunu gösterir. */
+        &.disabled {
+          cursor: not-allowed;
+          border-color: var(--color-border-disabled);
+          color: var(--color-text-disabled);
+
+          &:hover {
+            border-color: var(--color-border-disabled);
+          }
+        }
+
+        > .items {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--space-4);
+          flex: 1;
+          min-width: 0;
+
+          > .selection-count {
+            overflow: hidden;
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-default);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+        }
+
+        > ul {
+          display: flex;
+          flex-direction: row;
+          gap: var(--space-8);
+
+          > li {
+            background-color: var(--color-background-subtle);
+            padding: 0 var(--space-8);
+            border: solid var(--stroke-1) var(--color-border-subtle);
+            border-radius: var(--radius-4);
+          }
+        }
+      }
+
+      > span {
+        &.placeholder {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          left: var(--space-16);
+          color: var(--color-text-tertiary);
+          font-size: var(--font-size-14);
+          font-weight: var(--font-weight-default);
+          font-family: var(--font-family-interface);
+          z-index: 1;
+          /* Caner: yüzen etiket 160ms ease */
+          transition:
+            top var(--motion-duration-160) ease,
+            font-size var(--motion-duration-160) ease,
+            line-height var(--motion-duration-160) ease,
+            transform var(--motion-duration-160) ease;
+
+          &.visible {
+            visibility: visible;
+            opacity: 1;
+            top: 0;
+            transform: translateY(-50%);
+            left: var(--space-12);
+            padding: 0 var(--space-4);
+            background-color: var(--color-background-default);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-12);
+            line-height: var(--line-height-16);
+          }
+        }
+      }
+    }
+
+    > .har-input-wrapper {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+
+      > .har-input {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+
+        > .input {
+          width: 100%;
+
+          > input {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            outline: none;
+          }
+        }
+      }
+    }
+
+    .buttons {
+      position: absolute;
+      right: 0;
+      display: flex;
+      flex-direction: row;
+
+      > .angel-down {
+        position: absolute;
+        top: calc(var(--size-control-md) / 2);
+        transform: translateY(-50%);
+        right: var(--space-8);
+        width: var(--space-12);
+        height: var(--space-12);
+        cursor: pointer;
+        transform-origin: center;
+        transition: transform var(--motion-duration-150) ease;
+
+        &.opened {
+          transform: translateY(-50%) scaleY(-1);
+        }
+
+        &.closed {
+          transform: translateY(-50%) scaleY(1);
+        }
+
+        &::before {
+          display: inline-block;
+          content: "";
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          border: var(--stroke-1) transparent;
+          border-top-style: dashed;
+          border-right-style: dashed;
+          border-bottom-style: solid;
+          border-left-style: solid;
+          border-top-color: transparent;
+          border-right-color: transparent;
+          border-bottom-color: var(--color-icon-secondary);
+          border-left-color: var(--color-icon-secondary);
+          transform: rotate(-45deg);
+        }
+      }
+
+      > .button-clear {
+        position: absolute;
+        top: calc(var(--size-control-md) / 2);
+        transform: translateY(-50%);
+        right: var(--space-32);
+        backdrop-filter: blur(var(--space-4));
+        width: var(--space-16);
+        height: var(--space-16);
+        border-radius: var(--radius-full);
+        text-align: center;
+        line-height: var(--line-height-12);
+        cursor: pointer;
+
+        &.opened {
+          visibility: visible;
+          opacity: 1;
+        }
+
+        &.closed {
+          visibility: hidden;
+          opacity: 0;
+        }
+
+        &::before {
+          content: "×";
+          color: var(--color-icon-primary);
+          font-size: var(--font-size-12);
+        }
+      }
+    }
+  }
+}
+
+/* Floating Select (çoklu) etiketindeki zorunluluk işareti */
+.har-select-wrapper .har-select .placeholder > .required {
+  color: var(--color-text-danger);
+}

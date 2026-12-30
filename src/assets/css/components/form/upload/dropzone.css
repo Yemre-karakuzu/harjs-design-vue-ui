@@ -1,0 +1,291 @@
+/* Figma Upload Dropzone: Default, Hover, Dragging, Error, Disabled */
+.har-upload {
+  > .har-upload-button > .button {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-12);
+    min-height: var(--size-192);
+    padding: var(--space-32);
+    border: var(--stroke-1) dashed var(--color-border-default);
+    border-radius: var(--radius-12);
+    background-color: var(--color-background-default);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    user-select: none;
+    outline: var(--stroke-2) solid transparent;
+    outline-offset: var(--stroke-2);
+    transition:
+      background-color var(--motion-duration-160) var(--motion-ease-standard),
+      border-color var(--motion-duration-160) var(--motion-ease-standard);
+
+    &:hover:not(.has-file) {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-background-neutral-weakest);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-border-focus);
+    }
+
+    /* Dragging: 2px kesikli Brand çerçeve, Brand Weakest zemin */
+    &.dragging {
+      border: var(--stroke-2) dashed var(--color-border-brand);
+      background-color: var(--color-background-brand-weakest);
+    }
+
+    > .upload {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-12);
+      text-align: center;
+
+      > svg {
+        color: var(--color-icon-secondary);
+      }
+
+      > .copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-4);
+        min-width: 0;
+
+        > .title,
+        > .action {
+          font-size: var(--font-size-14);
+          line-height: var(--line-height-20);
+        }
+
+        > .title {
+          font-weight: var(--font-weight-strong);
+        }
+
+        > .action {
+          color: var(--color-text-secondary);
+
+          > strong {
+            color: var(--color-text-brand);
+            font-weight: var(--font-weight-strong);
+          }
+        }
+
+        > .help {
+          color: var(--color-text-secondary);
+          font-size: var(--font-size-12);
+          line-height: var(--line-height-16);
+        }
+      }
+    }
+
+    /* Dosya seçildiğinde: önizleme solda, dosya listesi sağda */
+    &.has-file {
+      flex-direction: row;
+      align-items: stretch;
+      gap: var(--space-16);
+      padding: var(--space-16);
+      border-style: solid;
+      cursor: default;
+    }
+
+    > .preview {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      min-height: var(--size-160);
+      overflow: hidden;
+      border-radius: var(--radius-8);
+      background-color: var(--color-background-neutral-weakest);
+
+      > .selected-image {
+        display: block;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        object-fit: cover;
+      }
+
+      > .preview-fallback {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--space-8);
+        flex: 1;
+        padding: var(--space-16);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+
+        > .preview-fallback-icon {
+          display: grid;
+          place-items: center;
+          width: var(--space-52);
+          height: var(--space-52);
+          border-radius: var(--radius-8);
+          background-color: var(--color-transparent-neutral-12);
+          color: var(--color-icon-secondary);
+        }
+      }
+
+      /* Aksiyonlar önizleme üzerinde, sağ üstte */
+      > .buttons {
+        position: absolute;
+        top: var(--space-8);
+        right: var(--space-8);
+        padding: var(--space-2);
+        border-radius: var(--radius-8);
+        background-color: var(--color-background-floating);
+        box-shadow: var(--shadow-subtle);
+      }
+
+      > .informations {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+        padding: var(--space-12);
+        border-top: var(--stroke-1) solid var(--color-border-subtle);
+        background-color: var(--color-background-floating);
+
+        > .file-copy {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-4);
+          min-width: 0;
+
+          > .file-name {
+            overflow: hidden;
+            font-size: var(--font-size-14);
+            font-weight: var(--font-weight-strong);
+            line-height: var(--line-height-20);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+
+          > .file-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-12);
+            line-height: var(--line-height-16);
+          }
+        }
+      }
+    }
+
+    > .items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      width: var(--size-224);
+      max-height: var(--space-320);
+      overflow-y: auto;
+
+      > .items-header {
+        padding: var(--space-4) var(--space-8);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-16);
+      }
+
+      /* Select Option satırıyla aynı durum modeli: hover subtle, seçili surface */
+      > .item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-8);
+        padding: var(--space-8);
+        border-radius: var(--radius-8);
+        cursor: pointer;
+        outline: var(--stroke-2) solid transparent;
+
+        &:hover {
+          background-color: var(--color-background-subtle);
+        }
+
+        &:focus-visible {
+          outline-color: var(--color-border-focus);
+        }
+
+        &.is-selected {
+          background-color: var(--color-background-surface);
+        }
+
+        > .thumb {
+          position: relative;
+          display: grid;
+          place-items: center;
+          flex-shrink: 0;
+          width: var(--space-36);
+          height: var(--space-36);
+          overflow: hidden;
+          border-radius: var(--radius-8);
+          background-color: var(--color-transparent-neutral-12);
+          color: var(--color-icon-secondary);
+
+          > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          > .error {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            display: grid;
+            place-items: center;
+            width: var(--space-16);
+            height: var(--space-16);
+            border-radius: var(--radius-full);
+            background-color: var(--color-background-danger-default);
+            color: var(--color-text-on-dark);
+          }
+        }
+
+        &.is-uploading > .thumb {
+          background-color: var(--color-transparent-brand-12);
+          color: var(--color-icon-brand);
+        }
+
+        &.is-success > .thumb {
+          background-color: var(--color-background-success-weaker);
+          color: var(--color-icon-success);
+        }
+
+        &.is-error > .thumb {
+          background-color: var(--color-background-danger-weaker);
+          color: var(--color-icon-danger);
+        }
+
+        > .item-copy {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-width: 0;
+
+          > .item-name {
+            overflow: hidden;
+            font-size: var(--font-size-14);
+            line-height: var(--line-height-20);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+
+          > .item-meta {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-12);
+            line-height: var(--line-height-16);
+          }
+        }
+      }
+    }
+  }
+}

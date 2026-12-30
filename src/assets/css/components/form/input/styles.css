@@ -1,0 +1,241 @@
+/* Core Css */
+@import url("./addon.css");
+@import url("./color.addon.css");
+@import url("./color.css");
+@import url("./icon.css");
+@import url("./radius.css");
+@import url("./size.css");
+
+.har-input-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  font-family: var(--font-family-interface);
+
+  > .har-input {
+    position: relative;
+    width: 100%;
+
+    > label {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      top: var(--space-8);
+      left: var(--space-8);
+      color: var(--color-text-secondary);
+      /* Caner: yüzen etiket 160ms ease */
+      transition:
+        top var(--motion-duration-160) ease,
+        font-size var(--motion-duration-160) ease,
+        line-height var(--motion-duration-160) ease,
+        transform var(--motion-duration-160) ease;
+      z-index: 1;
+
+      &.visible {
+        visibility: visible;
+        opacity: 1;
+        top: 0;
+        transform: translateY(-50%);
+        left: var(--space-12);
+        padding: 0 var(--space-4);
+        /* Figma Floating Input: etiket çerçeveyi Canvas zeminiyle keser; zeminsiz kalınca çizgi ve odak halkası yazının içinden geçiyordu */
+        background-color: var(--color-background-default);
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+        letter-spacing: var(--letter-spacing-minus-1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+      }
+    }
+
+    > .input {
+      position: relative;
+      user-select: none;
+      transition: box-shadow var(--motion-duration-220) ease-in-out;
+
+      &:hover {
+        > .handle-number-button {
+          visibility: visible;
+          opacity: 1;
+          width: var(--space-32);
+        }
+      }
+
+      /* Firefox: tarih alanını düz metin alanı gibi gösterir; metin Figma'daki gibi başa hizalanır */
+      > input[type="date"],
+      > input[type="datetime-local"] {
+        -moz-appearance: textfield;
+      }
+
+      /* Figma Standard Text Input: Background/Canvas, Border - Stroke/default; hover Strong; odakta focus çerçevesi + 2px halka */
+      > input {
+        width: 100%;
+        height: var(--space-52);
+        padding: 0 var(--space-16);
+        border: var(--stroke-1) solid var(--color-border-default);
+        background-color: var(--color-background-default);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-interface);
+        font-size: var(--font-size-14);
+        font-weight: var(--font-weight-default);
+        line-height: var(--line-height-20);
+        letter-spacing: var(--letter-spacing-minus-1);
+        outline: var(--stroke-2) solid transparent;
+        outline-offset: var(--stroke-1);
+        box-sizing: border-box;
+
+        &::placeholder {
+          color: var(--color-text-tertiary);
+          opacity: 1;
+        }
+
+        &:hover:not(:focus, :disabled) {
+          border-color: var(--color-border-strong);
+        }
+
+        /* Chrome, Safari, Edge and Opera */
+        &::-webkit-calendar-picker-indicator,
+        &::-webkit-calendar-picker-indicator {
+          display: none !important;
+          -webkit-appearance: none;
+        }
+      }
+
+      .handle-number-button {
+        visibility: hidden;
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: var(--stroke-1);
+        right: var(--stroke-1);
+        /* background-color: var(--color-background-surface); */
+        width: 0;
+        height: calc(100% - var(--space-2));
+        border-left: solid var(--stroke-1) var(--color-border-default);
+        border-top-right-radius: var(--radius-2);
+        border-bottom-right-radius: var(--radius-2);
+        overflow: hidden;
+        transition: width var(--motion-duration-220) ease-in-out;
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          background-color: var(--color-background-elevated);
+          width: var(--space-48);
+          height: var(--stroke-1);
+        }
+
+        > span {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 50%;
+          cursor: pointer;
+
+          &:active {
+            background-color: var(--color-background-subtle);
+          }
+        }
+      }
+    }
+
+    /* Figma Disabled: Border - Stroke/disabled, metin Text/disabled; değer okunur kalır, opacity uygulanmaz. */
+    &.disabled > .input > input,
+    > .input > input:disabled {
+      border-color: var(--color-border-disabled);
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--color-text-disabled);
+      }
+    }
+
+    > .har-validation-text {
+      position: absolute;
+      top: calc(100% + var(--space-4));
+      left: 0;
+      color: var(--color-text-danger);
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
+    }
+  }
+
+  /* Variant'lar: Figma Outlined varsayılandır; Filled nötr zemin kullanır. */
+  &:is(.filled, .surface-borderless) > .har-input > .input > input {
+    border-color: transparent;
+    background-color: var(--color-background-neutral-weaker);
+  }
+
+  &.filled > .har-input > .input > input:hover:not(:focus, :disabled) {
+    border-color: var(--color-border-strong);
+  }
+
+  &.dashed > .har-input > .input > input {
+    border-style: dashed;
+  }
+
+  &.borderless > .har-input > .input > input {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  /* Figma Validation = Error: çerçeve ve etiket Danger, değer Text/primary kalır. */
+  &.red > .har-input {
+    > .input > input:not(:disabled) {
+      border-color: var(--color-border-danger);
+    }
+
+    > label {
+      color: var(--color-text-danger);
+    }
+  }
+
+  &.pin-input {
+    > .har-input {
+      > .input {
+        > input {
+          text-align: center;
+
+          /* Kutuya odaklanınca yer tutucu çekilir; imleç boş kutuda görünür. */
+          &:focus::placeholder {
+            color: transparent;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Standard Input: etiket alanın üstünde sabit durur (Figma Standard Input). */
+.har-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+
+  > .har-input-label {
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+
+    > .required {
+      color: var(--color-text-danger);
+    }
+  }
+}
+
+/* Floating label'daki zorunluluk işareti */
+.har-input-wrapper > .har-input > label > .required {
+  color: var(--color-text-danger);
+}

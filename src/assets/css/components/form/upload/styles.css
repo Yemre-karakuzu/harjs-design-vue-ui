@@ -1,0 +1,69 @@
+@import url("./list-and-gird.css");
+@import url("./dropzone.css");
+
+.har-upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > input {
+    display: none;
+  }
+
+  > button:not(.full-width) {
+    width: max-content;
+  }
+
+  /* Figma Disabled: Opacity/disabled; tıklama, bırakma ve klavye etkileşimi kapalı */
+  &.disabled {
+    opacity: var(--opacity-disabled);
+    pointer-events: none;
+  }
+
+  > .har-validation-text {
+    display: block;
+    color: var(--color-text-danger);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+
+  /* Figma Upload File Item / Uploading: Progress değeri Brand, iz Neutral %12 */
+  .file-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+
+    > .file-progress-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-12);
+      line-height: var(--line-height-16);
+    }
+
+    .har-progress > .value > span:not(.shine) {
+      display: none;
+    }
+
+    &.success > .file-progress-meta {
+      color: var(--color-text-success);
+    }
+
+    &.error > .file-progress-meta {
+      color: var(--color-text-danger);
+    }
+  }
+
+  .buttons {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}

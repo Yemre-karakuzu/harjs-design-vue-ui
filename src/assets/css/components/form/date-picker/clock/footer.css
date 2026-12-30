@@ -1,0 +1,17 @@
+.har-date-calendar {
+  > .clock {
+    > .footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: var(--space-8);
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
+
+      > .har-flex,
+      > button {
+        width: 100%;
+      }
+    }
+  }
+}

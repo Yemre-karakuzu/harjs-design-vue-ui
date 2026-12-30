@@ -1,0 +1,133 @@
+/* Figma Upload File Item: Canvas yüzey, Border default, Radius/8, 12px dikey 16px yatay boşluk */
+.har-upload {
+  > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &.column {
+      flex-direction: column;
+
+      > li {
+        width: 100%;
+      }
+    }
+
+    &.list.row > li {
+      flex: 1 1 var(--size-256);
+      min-width: var(--size-256);
+    }
+
+    &.grid.row > li {
+      flex: 1 1 var(--size-224);
+      min-width: var(--size-224);
+      max-width: calc(50% - var(--space-4));
+    }
+
+    > li {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      padding: var(--space-12) var(--space-16);
+      border: var(--stroke-1) solid var(--color-border-default);
+      border-radius: var(--radius-8);
+      background-color: var(--color-background-default);
+      color: var(--color-text-primary);
+      transition:
+        background-color var(--motion-duration-160) var(--motion-ease-standard),
+        border-color var(--motion-duration-160) var(--motion-ease-standard);
+
+      > .file-thumb {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: var(--space-40);
+        height: var(--space-40);
+        border-radius: var(--radius-8);
+        background-color: var(--color-transparent-neutral-12);
+        color: var(--color-icon-secondary);
+      }
+
+      > .file-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+        flex: 1;
+        min-width: 0;
+
+        > .file-name {
+          overflow-wrap: anywhere;
+          font-size: var(--font-size-14);
+          font-weight: var(--font-weight-strong);
+          line-height: var(--line-height-20);
+        }
+
+        > .file-meta {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--space-4);
+          color: var(--color-text-secondary);
+          font-size: var(--font-size-12);
+          line-height: var(--line-height-16);
+        }
+
+        > .error {
+          display: flex;
+          align-items: center;
+          gap: var(--space-4);
+          color: var(--color-text-danger);
+          font-size: var(--font-size-12);
+          line-height: var(--line-height-16);
+        }
+      }
+
+      /* Yaşam döngüsü durumları: Uploading Brand, Success, Error Danger */
+      &.is-uploading {
+        background-color: var(--color-background-brand-weakest);
+
+        > .file-thumb {
+          background-color: var(--color-transparent-brand-12);
+          color: var(--color-icon-brand);
+        }
+      }
+
+      &.is-success {
+        background-color: var(--color-background-success-weakest);
+
+        > .file-thumb {
+          background-color: var(--color-background-success-weaker);
+          color: var(--color-icon-success);
+        }
+      }
+
+      &.is-error {
+        border-color: var(--color-border-danger);
+        background-color: var(--color-background-danger-weakest);
+
+        > .file-thumb {
+          background-color: var(--color-background-danger-weaker);
+          color: var(--color-icon-danger);
+        }
+      }
+    }
+
+    /* Izgara görünümü: ikon üstte, metin altta */
+    &.grid > li {
+      flex-wrap: wrap;
+      align-items: flex-start;
+
+      > .file-body {
+        flex-basis: calc(100% - var(--space-52) - var(--space-12));
+      }
+
+      > .buttons {
+        justify-content: flex-end;
+        width: 100%;
+      }
+    }
+  }
+}

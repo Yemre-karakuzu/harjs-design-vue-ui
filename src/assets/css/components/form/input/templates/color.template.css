@@ -1,0 +1,4 @@
+&.__COLOR__ > .har-input > .input > input:focus {
+  border-color: var(__FOCUS__);
+  outline-color: var(__FOCUS__);
+}

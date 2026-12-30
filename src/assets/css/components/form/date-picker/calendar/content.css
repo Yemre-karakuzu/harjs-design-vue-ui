@@ -1,0 +1,146 @@
+/* Figma _Calendar Month: 7 × 40px kolon, Weekday Caption/lg Strong, Day 40px alan + 32px yüzey */
+.har-date-calendar {
+  > .content {
+    > .calendar {
+      display: flex;
+      flex-direction: column;
+
+      > .weekdays,
+      > .days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(var(--space-40), 1fr));
+      }
+
+      > .weekdays > span {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-24);
+        text-align: center;
+        user-select: none;
+      }
+
+      > .days {
+        user-select: none;
+
+        > * {
+          position: relative;
+          display: grid;
+          place-items: center;
+          height: var(--space-40);
+          padding: 0;
+          border: none;
+          background: transparent;
+          color: var(--color-text-primary);
+          font: inherit;
+          font-size: var(--font-size-14);
+          font-weight: var(--font-weight-strong);
+          line-height: var(--line-height-20);
+          font-variant-numeric: tabular-nums;
+          cursor: pointer;
+          outline: none;
+
+          > span {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: var(--space-32);
+            height: var(--space-32);
+            border-radius: var(--radius-full);
+            transition:
+              background-color var(--motion-duration-160) var(--motion-ease-standard),
+              color var(--motion-duration-160) var(--motion-ease-standard);
+          }
+
+          /* Figma None Hover / Pressed: Neutral %8 / %12 */
+          &:not(.selection-day, :disabled):hover > span {
+            background-color: var(--color-transparent-neutral-8);
+          }
+
+          &:not(.selection-day, :disabled):active > span {
+            background-color: var(--color-transparent-neutral-12);
+          }
+
+          &:focus-visible > span {
+            outline: var(--stroke-2) solid var(--color-border-focus);
+          }
+
+          /* Figma Today: Text/brand ve kısa gösterge çizgisi */
+          &.today-day {
+            > span {
+              color: var(--color-text-brand);
+
+              &::after {
+                position: absolute;
+                bottom: var(--space-4);
+                left: 50%;
+                width: var(--space-8);
+                height: var(--stroke-2);
+                transform: translateX(-50%);
+                background-color: var(--color-background-brand-default);
+                content: "";
+              }
+            }
+          }
+
+          /* Figma Selected: Brand Default / Strong / Stronger, metin Text/on-dark */
+          &.selection-day {
+            > span {
+              background-color: var(--color-background-brand-default);
+              color: var(--color-text-on-dark);
+
+              &::after {
+                background-color: var(--color-text-on-dark);
+              }
+            }
+
+            &:hover > span {
+              background-color: var(--color-background-brand-strong);
+            }
+
+            &:active > span {
+              background-color: var(--color-background-brand-stronger);
+            }
+          }
+
+          /* Figma Range Middle: Background/Brand/Weakest + Text/brand; Start/End yarım bağlantı */
+          &.in-range-day {
+            background-color: var(--color-background-brand-weakest);
+
+            > span {
+              color: var(--color-text-brand);
+            }
+          }
+
+          &.range-start {
+            background: linear-gradient(
+              to right,
+              transparent 50%,
+              var(--color-background-brand-weakest) 50%
+            );
+          }
+
+          &.range-end {
+            background: linear-gradient(
+              to left,
+              transparent 50%,
+              var(--color-background-brand-weakest) 50%
+            );
+          }
+
+          &:disabled {
+            cursor: not-allowed;
+
+            > span {
+              color: var(--color-text-disabled);
+            }
+          }
+
+          &.empty-day {
+            cursor: default;
+          }
+        }
+      }
+    }
+  }
+}
