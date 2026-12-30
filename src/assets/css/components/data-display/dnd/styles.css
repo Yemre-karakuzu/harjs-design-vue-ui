@@ -1,0 +1,136 @@
+@import url("./animations.css");
+@import url("./shadow.css");
+
+@property --_accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.har-dnd {
+  --_accent: currentColor;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--blue-500);
+
+  &.blue {
+    color: var(--blue-500);
+  }
+  &.purple {
+    color: var(--purple-500);
+  }
+  &.pink {
+    color: var(--pink-500);
+  }
+  &.red {
+    color: var(--red-500);
+  }
+  &.orange {
+    color: var(--orange-500);
+  }
+  &.yellow {
+    color: var(--yellow-500);
+  }
+  &.green {
+    color: var(--green-500);
+  }
+  &.teal {
+    color: var(--teal-500);
+  }
+  &.cyan {
+    color: var(--cyan-500);
+  }
+  &.gray {
+    color: var(--color-text-tertiary);
+  }
+  &.white {
+    color: var(--color-text-disabled);
+  }
+
+  > .item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    position: relative;
+    min-width: 0;
+    cursor: grab;
+    user-select: none;
+    transition: opacity var(--motion-duration-160) ease;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    /* Sürüklenen öğenin yeri kesikli çerçeveli boş bir yuva olur: bırakılınca nereye yerleşeceği görünür */
+    &.drag-item {
+      border-radius: var(--radius-8);
+      outline: var(--stroke-1) dashed currentColor;
+      outline-offset: calc(var(--stroke-1) * -1);
+      background: color-mix(in srgb, currentColor 8%, transparent);
+
+      /* visibility: hidden kullanılmaz: Safari, sürüklenen tutamak gizlenince sürüklemeyi hemen iptal eder */
+      > * {
+        opacity: 0;
+      }
+    }
+
+    &.end-item {
+      animation: endItem ease-out var(--motion-duration-420) 0ms 1 normal both;
+    }
+
+    > .move {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: var(--space-20);
+      color: currentColor;
+      cursor: grab;
+      touch-action: none;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    > .content {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      color: var(--color-text-primary);
+    }
+  }
+
+  &.is-handle-only > .item {
+    cursor: default;
+
+    &:active {
+      cursor: default;
+    }
+  }
+
+  &.is-dragging,
+  &.is-dragging > .item,
+  &.is-dragging > .item > .move {
+    cursor: grabbing;
+  }
+
+  &.is-disabled {
+    pointer-events: none;
+    opacity: 0.55;
+
+    > .item,
+    > .item > .move {
+      cursor: default;
+    }
+  }
+
+  > .placeholder {
+    position: relative;
+    min-height: var(--space-40);
+    border: var(--stroke-1) dashed currentColor;
+    border-radius: var(--radius-8);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}

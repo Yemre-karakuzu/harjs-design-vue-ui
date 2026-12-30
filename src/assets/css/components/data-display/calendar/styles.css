@@ -1,0 +1,63 @@
+@import url("./styles.time-grid.css");
+@import url("./styles.month-view.css");
+@import url("./styles.year-view.css");
+
+.har-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  min-height: 0;
+  height: var(--size-576);
+  font-family: var(--font-family-interface);
+  color: var(--color-text-primary);
+
+  > .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+
+    > .nav {
+      min-width: 0;
+
+      > .title {
+        margin: 0;
+        color: var(--color-text-primary);
+        /* Figma Calendar başlığı: 24/32 Strong, -2.5% */
+        font-size: var(--font-size-24);
+        font-weight: var(--font-weight-strong);
+        letter-spacing: var(--letter-spacing-minus-2-5);
+        line-height: var(--line-height-32);
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+.har-calendar-tooltip {
+  position: fixed;
+  max-width: var(--size-288);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-8);
+  background-color: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-20);
+  pointer-events: none;
+  z-index: var(--z-index-raised);
+  box-shadow: var(--shadow-default);
+}
+
+@media (max-width: 768px) {
+  .har-calendar {
+    > .header {
+      > .nav > .title {
+        font-size: var(--font-size-16);
+        white-space: normal;
+      }
+    }
+  }
+}

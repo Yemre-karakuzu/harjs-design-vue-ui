@@ -2,6 +2,64 @@ import type { VNode, VNodeChild } from "vue";
 
 // Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir.
 export type {
+  DependencyPath as GanttDependencyPath,
+  FlatRow as GanttRow,
+  GanttColumn,
+  GanttConfig,
+  GanttDensity,
+  GanttDependency,
+  GanttDependencyType,
+  GanttFilterState,
+  GanttResource,
+  GanttSelectionChangePayload,
+  GanttSnapUnit,
+  GanttTaskChangePayload,
+  GanttTaskStatus,
+  GanttTaskType,
+  GanttTheme,
+  GanttViewMode,
+  GanttWorkingCalendar,
+  GanttZoomLevel,
+  Task as GanttTask,
+  TaskBarLayout as GanttTaskBar,
+} from "../../../components/charts/gantt/IProps";
+
+export type { Config as DiagramConfig } from "../../../components/data-display/diagram/IProps";
+
+export type { CalendarConfig, CalendarEvent } from "../../../components/data-display/calendar/IProps";
+export type { KanbanBoardQuery } from "../../../components/data-display/kanban-board/IProps";
+
+export type {
+  Actions as TableActions,
+  Config as TableConfig,
+  FilterValue as TableFilterValue,
+  ITableExposed,
+  NumberRangeValue as TableNumberRange,
+  SearchedParam as TableSearchedParam,
+  Sort as TableSort,
+} from "../../../components/data-display/table/IProps";
+
+export type {
+  ITransferListChange,
+  ITransferListPanel,
+  ITransferListRenderInfo,
+  TransferListAction,
+  TransferListActionName,
+  TransferListDirection,
+  TransferListKey,
+  TransferListMode,
+  TransferListSide,
+} from "../../../components/data-display/transfer-list/IProps";
+
+export type {
+  ITreeViewConfig,
+  ITreeViewRenderInfo,
+  ITreeViewTexts,
+  TreeViewKey,
+  TreeViewSize,
+} from "../../../components/data-display/tree-view/Props";
+
+export type {
   ISliderConfig,
   ISliderMark,
   ISliderTexts,
@@ -45,6 +103,8 @@ export type {
   SplitterOrientation,
   SplitterSize,
 } from "../../../components/layout/splitter/IProps";
+
+export type { TextEditorTool } from "../../../components/form/text-editor/IProps";
 
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
@@ -268,7 +328,8 @@ export interface KanbanBoardColumnProps<T, TColumnProperties> {
   description?: string;
   titleColor?: string;
   items: T[];
-  renderItem: (item: T, index: number) => VNode;
+  /** Kartın görünümü; KanbanBoard'un `item` slot'u verilirse o kullanılır. */
+  renderItem?: (item: T, index: number) => VNodeChild;
   columnProperties: TColumnProperties;
 }
 

@@ -1,0 +1,130 @@
+/* Caner Table: Columns paneli; başlık + Show all, sürükleme tutamağı, onay kutusu ve ipucu. */
+.har-table-columns-popup {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: calc(100vw - var(--space-32));
+  padding: var(--space-12);
+  background-color: var(--color-background-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-default);
+  z-index: var(--z-index-popup);
+  animation: har-table-popup var(--motion-duration-160) ease;
+
+  > .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    > strong {
+      font-weight: var(--font-weight-strong);
+    }
+
+    > .show-all {
+      padding: var(--space-4);
+      border: 0;
+      background: transparent;
+      color: var(--color-text-secondary);
+      font: inherit;
+      font-size: var(--font-size-12);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  > .body {
+    max-height: var(--size-288);
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    > .har-dnd {
+      gap: var(--space-2);
+
+      > .item {
+        align-items: center;
+        gap: var(--space-4);
+        padding: 0;
+        border-radius: var(--radius-4);
+        cursor: grab;
+
+        &:focus-visible {
+          outline: var(--stroke-2) solid var(--color-border-focus);
+          outline-offset: calc(var(--stroke-2) * -1);
+        }
+
+        > .move {
+          display: grid;
+          flex: none;
+          place-items: center;
+          width: var(--space-28);
+          height: var(--space-32);
+          border-radius: var(--radius-4);
+          color: var(--color-icon-secondary);
+
+          &:hover {
+            background-color: var(--color-transparent-neutral-8);
+          }
+        }
+
+        > .content {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+      }
+    }
+
+    .rows {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-8);
+      width: 100%;
+      min-width: 0;
+      min-height: var(--space-32);
+
+      > .name {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        gap: var(--space-8);
+        min-width: 0;
+        padding: var(--space-4);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-14);
+        cursor: pointer;
+        user-select: none;
+
+        > span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+
+  > .hint {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-12);
+    line-height: var(--line-height-16);
+  }
+
+  > .footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--space-8);
+    border-top: var(--stroke-1) solid var(--color-border-subtle);
+  }
+}

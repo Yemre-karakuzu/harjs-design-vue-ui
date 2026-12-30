@@ -1,0 +1,55 @@
+.har-dnd-ghost,
+.har-dnd-shadow {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-background-floating);
+  border: solid var(--stroke-1) var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-default);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.har-dnd-ghost {
+  --_accent: currentColor;
+  padding: var(--space-6) var(--space-12);
+
+  > .item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    width: 100%;
+    min-width: 0;
+    opacity: 1;
+
+    > .move {
+      color: currentColor;
+    }
+
+    > .content {
+      flex: 1 1 auto;
+      min-width: 0;
+      color: var(--color-text-primary);
+    }
+  }
+}
+
+.har-dnd-shadow {
+  justify-content: center;
+  min-width: var(--size-160);
+  height: var(--space-52);
+  padding: 0 var(--space-16);
+
+  > i {
+    display: none;
+  }
+
+  > span {
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-13);
+    font-weight: var(--font-weight-strong);
+  }
+}

@@ -11,10 +11,11 @@ const commonApp = `
 <script setup>
 import { h, ref } from "vue";
 import {
-  Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, Chip, DatePicker, Divider, Drawer, EmptyState,
-  GridSystem, Icon, Input, Layout, Menu, Modal, Pagination, Paper, Pie, PopupConfirm, Popover, Progress, Radio, Rating,
-  SearchField, SegmentedControl, Select, Skeleton, Slider, Spinner, Splitter, Steps, Switch, Tabs, TextEditor, Timeline,
-  ToggleTip, Tooltip, Tour, Typography, Upload, Wizard,
+  Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Chip, DatePicker, Diagram, Divider,
+  DnD, Drawer, EmptyState, Gantt, GridSystem, Icon, Input, KanbanBoard, Layout, Menu, Modal, Pagination, Paper, Pie,
+  PopupConfirm, Popover, Progress, Radio, Rating, SearchField, SegmentedControl, Select, Skeleton, Slider, Spinner,
+  Splitter, Steps, Switch, Table, Tabs, TextEditor, Timeline, ToggleTip, Tooltip, Tour, TransferList, TreeView,
+  Typography, Upload, Wizard,
 } from "@harjs/vue-ui";
 
 const { Row, Column, Flex, Box, Grid } = GridSystem;
@@ -39,6 +40,16 @@ const dates = ref([]);
 const files = ref([]);
 const html = ref("<p>Text</p>");
 const page = ref(2);
+const rows = ref([{ id: "1", name: "Ada" }, { id: "2", name: "Alan" }]);
+const tree = [{ id: "a", name: "Group", subitems: [{ id: "a1", name: "Item" }] }];
+const moved = ref(["a1"]);
+const day = new Date(2026, 0, 15);
+const events = [{ id: 1, name: "Event", start: new Date(2026, 0, 15, 10), end: new Date(2026, 0, 15, 11) }];
+const tasks = ref([{ id: 1, name: "Task", start: "2026-01-05", end: "2026-01-08" }]);
+const nodes = ref([{ id: "a", position: { x: 0, y: 0 }, data: "A" }, { id: "b", position: { x: 200, y: 0 }, data: "B" }]);
+const edges = ref([{ id: "e", from: { id: "a", port: "right" }, to: { id: "b", port: "left" } }]);
+const board = [{ key: "todo", title: "To do", items: [{ id: "1", name: "Card" }], columnProperties: {} }];
+const byId = (item) => item.id;
 const options = [{ value: "1", text: "Ankara" }, { value: "2", text: "İzmir" }];
 const steps = [{ key: "a", title: "One" }, { key: "b", title: "Two", content: "Content" }];
 const trail = [{ label: "Home", href: "/" }, { label: "List", menu: [{ label: "Other" }] }, { label: "Page" }];
@@ -101,6 +112,16 @@ const menu = [{ key: "a", render: "A", icon: h(Icon, { icon: "Add" }) }, { key: 
   <Pagination v-model="page" :total-records="95" :per-page="10" />
   <PopupConfirm title="Title" message="Message" status="delete" :is-open="shown" />
   <Spinner />
+  <DnD v-model:data="rows" :item-key="byId"><template #item="{ item }">{{ item.name }}</template></DnD>
+  <TransferList v-model="moved" :data="tree" :item-key="byId"><template #item="{ item }">{{ item.name }}</template></TransferList>
+  <TreeView :data="tree" :item-key="byId" default-expanded><template #item="{ item }">{{ item.name }}</template></TreeView>
+  <Calendar tracked-by="id" :data="events" :default-date="day" default-view="Month"><template #item="{ item }">{{ item.name }}</template></Calendar>
+  <KanbanBoard :track-by="byId" :columns="board"><template #item="{ item }">{{ item.name }}</template></KanbanBoard>
+  <Table :track-by="byId" :data="rows" :columns="[{ title: 'Name', key: 'name' }]" :config="{ isSearchable: true }">
+    <template #cell-name="{ value }">{{ value }}</template>
+  </Table>
+  <Diagram v-model:nodes="nodes" v-model:edges="edges" />
+  <Gantt v-model:data="tasks" title="Gantt" />
 </template>
 `;
 
