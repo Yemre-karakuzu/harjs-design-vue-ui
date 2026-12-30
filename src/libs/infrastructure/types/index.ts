@@ -2,6 +2,26 @@ import type { VNode, VNodeChild } from "vue";
 
 // Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir.
 export type {
+  ITransferListChange,
+  ITransferListPanel,
+  ITransferListRenderInfo,
+  TransferListAction,
+  TransferListActionName,
+  TransferListDirection,
+  TransferListKey,
+  TransferListMode,
+  TransferListSide,
+} from "../../../components/data-display/transfer-list/IProps";
+
+export type {
+  ITreeViewConfig,
+  ITreeViewRenderInfo,
+  ITreeViewTexts,
+  TreeViewKey,
+  TreeViewSize,
+} from "../../../components/data-display/tree-view/Props";
+
+export type {
   ISliderConfig,
   ISliderMark,
   ISliderTexts,
@@ -45,6 +65,8 @@ export type {
   SplitterOrientation,
   SplitterSize,
 } from "../../../components/layout/splitter/IProps";
+
+export type { TextEditorTool } from "../../../components/form/text-editor/IProps";
 
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)

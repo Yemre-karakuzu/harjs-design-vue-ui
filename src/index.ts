@@ -24,12 +24,15 @@ import Avatar from "./components/data-display/avatar";
 import Badge from "./components/data-display/badge";
 import Card from "./components/data-display/card";
 import Chip from "./components/data-display/chip";
+import DnD from "./components/data-display/dnd";
 import Divider from "./components/data-display/divider";
 import EmptyState from "./components/data-display/empty-state";
 import Paper from "./components/data-display/paper";
 import Tabs from "./components/data-display/tabs";
 import Timeline from "./components/data-display/timeline";
 import Tour from "./components/data-display/tour";
+import TransferList from "./components/data-display/transfer-list";
+import TreeView from "./components/data-display/tree-view";
 import Typography from "./components/data-display/typography";
 
 // Feedback
@@ -90,11 +93,14 @@ export {
   Card,
   Chip,
   Divider,
+  DnD,
   EmptyState,
   Paper,
   Tabs,
   Timeline,
   Tour,
+  TransferList,
+  TreeView,
   Typography,
 
   // Feedback
