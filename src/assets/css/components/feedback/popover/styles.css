@@ -1,0 +1,107 @@
+.har-popover-wrapper {
+  position: relative;
+  width: max-content;
+
+  &.full-width {
+    width: 100%;
+  }
+}
+
+/* Figma Popover: Canvas/floating, Border subtle, Radius/8, 16px boşluk, 280px; başlık Body/md Strong, metin Text/secondary */
+.har-popover {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(var(--space-4) * -1));
+  background-color: var(--color-background-floating);
+  width: var(--size-280);
+  max-width: calc(100vw - var(--space-16));
+  max-height: calc(100vh - var(--space-16));
+  border: solid var(--stroke-1) var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+  z-index: var(--z-index-popover);
+  outline: none;
+  transition:
+    opacity var(--motion-duration-160) var(--motion-ease-emphasized),
+    transform var(--motion-duration-160) var(--motion-ease-emphasized),
+    visibility var(--motion-duration-160) var(--motion-ease-emphasized);
+
+  &.is-confirm {
+    width: var(--size-280);
+
+    &:has(> .content) {
+      width: var(--space-320);
+
+      > .footer {
+        border-top: solid var(--stroke-1) var(--color-border-subtle);
+        padding-top: var(--space-12);
+      }
+    }
+  }
+
+  &.is-entered {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-1);
+  }
+
+  > .title {
+    flex-shrink: 0;
+    padding: var(--space-16) var(--space-16) 0;
+  }
+
+  &:has(> .content) > .title {
+    padding-bottom: var(--space-12);
+    border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+  }
+
+  > .content {
+    min-height: 0;
+    max-height: min(var(--size-200), 50vh);
+    padding: var(--space-8) var(--space-16);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  > .message {
+    position: relative;
+    flex-shrink: 1;
+    min-height: 0;
+    margin: 0;
+    padding: var(--space-4) var(--space-16) var(--space-16);
+    overflow-y: auto;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    overflow-wrap: anywhere;
+  }
+
+  > .footer {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    padding: 0 var(--space-16) var(--space-16);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+  }
+}

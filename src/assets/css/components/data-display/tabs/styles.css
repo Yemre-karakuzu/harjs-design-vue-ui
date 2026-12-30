@@ -1,0 +1,508 @@
+.har-tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family-interface);
+  color: var(--color-text-primary);
+
+  > .tabs {
+    position: relative;
+    min-width: 0;
+    user-select: none;
+  }
+
+  > .tabs > .container {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    scrollbar-width: none;
+    scroll-behavior: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Figma Tab Item: Md 40px, 0 12 2 iç boşluk, Body/md Regular (seçimde kalınlaşmaz), Text/secondary; seçili Text/brand */
+  > .tabs > .container > .item {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    min-width: max-content;
+    height: var(--space-40);
+    padding: 0 var(--space-12) var(--space-2);
+    border: 0;
+    border-radius: var(--radius-4) var(--radius-4) 0 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-default);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+    white-space: nowrap;
+    cursor: pointer;
+
+    > .icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-icon-secondary);
+
+      > svg {
+        width: var(--size-icon-md);
+        height: var(--size-icon-md);
+      }
+    }
+
+    &:not(.is-disabled) {
+      &:hover {
+        background-color: var(--color-transparent-neutral-8);
+      }
+
+      &:active {
+        background-color: var(--color-transparent-neutral-12);
+      }
+
+      &:not(.is-active):is(:hover, :active, :focus-visible) > .icon {
+        color: var(--color-icon-primary);
+      }
+    }
+
+    &.is-active {
+      color: var(--color-text-brand);
+
+      > .icon {
+        color: var(--color-icon-brand);
+      }
+    }
+
+    &.is-disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      > .icon {
+        color: var(--color-icon-disabled);
+      }
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: calc(var(--stroke-2) * -1);
+    }
+
+    > .label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    > .close {
+      flex-shrink: 0;
+      margin-inline-start: var(--space-2);
+    }
+  }
+
+  /* Kaydırma okları içeriğin üstünde durur; hover ve disabled hallerinde de zemin opak kalır ki
+     alttaki sekme metni görünmesin. Etkileşim katmanı zemine background-image olarak eklenir. */
+  > .tabs > .nav.har-button.har-button {
+    position: absolute;
+    z-index: 3;
+    background-color: var(--color-background-default);
+    box-shadow: 0 0 0 var(--space-4) var(--color-background-default);
+
+    &:hover:not(:disabled) {
+      background-image: linear-gradient(var(--color-transparent-neutral-8) 0 0);
+    }
+
+    &:active:not(:disabled) {
+      background-image: linear-gradient(var(--color-transparent-neutral-12) 0 0);
+    }
+
+    &:disabled {
+      opacity: 1;
+      color: var(--color-icon-disabled);
+    }
+  }
+
+  > .tabs.is-overflow::before,
+  > .tabs.is-overflow::after {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    content: "";
+  }
+
+  > .content {
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+  }
+
+  &.is-horizontal {
+    > .tabs > .container {
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-padding-inline: var(--space-36);
+    }
+
+    > .tabs.is-overflow > .container {
+      padding-inline: var(--space-36);
+    }
+
+    > .tabs.is-overflow::before,
+    > .tabs.is-overflow::after {
+      top: 0;
+      bottom: 0;
+      width: var(--space-40);
+    }
+
+    > .tabs.is-overflow::before {
+      left: 0;
+      background: linear-gradient(
+        to right,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
+        transparent 100%
+      );
+    }
+
+    > .tabs.is-overflow::after {
+      right: 0;
+      background: linear-gradient(
+        to left,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
+        transparent 100%
+      );
+    }
+
+    > .tabs > .nav.start {
+      top: 50%;
+      left: var(--space-2);
+      transform: translateY(-50%);
+    }
+
+    > .tabs > .nav.end {
+      top: 50%;
+      right: var(--space-2);
+      transform: translateY(-50%);
+    }
+
+    > .tabs > .nav.start:active:not(.disabled) {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    > .tabs > .nav.end:active:not(.disabled) {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    > .content {
+      padding-top: var(--space-16);
+    }
+  }
+
+  &.is-vertical {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--space-20);
+
+    > .tabs {
+      flex: 0 0 var(--size-160);
+      width: var(--size-160);
+      max-width: var(--size-160);
+    }
+
+    > .tabs > .container {
+      flex-direction: column;
+      align-items: stretch;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: var(--size-352);
+      scroll-padding-block: var(--space-36);
+    }
+
+    > .tabs > .container > .item {
+      justify-content: flex-start;
+      width: 100%;
+      min-width: 0;
+      border-radius: var(--radius-4) 0 0 var(--radius-4);
+    }
+
+    > .tabs.is-overflow > .container {
+      padding-block: var(--space-36);
+    }
+
+    > .tabs.is-overflow::before,
+    > .tabs.is-overflow::after {
+      right: 0;
+      left: 0;
+      height: var(--space-40);
+    }
+
+    > .tabs.is-overflow::before {
+      top: 0;
+      background: linear-gradient(
+        to bottom,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
+        transparent 100%
+      );
+    }
+
+    > .tabs.is-overflow::after {
+      bottom: 0;
+      background: linear-gradient(
+        to top,
+        var(--color-background-default) 0%,
+        color-mix(in srgb, var(--color-background-default) 70%, transparent) 55%,
+        transparent 100%
+      );
+    }
+
+    > .tabs > .nav.start {
+      top: var(--space-2);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    > .tabs > .nav.end {
+      bottom: var(--space-2);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    > .tabs > .nav.start:active:not(.disabled) {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    > .tabs > .nav.end:active:not(.disabled) {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    > .content {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 0;
+    }
+  }
+
+  /* Caner: seçili göstergesi 200ms emphasized eğriyle yeni sekmeye kayar */
+  > .tabs > .container > .indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      left var(--motion-duration-200) var(--motion-ease-emphasized),
+      width var(--motion-duration-200) var(--motion-ease-emphasized),
+      top var(--motion-duration-200) var(--motion-ease-emphasized),
+      height var(--motion-duration-200) var(--motion-ease-emphasized);
+
+    &.is-instant {
+      transition: none;
+    }
+  }
+
+  &.underline.is-horizontal > .tabs {
+    border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+
+    > .container > .indicator {
+      top: auto;
+      bottom: 0;
+      height: var(--stroke-2);
+      border-radius: var(--radius-4);
+      background: var(--color-background-brand-default);
+    }
+  }
+
+  &.underline.is-vertical > .tabs {
+    border-right: var(--stroke-1) solid var(--color-border-subtle);
+
+    > .container > .indicator {
+      left: auto;
+      right: 0;
+      width: var(--stroke-2);
+      border-radius: var(--radius-4);
+      background: var(--color-background-brand-default);
+    }
+  }
+
+  &.pill > .tabs > .container {
+    gap: var(--space-4);
+  }
+
+  &.pill > .tabs > .container > .item {
+    border: var(--stroke-1) solid transparent;
+    border-radius: var(--radius-8);
+
+    &.is-active {
+      background: var(--color-background-subtle);
+    }
+  }
+
+  /* Caner Segmented Control: Neutral/Weaker iz, 4px iç boşluk, 2px aralık, Radius/12, Border subtle */
+  &.segmented > .tabs > .container {
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-12);
+    background: var(--color-background-neutral-weaker);
+    box-shadow: inset 0 0 0 var(--stroke-1) var(--color-border-subtle);
+  }
+
+  &.segmented.is-horizontal > .tabs.is-overflow::before {
+    background: linear-gradient(
+      to right,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  &.segmented.is-horizontal > .tabs.is-overflow::after {
+    background: linear-gradient(
+      to left,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  &.segmented.is-vertical > .tabs.is-overflow::before {
+    background: linear-gradient(
+      to bottom,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  &.segmented.is-vertical > .tabs.is-overflow::after {
+    background: linear-gradient(
+      to top,
+      var(--color-background-neutral-weaker) 0%,
+      color-mix(in srgb, var(--color-background-neutral-weaker) 70%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  &.segmented > .tabs > .nav {
+    background-color: var(--color-background-neutral-weaker);
+    box-shadow: 0 0 0 var(--space-4) var(--color-background-neutral-weaker);
+  }
+
+  /* Segment: 36px, 0/12 iç boşluk, Radius/8, Text/secondary; seçili Text/primary Strong, ikon Icon/primary */
+  &.segmented > .tabs > .container > .item {
+    z-index: 1;
+    height: var(--space-36);
+    padding: 0 var(--space-12);
+    border-radius: var(--radius-8);
+
+    &.is-active {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-strong);
+
+      > .icon {
+        color: var(--color-icon-primary);
+      }
+    }
+  }
+
+  /* Seçili zemin: Background/Neutral/Selected, Shadow/subtle, Radius/8 */
+  &.segmented > .tabs > .container > .indicator {
+    border-radius: var(--radius-8);
+    background: var(--color-background-neutral-selected);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  &.folder.is-horizontal > .tabs {
+    border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+
+    > .container {
+      gap: var(--space-4);
+      align-items: flex-end;
+    }
+
+    > .container > .item {
+      border: var(--stroke-1) solid transparent;
+      border-bottom: 0;
+      border-radius: var(--radius-8) var(--radius-8) 0 0;
+      margin-bottom: calc(var(--stroke-1) * -1);
+
+      &.is-active {
+        background: var(--color-background-default);
+        border-color: var(--color-border-subtle);
+        border-top-color: var(--color-border-subtle);
+        border-bottom-color: var(--color-background-default);
+      }
+    }
+  }
+
+  &.folder.is-vertical > .tabs {
+    border-right: var(--stroke-1) solid var(--color-border-subtle);
+
+    > .container {
+      gap: var(--space-4);
+    }
+
+    > .container > .item {
+      border: var(--stroke-1) solid transparent;
+      border-right: 0;
+      border-radius: var(--radius-8) 0 0 var(--radius-8);
+      margin-right: calc(var(--stroke-1) * -1);
+
+      &.is-active {
+        background: var(--color-background-default);
+        border-color: var(--color-border-subtle);
+        border-left-width: var(--stroke-2);
+        border-left-color: var(--color-background-brand-default);
+        border-right-color: var(--color-background-default);
+      }
+    }
+  }
+
+  &.minimal > .tabs > .container {
+    gap: var(--space-4);
+  }
+
+  &.minimal > .tabs > .container > .item.is-active {
+    color: var(--color-text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-tabs > .tabs > .container {
+    scroll-behavior: auto;
+  }
+
+  .har-tabs > .tabs > .nav,
+  .har-tabs > .tabs > .container > .item,
+  .har-tabs > .tabs > .container > .indicator {
+    transition: none;
+  }
+
+  .har-tabs > .tabs > .nav:active:not(.disabled) {
+    transform: none;
+  }
+
+  .har-tabs.is-horizontal > .tabs > .nav.start:active:not(.disabled),
+  .har-tabs.is-horizontal > .tabs > .nav.end:active:not(.disabled) {
+    transform: translateY(-50%);
+  }
+
+  .har-tabs.is-vertical > .tabs > .nav.start:active:not(.disabled),
+  .har-tabs.is-vertical > .tabs > .nav.end:active:not(.disabled) {
+    transform: translateX(-50%);
+  }
+}

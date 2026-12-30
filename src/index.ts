@@ -22,13 +22,17 @@ import Chip from "./components/data-display/chip";
 import Divider from "./components/data-display/divider";
 import EmptyState from "./components/data-display/empty-state";
 import Paper from "./components/data-display/paper";
+import Tabs from "./components/data-display/tabs";
 import Timeline from "./components/data-display/timeline";
 import Typography from "./components/data-display/typography";
 
 // Feedback
 import Alert from "./components/feedback/alert";
+import Drawer from "./components/feedback/drawer";
 import Loading from "./components/feedback/loading";
+import Modal from "./components/feedback/modal";
 import Notification from "./components/feedback/notification";
+import Popover from "./components/feedback/popover";
 import PopupConfirm from "./components/feedback/popup-confirm";
 import Progress from "./components/feedback/progress";
 import Skeleton from "./components/feedback/skeleton";
@@ -67,13 +71,17 @@ export {
   Divider,
   EmptyState,
   Paper,
+  Tabs,
   Timeline,
   Typography,
 
   // Feedback
   Alert,
+  Drawer,
   Loading,
+  Modal,
   Notification,
+  Popover,
   PopupConfirm,
   Progress,
   Skeleton,

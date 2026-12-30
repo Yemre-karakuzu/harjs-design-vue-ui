@@ -115,7 +115,8 @@ export interface StepProps {
 /** Holds panel metrics and window toggles for dynamic horizontal navigation hubs. */
 export interface TabProps {
   title: string;
-  content: VNodeChild;
+  /** Verilmezse içerik, sekmeyi gösteren bileşenin varsayılan slot'undan gelir. */
+  content?: VNodeChild;
   icon?: Icon;
   disabled?: boolean;
   config?: { canBeClosed?: boolean };

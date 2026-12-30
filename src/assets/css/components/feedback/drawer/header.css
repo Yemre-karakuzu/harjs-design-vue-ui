@@ -1,0 +1,36 @@
+.har-drawer-wrapper {
+  > .har-drawer {
+    > .header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-16);
+      flex-shrink: 0;
+      padding: var(--space-20);
+
+      > .har-typography-title {
+        min-width: 0;
+        margin: 0;
+        font-size: var(--font-size-16);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-24);
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-wrap: nowrap;
+      }
+
+      &.bare {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        height: auto;
+        padding: var(--space-12);
+        border: 0;
+        background: transparent;
+      }
+    }
+  }
+}
