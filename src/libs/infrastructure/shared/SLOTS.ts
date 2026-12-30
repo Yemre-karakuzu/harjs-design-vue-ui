@@ -1,4 +1,4 @@
-import { Comment, Fragment, Text } from "vue";
+import { Comment, Fragment, Text, camelize, cloneVNode } from "vue";
 import type { VNode, VNodeChild } from "vue";
 
 class SLOTS {
@@ -23,13 +23,26 @@ class SLOTS {
     return this.IsEmpty(nodes) ? fallback : nodes;
   };
 
-  /** `v-for` ve `v-if` sarmalayıcılarını açıp yalnızca elemanları döner; React.Children.toArray karşılığı. */
-  public GetElements = (nodes?: VNode[]): VNode[] =>
+  /** `v-for` ve `v-if` sarmalayıcılarını açar; yorumları ve boş metinleri atar. */
+  public Flatten = (nodes?: VNode[]): VNode[] =>
     (nodes ?? []).flatMap((node) => {
-      if (node.type === Comment || node.type === Text) return [];
-      if (node.type === Fragment) return Array.isArray(node.children) ? this.GetElements(node.children as VNode[]) : [];
-      return [node];
+      if (node.type === Fragment) return Array.isArray(node.children) ? this.Flatten(node.children as VNode[]) : [];
+      return this.IsEmpty([node]) ? [] : [node];
     });
+
+  /** Sarmalayıcıları açıp yalnızca elemanları döner; React.Children.toArray karşılığı. */
+  public GetElements = (nodes?: VNode[]): VNode[] => this.Flatten(nodes).filter((node) => node.type !== Text);
+
+  /** Elemana yalnızca kendisinde verilmemiş prop'ları ekler; grupların ortak ayarları çocuğunkini ezmez. */
+  public WithDefaults = (node: VNode, defaults: Record<string, unknown>): VNode => {
+    // Şablonda `upper-case`, JSX'te `upperCase` yazılır; ikisi aynı prop sayılır
+    const own = new Set(
+      Object.entries(node.props ?? {})
+        .filter(([, value]) => value !== undefined)
+        .map(([key]) => camelize(key)),
+    );
+    return cloneVNode(node, Object.fromEntries(Object.entries(defaults).filter(([key]) => !own.has(camelize(key)))));
+  };
 }
 
 export default new SLOTS();
