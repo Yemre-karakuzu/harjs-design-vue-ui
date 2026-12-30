@@ -1102,7 +1102,10 @@ export const collectCollapsedIds = (
       .filter((id) => !openIds.has(id)),
   );
 
-/** Sürüklenen kenarı ızgaraya ve çalışma saatlerine oturtur; sürüklenmeyen kenar değişmez. */
+/**
+ * Sürüklenen görevin yeni aralığı. Taşımada başlangıç ızgaraya ve çalışma saatine oturur, süre korunur;
+ * boyutlandırmada yalnız tutulan kenar değişir.
+ */
 export const resolveDraggedRange = (options: {
   mode: Exclude<GanttTaskChangePayload["reason"], "update">;
   start: Date;
@@ -1125,19 +1128,8 @@ export const resolveDraggedRange = (options: {
     return enforceMinDuration(start, next, minDurationMs);
   }
 
-  const snapped = snapDate(addMs(start, deltaMs), snap);
-  const duration = end.getTime() - start.getTime();
-  // Kilometre taşının süresi yoktur, taşınınca da olmaz
-  if (duration === 0) {
-    const next = clampToWorkingTimeSameDay(snapped, calendar, "start");
-    return { start: next, end: next };
-  }
-
-  return enforceMinDuration(
-    clampToWorkingTimeSameDay(snapped, calendar, "start"),
-    clampToWorkingTimeSameDay(addMs(snapped, duration), calendar, "end"),
-    minDurationMs,
-  );
+  const next = clampToWorkingTimeSameDay(snapDate(addMs(start, deltaMs), snap), calendar, "start");
+  return { start: next, end: addMs(next, end.getTime() - start.getTime()) };
 };
 
 const toTime = (value: GanttDateInput) => parseGanttDate(value)?.getTime();
