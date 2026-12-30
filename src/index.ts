@@ -43,11 +43,14 @@ import Tooltip from "./components/feedback/tooltip";
 
 // Navigation
 import Breadcrumb from "./components/navigation/breadcrumb";
+import Menu from "./components/navigation/menu";
 import Steps from "./components/navigation/steps";
 import Wizard from "./components/navigation/wizard";
 
 // Layout
 import GridSystem from "./components/layout/grid-system";
+import Layout from "./components/layout/layout";
+import Splitter, { useSplitter } from "./components/layout/splitter";
 
 import Icon from "./components/icons";
 
@@ -99,11 +102,14 @@ export {
 
   // Navigation
   Breadcrumb,
+  Menu,
   Steps,
   Wizard,
 
   // Layout
   GridSystem,
+  Layout,
+  Splitter,
 
   // Icons
   Icon,
@@ -116,4 +122,5 @@ export {
   useNotification,
   useConfirm,
   useLoading,
+  useSplitter,
 };

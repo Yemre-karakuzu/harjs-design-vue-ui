@@ -36,6 +36,16 @@ export type {
   TimelineSize,
 } from "../../../components/data-display/timeline/IProps";
 
+export type {
+  ISplitterConfig,
+  ISplitterHandle,
+  ISplitterPanelConfig,
+  ISplitterPanelProps,
+  ISplitterTexts,
+  SplitterOrientation,
+  SplitterSize,
+} from "../../../components/layout/splitter/IProps";
+
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
 // ============================================================================
