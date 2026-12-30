@@ -1,6 +1,31 @@
 import type { VNode, VNodeChild } from "vue";
 
 // Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir.
+export type {
+  DependencyPath as GanttDependencyPath,
+  FlatRow as GanttRow,
+  GanttColumn,
+  GanttConfig,
+  GanttDensity,
+  GanttDependency,
+  GanttDependencyType,
+  GanttFilterState,
+  GanttResource,
+  GanttSelectionChangePayload,
+  GanttSnapUnit,
+  GanttTaskChangePayload,
+  GanttTaskStatus,
+  GanttTaskType,
+  GanttTheme,
+  GanttViewMode,
+  GanttWorkingCalendar,
+  GanttZoomLevel,
+  Task as GanttTask,
+  TaskBarLayout as GanttTaskBar,
+} from "../../../components/charts/gantt/IProps";
+
+export type { Config as DiagramConfig } from "../../../components/data-display/diagram/IProps";
+
 export type { CalendarConfig, CalendarEvent } from "../../../components/data-display/calendar/IProps";
 export type { KanbanBoardQuery } from "../../../components/data-display/kanban-board/IProps";
 

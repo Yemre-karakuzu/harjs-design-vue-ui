@@ -16,6 +16,7 @@ import TextEditor from "./components/form/text-editor";
 import Upload from "./components/form/upload";
 
 // Charts
+import Gantt from "./components/charts/gantt";
 import Pie from "./components/charts/pie";
 
 // Data Display
@@ -26,6 +27,7 @@ import Calendar from "./components/data-display/calendar";
 import Card from "./components/data-display/card";
 import Chip from "./components/data-display/chip";
 import DnD from "./components/data-display/dnd";
+import Diagram from "./components/data-display/diagram";
 import Divider from "./components/data-display/divider";
 import EmptyState from "./components/data-display/empty-state";
 import KanbanBoard from "./components/data-display/kanban-board";
@@ -87,6 +89,7 @@ export {
   Upload,
 
   // Charts
+  Gantt,
   Pie,
 
   // Data Display
@@ -96,6 +99,7 @@ export {
   Calendar,
   Card,
   Chip,
+  Diagram,
   Divider,
   DnD,
   EmptyState,
