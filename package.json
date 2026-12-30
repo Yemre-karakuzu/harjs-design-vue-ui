@@ -61,7 +61,7 @@
     "ui",
     "design"
   ],
-  "author": "Kaan ÇETİN",
+  "author": "Yunus Emre KARAKUZU, Kaan ÇETİN",
   "license": "MIT",
   "peerDependencies": {
     "vue": ">=3.5.0"
