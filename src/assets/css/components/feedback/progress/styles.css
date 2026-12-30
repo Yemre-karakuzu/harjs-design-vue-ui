@@ -1,0 +1,439 @@
+@import url("./color.css");
+
+@property --har-progress-sheen {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Figma Linear Progress: Radius/full; Sm/Md/Lg yükseklikleri Spacing/4, 8, 12. Renkler color.css'te (şablondan üretilir). */
+.har-progress {
+
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: var(--space-8);
+  border-radius: var(--radius-full);
+  cursor: default;
+
+  &.size-xs {
+    height: var(--space-2);
+  }
+
+  &.size-sm {
+    height: var(--space-4);
+  }
+
+  &.size-md {
+    height: var(--space-8);
+  }
+
+  &.size-lg {
+    height: var(--space-12);
+  }
+
+  &.size-xl {
+    height: var(--space-16);
+  }
+
+  &.size-2xl {
+    height: var(--space-20);
+  }
+
+  &.is-visible-value {
+    margin-top: var(--space-24);
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  > .bar {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: 32%;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  > .value {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(var(--har-progress-value) * 1%);
+    max-width: 100%;
+    overflow: visible;
+    border-radius: var(--radius-full);
+    transition: width var(--motion-duration-240) var(--motion-ease-emphasized);
+
+    > .shine {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        width: 46%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in srgb, var(--color-text-on-dark) 50%, transparent),
+          transparent
+        );
+        animation: har-progress-shine var(--motion-duration-2400) ease-in-out infinite;
+      }
+    }
+
+    > span:not(.shine) {
+      position: absolute;
+      top: calc(var(--space-20) * -1);
+      inset-inline-end: 0;
+      width: auto;
+      height: var(--space-16);
+      padding: 0 var(--space-6);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-16);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(var(--space-4));
+      pointer-events: none;
+      z-index: 1;
+      transition:
+        opacity var(--motion-duration-160) ease,
+        transform var(--motion-duration-160) ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: solid var(--space-2) transparent;
+      }
+    }
+  }
+
+  &:hover > .value > .shine::after {
+    animation-duration: 1.35s;
+  }
+
+  &:hover > .value > span:not(.shine),
+  &.is-visible-value > .value > span:not(.shine) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &.is-visible-value > .value > span:not(.shine) {
+    animation: har-progress-label var(--motion-duration-2800) ease-in-out infinite;
+  }
+
+  &.is-idle > .value > span:not(.shine) {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+  }
+
+  &.is-idle > .bar::after {
+    opacity: 0.28;
+    animation: har-progress-idle var(--motion-duration-2800) ease-in-out infinite;
+  }
+
+  &.is-idle > .value,
+  &.is-complete > .value {
+    > .shine {
+      display: none;
+    }
+  }
+
+  &.type-circle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: var(--space-56);
+    height: var(--space-56);
+    border-radius: 0;
+
+    &.size-xs {
+      width: var(--space-32);
+      height: var(--space-32);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-4);
+      }
+    }
+
+    &.size-sm {
+      width: var(--space-40);
+      height: var(--space-40);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-4);
+      }
+    }
+
+    &.size-md {
+      width: var(--space-56);
+      height: var(--space-56);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-6);
+      }
+    }
+
+    &.size-lg {
+      width: var(--space-64);
+      height: var(--space-64);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-6);
+      }
+    }
+
+    &.size-xl {
+      width: var(--space-80);
+      height: var(--space-80);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-8);
+      }
+    }
+
+    &.size-2xl {
+      width: var(--space-120);
+      height: var(--space-120);
+
+      > svg > :is(.bar, .value, .shine) {
+        stroke-width: var(--space-8);
+      }
+    }
+
+    &.is-visible-value {
+      margin-top: 0;
+    }
+
+    > svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+
+      > .bar,
+      > .value,
+      > .shine {
+        fill: none;
+        stroke-width: var(--space-6);
+        stroke-linecap: round;
+      }
+
+      > .bar {
+        position: static;
+      }
+
+      > .value {
+        position: static;
+        width: auto;
+        max-width: none;
+        background-color: transparent;
+        box-shadow: none;
+        stroke-dasharray: 100;
+        stroke-dashoffset: calc(100 - var(--har-progress-value));
+        transition: stroke-dashoffset var(--motion-duration-420)
+          var(--motion-ease-emphasized);
+      }
+
+      > .shine {
+        --har-progress-sheen: 0;
+        stroke-dasharray: min(18, var(--har-progress-value))
+          calc(100 - min(18, var(--har-progress-value)));
+        stroke-dashoffset: calc(
+          var(--har-progress-sheen) *
+            (min(18, var(--har-progress-value)) - var(--har-progress-value))
+        );
+        animation:
+          har-progress-circle-sheen-move var(--motion-duration-2600) linear infinite,
+          har-progress-circle-sheen-fade var(--motion-duration-2600) linear infinite;
+      }
+    }
+
+    > .percent {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 0;
+      background-color: transparent;
+      font-size: var(--font-size-12);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-16);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--motion-duration-160) ease;
+    }
+
+    &.size-xs > .percent,
+    &.size-sm > .percent {
+      font-size: var(--font-size-10);
+    }
+
+    &.size-lg > .percent,
+    &.size-xl > .percent {
+      font-size: var(--font-size-14);
+    }
+
+    &.size-2xl > .percent {
+      font-size: var(--font-size-18);
+    }
+
+    &:hover > .percent,
+    &.is-visible-value > .percent {
+      opacity: 1;
+    }
+
+    &:not(.is-idle):hover > svg > .shine {
+      animation-duration: 2s, 2s;
+    }
+
+    &.is-idle > svg > .value {
+      opacity: 0;
+    }
+
+    &.is-idle > svg > .shine {
+      stroke-dasharray: 14 86;
+      stroke-dashoffset: 0;
+      animation: har-progress-circle-idle var(--motion-duration-2800) ease-in-out infinite;
+    }
+
+    &.is-complete > svg > .value {
+      stroke-linecap: butt;
+    }
+  }
+}
+
+[dir="rtl"] .har-progress > .value > .shine::after,
+[dir="rtl"] .har-progress > .bar::after {
+  animation-direction: reverse;
+}
+
+@keyframes har-progress-shine {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes har-progress-idle {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(280%);
+    opacity: 0;
+  }
+}
+
+@keyframes har-progress-circle-sheen-move {
+  from {
+    --har-progress-sheen: 0;
+  }
+  to {
+    --har-progress-sheen: 1;
+  }
+}
+
+@keyframes har-progress-circle-sheen-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@keyframes har-progress-circle-idle {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes har-progress-label {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--space-2) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-progress > .bar::after,
+  .har-progress > .value > .shine::after,
+  .har-progress.is-visible-value > .value > span:not(.shine),
+  .har-progress.type-circle > svg > .shine {
+    animation: none;
+  }
+
+  .har-progress.is-idle > .bar::after {
+    opacity: 0;
+  }
+
+  .har-progress.is-idle.type-circle > svg > .shine {
+    opacity: 0;
+  }
+
+  .har-progress > .value,
+  .har-progress.type-circle > svg > .value {
+    transition: none;
+  }
+
+  .har-progress > .value > span:not(.shine) {
+    transform: none;
+    transition: none;
+  }
+}

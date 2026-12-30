@@ -1,0 +1,206 @@
+@import url("./statuses.css");
+
+/* Figma Alert: 12/16 boşluk, 12 gap, Radius/8, Stroke/1, Body/md; başlık Body/md Strong, başlık-mesaj arası 2px */
+.har-alert {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  min-height: var(--space-48);
+  padding: var(--space-12) var(--space-16);
+  border: var(--stroke-1) solid transparent;
+  border-radius: var(--radius-8);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-default);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+  overflow-wrap: anywhere;
+
+  > .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: var(--line-height-20);
+    line-height: 0;
+  }
+
+  > .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+    min-width: 0;
+
+    > .heading {
+      font-weight: var(--font-weight-strong);
+    }
+
+    > .heading + * {
+      color: var(--color-text-secondary);
+    }
+
+    > p {
+      margin: 0;
+    }
+
+    .har-alert-tag {
+      display: inline;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-4);
+      background-color: var(--color-transparent-neutral-8);
+      font-weight: var(--font-weight-strong);
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      > li.message {
+        position: relative;
+        padding-left: var(--space-16);
+
+        &::before {
+          position: absolute;
+          top: calc(var(--line-height-20) / 2 - var(--space-2));
+          left: var(--space-4);
+          width: var(--space-4);
+          height: var(--space-4);
+          border-radius: var(--radius-full);
+          background-color: currentColor;
+          content: "";
+        }
+      }
+
+      > li.group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+        padding-left: var(--space-12);
+        border-left: var(--stroke-1) solid var(--color-border-subtle);
+      }
+    }
+  }
+
+  /* Neutral görünüm (Figma Appearance = Neutral): Background/Alert/neutral + Border subtle, ikon tonu korunur */
+  &:is(.outlined, .dashed) {
+    background-color: var(--color-background-alert-neutral);
+    border-color: var(--color-border-subtle);
+  }
+
+  &.dashed {
+    border-style: dashed;
+  }
+
+  &.surface-borderless {
+    border-color: transparent;
+  }
+
+  &.borderless {
+    padding-inline: 0;
+  }
+
+  /* Dolu görünüm: tonun Default yüzeyi, metin ve ikon Text/on-dark */
+  &.filled {
+    color: var(--color-text-on-dark);
+
+    > .icon,
+    > .body > .heading + * {
+      color: var(--color-text-on-dark);
+    }
+
+    .har-alert-tag {
+      background-color: color-mix(in srgb, var(--color-text-on-dark) 20%, transparent);
+    }
+  }
+
+  &.has-bar {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+  }
+
+  &.has-bar-start::before {
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--stroke-3);
+  }
+
+  &.has-bar-end::before {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--stroke-3);
+  }
+
+  &.has-bar-top::before {
+    inset-inline: 0;
+    inset-block-start: 0;
+    height: var(--stroke-3);
+  }
+
+  &.has-bar-bottom::before {
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: var(--stroke-3);
+  }
+
+  &.bar-size-2:is(.has-bar-start, .has-bar-end)::before {
+    width: var(--stroke-2);
+  }
+
+  &.bar-size-2:is(.has-bar-top, .has-bar-bottom)::before {
+    height: var(--stroke-2);
+  }
+
+  &.bar-size-4:is(.has-bar-start, .has-bar-end)::before {
+    width: var(--stroke-4);
+  }
+
+  &.bar-size-4:is(.has-bar-top, .has-bar-bottom)::before {
+    height: var(--stroke-4);
+  }
+
+  &.radius-0 {
+    border-radius: var(--radius-0);
+  }
+  &.radius-2 {
+    border-radius: var(--radius-2);
+  }
+  &.radius-4 {
+    border-radius: var(--radius-4);
+  }
+  &.radius-6 {
+    border-radius: var(--radius-6);
+  }
+  &.radius-8 {
+    border-radius: var(--radius-8);
+  }
+  &.radius-12 {
+    border-radius: var(--radius-12);
+  }
+  &.radius-16 {
+    border-radius: var(--radius-16);
+  }
+  &.radius-20 {
+    border-radius: var(--radius-20);
+  }
+  &.radius-40 {
+    border-radius: var(--radius-40);
+  }
+  &.radius-full {
+    border-radius: var(--radius-full);
+  }
+}

@@ -1,0 +1,90 @@
+.har-pie-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-16) 0;
+
+  > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0 var(--space-32);
+
+    > .har-pie-chart {
+      position: relative;
+      width: var(--size-200);
+      height: var(--size-200);
+      border-radius: var(--radius-full);
+      user-select: none;
+
+      > article {
+        position: absolute;
+        inset: var(--space-8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--color-background-floating);
+        border-radius: var(--radius-full);
+        box-shadow: inset 0 0 0 var(--space-4) var(--color-border-subtle);
+        color: var(--color-text-secondary);
+      }
+    }
+
+    > .information-field {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: var(--space-8) 0;
+      width: 100%;
+
+      > article {
+        display: flex;
+        flex-direction: row;
+        flex: 2;
+        align-items: center;
+        gap: 0 var(--space-8);
+
+        > span:first-child {
+          position: relative;
+          min-width: var(--space-28);
+          min-height: var(--space-16);
+          padding-left: var(--space-12);
+          border-radius: var(--radius-4);
+          color: var(--white);
+          font-size: var(--font-size-12);
+          font-weight: var(--font-weight-stronger);
+          line-height: var(--line-height-16);
+          overflow: hidden;
+        }
+
+        > span:first-child::before {
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          content: "%";
+          background-color: var(--color-transparent-neutral-12);
+          width: var(--space-12);
+          font-size: var(--font-size-10);
+          text-align: center;
+        }
+
+        > span:last-child {
+          font-size: var(--font-size-12);
+        }
+      }
+    }
+  }
+
+  > .title {
+    width: 100%;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-20);
+    font-weight: var(--font-weight-stronger);
+    text-align: left;
+  }
+}

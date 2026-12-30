@@ -1,0 +1,96 @@
+/* Figma Alert: Tone = Info | Success | Warning | Danger.
+   Tinted (surface) yüzey Background/{Tone}/Weakest, çerçeve Border/{Tone}/Weakest, ikon Icon/{tone}. */
+.har-alert {
+  &.information {
+    > .icon {
+      color: var(--color-icon-info);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-info-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-info-weakest);
+    }
+
+    &.filled {
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-info);
+    }
+  }
+
+  &.success {
+    > .icon {
+      color: var(--color-icon-success);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-success-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-success-weakest);
+    }
+
+    &.filled {
+      background-color: var(--green-600);
+      border-color: var(--green-600);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-success);
+    }
+  }
+
+  &.warning {
+    > .icon {
+      color: var(--color-icon-warning);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-warning-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-warning-weakest);
+    }
+
+    &.filled {
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-warning);
+    }
+  }
+
+  &.danger {
+    > .icon {
+      color: var(--color-icon-danger);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+    }
+
+    &.surface {
+      border-color: var(--color-border-danger-weakest);
+    }
+
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
+    }
+
+    &.has-bar::before {
+      background-color: var(--color-icon-danger);
+    }
+  }
+
+}
