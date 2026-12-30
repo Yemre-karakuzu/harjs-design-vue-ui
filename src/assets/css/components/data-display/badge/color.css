@@ -1,0 +1,1257 @@
+.har-badge.primary {
+  > .har-badge-count {
+    background-color: var(--color-background-brand-default);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--color-background-brand-default);
+    color: var(--color-background-brand-default);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--color-background-brand-default);
+      border-color: var(--color-background-brand-default);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-brand-weakest);
+      border-color: light-dark(var(--primary-300), var(--primary-700));
+      color: var(--color-text-brand);
+
+      > .icon {
+        color: var(--color-icon-brand);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-brand);
+      color: var(--color-text-brand);
+    }
+
+    &.borderless {
+      color: var(--color-text-brand);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--color-background-brand-strong);
+        border-color: var(--color-background-brand-strong);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          var(--color-transparent-brand-8),
+          var(--color-transparent-brand-8)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.primary {
+  > .har-badge-ribbon {
+    background-color: var(--color-background-brand-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--color-background-brand-stronger);
+    border-bottom-color: var(--color-background-brand-stronger);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--color-background-brand-stronger);
+    border-bottom-color: var(--color-background-brand-stronger);
+  }
+}
+
+.har-badge.secondary {
+  > .har-badge-count {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-background-neutral-default);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-neutral-weaker);
+      color: var(--color-text-secondary);
+
+      > .icon {
+        color: var(--color-icon-secondary);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-default);
+      color: var(--color-text-secondary);
+    }
+
+    &.borderless {
+      color: var(--color-text-secondary);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--color-background-neutral-strong);
+        border-color: var(--color-background-neutral-strong);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.secondary {
+  > .har-badge-ribbon {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--color-background-neutral-stronger);
+    border-bottom-color: var(--color-background-neutral-stronger);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--color-background-neutral-stronger);
+    border-bottom-color: var(--color-background-neutral-stronger);
+  }
+}
+
+.har-badge.gray {
+  > .har-badge-count {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-background-neutral-default);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-neutral-weaker);
+      color: var(--color-text-secondary);
+
+      > .icon {
+        color: var(--color-icon-secondary);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-default);
+      color: var(--color-text-secondary);
+    }
+
+    &.borderless {
+      color: var(--color-text-secondary);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--color-background-neutral-strong);
+        border-color: var(--color-background-neutral-strong);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.gray {
+  > .har-badge-ribbon {
+    background-color: var(--color-background-neutral-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--color-background-neutral-stronger);
+    border-bottom-color: var(--color-background-neutral-stronger);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--color-background-neutral-stronger);
+    border-bottom-color: var(--color-background-neutral-stronger);
+  }
+}
+
+.har-badge.information {
+  > .har-badge-count {
+    background-color: var(--blue-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--blue-600);
+    color: var(--blue-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-info-weakest);
+      border-color: var(--color-border-info-weaker);
+      color: var(--color-text-info);
+
+      > .icon {
+        color: var(--color-icon-info);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--blue-700), var(--blue-400));
+      color: var(--color-text-info);
+    }
+
+    &.borderless {
+      color: var(--color-text-info);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--blue-700);
+        border-color: var(--blue-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--blue-500) 8%, transparent),
+          color-mix(in srgb, var(--blue-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.information {
+  > .har-badge-ribbon {
+    background-color: var(--blue-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
+  }
+}
+
+.har-badge.success {
+  > .har-badge-count {
+    background-color: var(--green-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--green-600);
+    color: var(--green-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--green-600);
+      border-color: var(--green-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-success-weakest);
+      border-color: var(--color-border-success-weaker);
+      color: var(--color-text-success);
+
+      > .icon {
+        color: var(--color-icon-success);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--green-700), var(--green-400));
+      color: var(--color-text-success);
+    }
+
+    &.borderless {
+      color: var(--color-text-success);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--green-700);
+        border-color: var(--green-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--green-500) 8%, transparent),
+          color-mix(in srgb, var(--green-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.success {
+  > .har-badge-ribbon {
+    background-color: var(--green-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--green-800);
+    border-bottom-color: var(--green-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--green-800);
+    border-bottom-color: var(--green-800);
+  }
+}
+
+.har-badge.warning {
+  > .har-badge-count {
+    background-color: var(--orange-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--orange-600);
+    color: var(--orange-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-warning-weakest);
+      border-color: var(--color-border-warning-weaker);
+      color: var(--color-text-warning);
+
+      > .icon {
+        color: var(--color-icon-warning);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--orange-700), var(--orange-400));
+      color: var(--color-text-warning);
+    }
+
+    &.borderless {
+      color: var(--color-text-warning);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--orange-700);
+        border-color: var(--orange-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--orange-500) 8%, transparent),
+          color-mix(in srgb, var(--orange-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.warning {
+  > .har-badge-ribbon {
+    background-color: var(--orange-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
+  }
+}
+
+.har-badge.danger {
+  > .har-badge-count {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-background-danger-default);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+      border-color: var(--color-border-danger-weaker);
+      color: var(--color-text-danger);
+
+      > .icon {
+        color: var(--color-icon-danger);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-danger);
+      color: var(--color-text-danger);
+    }
+
+    &.borderless {
+      color: var(--color-text-danger);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--color-background-danger-strong);
+        border-color: var(--color-background-danger-strong);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          var(--color-transparent-danger-8),
+          var(--color-transparent-danger-8)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.danger {
+  > .har-badge-ribbon {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--color-background-danger-stronger);
+    border-bottom-color: var(--color-background-danger-stronger);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--color-background-danger-stronger);
+    border-bottom-color: var(--color-background-danger-stronger);
+  }
+}
+
+.har-badge.red {
+  > .har-badge-count {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-background-danger-default);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+      border-color: var(--color-border-danger-weaker);
+      color: var(--color-text-danger);
+
+      > .icon {
+        color: var(--color-icon-danger);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-danger);
+      color: var(--color-text-danger);
+    }
+
+    &.borderless {
+      color: var(--color-text-danger);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--color-background-danger-strong);
+        border-color: var(--color-background-danger-strong);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          var(--color-transparent-danger-8),
+          var(--color-transparent-danger-8)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.red {
+  > .har-badge-ribbon {
+    background-color: var(--color-background-danger-default);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--color-background-danger-stronger);
+    border-bottom-color: var(--color-background-danger-stronger);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--color-background-danger-stronger);
+    border-bottom-color: var(--color-background-danger-stronger);
+  }
+}
+
+.har-badge.blue {
+  > .har-badge-count {
+    background-color: var(--blue-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--blue-600);
+    color: var(--blue-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--blue-50), var(--blue-950));
+      border-color: light-dark(var(--blue-300), var(--blue-700));
+      color: light-dark(var(--blue-700), var(--blue-400));
+
+      > .icon {
+        color: light-dark(var(--blue-700), var(--blue-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--blue-700), var(--blue-400));
+      color: light-dark(var(--blue-700), var(--blue-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--blue-700), var(--blue-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--blue-700);
+        border-color: var(--blue-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--blue-500) 8%, transparent),
+          color-mix(in srgb, var(--blue-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.blue {
+  > .har-badge-ribbon {
+    background-color: var(--blue-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--blue-800);
+    border-bottom-color: var(--blue-800);
+  }
+}
+
+.har-badge.purple {
+  > .har-badge-count {
+    background-color: var(--purple-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--purple-600);
+    color: var(--purple-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--purple-600);
+      border-color: var(--purple-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--purple-50), var(--purple-950));
+      border-color: light-dark(var(--purple-300), var(--purple-700));
+      color: light-dark(var(--purple-700), var(--purple-400));
+
+      > .icon {
+        color: light-dark(var(--purple-700), var(--purple-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--purple-700), var(--purple-400));
+      color: light-dark(var(--purple-700), var(--purple-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--purple-700), var(--purple-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--purple-700);
+        border-color: var(--purple-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--purple-500) 8%, transparent),
+          color-mix(in srgb, var(--purple-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.purple {
+  > .har-badge-ribbon {
+    background-color: var(--purple-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--purple-800);
+    border-bottom-color: var(--purple-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--purple-800);
+    border-bottom-color: var(--purple-800);
+  }
+}
+
+.har-badge.pink {
+  > .har-badge-count {
+    background-color: var(--pink-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--pink-600);
+    color: var(--pink-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--pink-600);
+      border-color: var(--pink-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--pink-50), var(--pink-950));
+      border-color: light-dark(var(--pink-300), var(--pink-700));
+      color: light-dark(var(--pink-700), var(--pink-400));
+
+      > .icon {
+        color: light-dark(var(--pink-700), var(--pink-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--pink-700), var(--pink-400));
+      color: light-dark(var(--pink-700), var(--pink-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--pink-700), var(--pink-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--pink-700);
+        border-color: var(--pink-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--pink-500) 8%, transparent),
+          color-mix(in srgb, var(--pink-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.pink {
+  > .har-badge-ribbon {
+    background-color: var(--pink-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--pink-800);
+    border-bottom-color: var(--pink-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--pink-800);
+    border-bottom-color: var(--pink-800);
+  }
+}
+
+.har-badge.orange {
+  > .har-badge-count {
+    background-color: var(--orange-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--orange-600);
+    color: var(--orange-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--orange-50), var(--orange-950));
+      border-color: light-dark(var(--orange-300), var(--orange-700));
+      color: light-dark(var(--orange-700), var(--orange-400));
+
+      > .icon {
+        color: light-dark(var(--orange-700), var(--orange-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--orange-700), var(--orange-400));
+      color: light-dark(var(--orange-700), var(--orange-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--orange-700), var(--orange-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--orange-700);
+        border-color: var(--orange-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--orange-500) 8%, transparent),
+          color-mix(in srgb, var(--orange-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.orange {
+  > .har-badge-ribbon {
+    background-color: var(--orange-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--orange-800);
+    border-bottom-color: var(--orange-800);
+  }
+}
+
+.har-badge.yellow {
+  > .har-badge-count {
+    background-color: var(--yellow-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--yellow-600);
+    color: var(--yellow-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--yellow-600);
+      border-color: var(--yellow-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--yellow-50), var(--yellow-950));
+      border-color: light-dark(var(--yellow-300), var(--yellow-700));
+      color: light-dark(var(--yellow-700), var(--yellow-400));
+
+      > .icon {
+        color: light-dark(var(--yellow-700), var(--yellow-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--yellow-700), var(--yellow-400));
+      color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--yellow-700);
+        border-color: var(--yellow-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--yellow-500) 8%, transparent),
+          color-mix(in srgb, var(--yellow-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.yellow {
+  > .har-badge-ribbon {
+    background-color: var(--yellow-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--yellow-800);
+    border-bottom-color: var(--yellow-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--yellow-800);
+    border-bottom-color: var(--yellow-800);
+  }
+}
+
+.har-badge.green {
+  > .har-badge-count {
+    background-color: var(--green-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--green-600);
+    color: var(--green-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--green-600);
+      border-color: var(--green-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--green-50), var(--green-950));
+      border-color: light-dark(var(--green-300), var(--green-700));
+      color: light-dark(var(--green-700), var(--green-400));
+
+      > .icon {
+        color: light-dark(var(--green-700), var(--green-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--green-700), var(--green-400));
+      color: light-dark(var(--green-700), var(--green-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--green-700), var(--green-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--green-700);
+        border-color: var(--green-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--green-500) 8%, transparent),
+          color-mix(in srgb, var(--green-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.green {
+  > .har-badge-ribbon {
+    background-color: var(--green-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--green-800);
+    border-bottom-color: var(--green-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--green-800);
+    border-bottom-color: var(--green-800);
+  }
+}
+
+.har-badge.teal {
+  > .har-badge-count {
+    background-color: var(--teal-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--teal-600);
+    color: var(--teal-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--teal-600);
+      border-color: var(--teal-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--teal-50), var(--teal-950));
+      border-color: light-dark(var(--teal-300), var(--teal-700));
+      color: light-dark(var(--teal-700), var(--teal-400));
+
+      > .icon {
+        color: light-dark(var(--teal-700), var(--teal-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--teal-700), var(--teal-400));
+      color: light-dark(var(--teal-700), var(--teal-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--teal-700), var(--teal-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--teal-700);
+        border-color: var(--teal-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--teal-500) 8%, transparent),
+          color-mix(in srgb, var(--teal-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.teal {
+  > .har-badge-ribbon {
+    background-color: var(--teal-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--teal-800);
+    border-bottom-color: var(--teal-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--teal-800);
+    border-bottom-color: var(--teal-800);
+  }
+}
+
+.har-badge.cyan {
+  > .har-badge-count {
+    background-color: var(--cyan-600);
+    color: var(--color-text-on-dark);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--cyan-600);
+    color: var(--cyan-600);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--cyan-600);
+      border-color: var(--cyan-600);
+      color: var(--color-text-on-dark);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--cyan-50), var(--cyan-950));
+      border-color: light-dark(var(--cyan-300), var(--cyan-700));
+      color: light-dark(var(--cyan-700), var(--cyan-400));
+
+      > .icon {
+        color: light-dark(var(--cyan-700), var(--cyan-400));
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--cyan-700), var(--cyan-400));
+      color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+
+    &.borderless {
+      color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--cyan-700);
+        border-color: var(--cyan-700);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--cyan-500) 8%, transparent),
+          color-mix(in srgb, var(--cyan-500) 8%, transparent)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.cyan {
+  > .har-badge-ribbon {
+    background-color: var(--cyan-600);
+    color: var(--color-text-on-dark);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--cyan-800);
+    border-bottom-color: var(--cyan-800);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--cyan-800);
+    border-bottom-color: var(--cyan-800);
+  }
+}
+
+.har-badge.white {
+  > .har-badge-count {
+    background-color: var(--color-background-floating);
+    color: var(--color-text-primary);
+  }
+
+  > .har-badge-dot {
+    background-color: var(--color-background-floating);
+    color: var(--color-background-floating);
+  }
+
+  &.token {
+    &.filled {
+      background-color: var(--color-background-floating);
+      border-color: var(--color-background-floating);
+      color: var(--color-text-primary);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-default);
+      border-color: var(--color-border-subtle);
+      color: var(--color-text-primary);
+
+      > .icon {
+        color: var(--color-icon-primary);
+      }
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-default);
+      color: var(--color-text-primary);
+    }
+
+    &.borderless {
+      color: var(--color-text-primary);
+    }
+
+    &:is(.interactive, .is-hover):not(:disabled, .disabled) {
+      &.filled:is(:hover, .is-hover) {
+        background-color: var(--color-background-subtle);
+        border-color: var(--color-background-subtle);
+      }
+
+      &:not(.filled):is(:hover, .is-hover) {
+        background-image: linear-gradient(
+          var(--color-transparent-neutral-8),
+          var(--color-transparent-neutral-8)
+        );
+      }
+    }
+  }
+}
+
+.har-badge-ribbon-host.white {
+  > .har-badge-ribbon {
+    background-color: var(--color-background-floating);
+    color: var(--color-text-primary);
+  }
+
+  &.placement-end > .har-badge-ribbon::after {
+    border-inline-end-color: var(--color-border-default);
+    border-bottom-color: var(--color-border-default);
+  }
+
+  &.placement-start > .har-badge-ribbon::after {
+    border-inline-start-color: var(--color-border-default);
+    border-bottom-color: var(--color-border-default);
+  }
+}

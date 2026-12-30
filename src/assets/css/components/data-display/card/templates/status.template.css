@@ -1,0 +1,23 @@
+&.__COLOR__ {
+  &:is(.outlined, .dashed) {
+    border-color: var(__SOFT__);
+  }
+
+  &.dashed {
+    border-color: var(__LINE__);
+  }
+
+  &:is(.surface, .surface-borderless) {
+    background-color: var(__WEAK__);
+    border-color: var(__SOFT__);
+  }
+
+  &.surface-borderless {
+    border-color: transparent;
+  }
+
+  &.filled {
+    background-color: var(__SOLID__);
+    border-color: var(__SOLID__);
+  }
+}

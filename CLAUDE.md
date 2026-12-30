@@ -13,10 +13,11 @@ npm run build                    # dist/ + dist/styles.css
 npm test                         # helper birim testleri (Node 22+)
 npm run lint:css                 # CSS'te ham değer (px, hex, weight) kalmadığını denetler
 npm run tokens                   # tokens.json'dan core token CSS'ini yeniden üretir
-npm run test:compat -- vite      # uyumluluk smoke testi (vite, nuxt)
+npm run test:compat -- vite      # uyumluluk smoke testi (vite, nuxt, vue-cli, quasar, astro, vitepress)
 ```
 
 `test:compat -- nuxt` Nuxt 4 gereği Node 22.22.3+, 24.15+ ya da 26+ ister.
+Astro 7 en az Node 22.23.4 ister.
 
 Bir değişiklik bitmeden önce tip kontrolü, birim testleri ve `lint:css` geçmelidir.
 

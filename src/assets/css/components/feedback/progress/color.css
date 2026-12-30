@@ -1,0 +1,373 @@
+.har-progress {
+  &.primary {
+    > .bar,
+    > svg > .bar {
+      background-color: var(--color-background-brand-weakest);
+      stroke: var(--color-background-brand-weakest);
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--color-background-brand-default);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--color-background-brand-default);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--color-background-brand-default);
+    }
+
+    &.type-circle > .percent {
+      color: var(--color-text-brand);
+    }
+  }
+
+  &.gray {
+    > .bar,
+    > svg > .bar {
+      background-color: var(--color-background-neutral-weakest);
+      stroke: var(--color-background-neutral-weakest);
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--color-background-neutral-default);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--color-background-neutral-default);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--color-background-neutral-default);
+    }
+
+    &.type-circle > .percent {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &.red {
+    > .bar,
+    > svg > .bar {
+      background-color: var(--color-background-danger-weakest);
+      stroke: var(--color-background-danger-weakest);
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--color-background-danger-default);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--color-background-danger-default);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--color-background-danger-default);
+    }
+
+    &.type-circle > .percent {
+      color: var(--color-text-danger);
+    }
+  }
+
+  &.blue {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--blue-50), var(--blue-950));
+      stroke: light-dark(var(--blue-50), var(--blue-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--blue-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--blue-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--blue-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--blue-700), var(--blue-400));
+    }
+  }
+
+  &.purple {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--purple-50), var(--purple-950));
+      stroke: light-dark(var(--purple-50), var(--purple-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--purple-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--purple-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--purple-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--purple-700), var(--purple-400));
+    }
+  }
+
+  &.pink {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--pink-50), var(--pink-950));
+      stroke: light-dark(var(--pink-50), var(--pink-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--pink-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--pink-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--pink-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--pink-700), var(--pink-400));
+    }
+  }
+
+  &.orange {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--orange-50), var(--orange-950));
+      stroke: light-dark(var(--orange-50), var(--orange-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--orange-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--orange-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--orange-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--orange-700), var(--orange-400));
+    }
+  }
+
+  &.yellow {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--yellow-50), var(--yellow-950));
+      stroke: light-dark(var(--yellow-50), var(--yellow-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--yellow-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--yellow-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--yellow-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+  }
+
+  &.green {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--green-50), var(--green-950));
+      stroke: light-dark(var(--green-50), var(--green-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--green-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--green-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--green-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--green-700), var(--green-400));
+    }
+  }
+
+  &.teal {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--teal-50), var(--teal-950));
+      stroke: light-dark(var(--teal-50), var(--teal-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--teal-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--teal-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--teal-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--teal-700), var(--teal-400));
+    }
+  }
+
+  &.cyan {
+    > .bar,
+    > svg > .bar {
+      background-color: light-dark(var(--cyan-50), var(--cyan-950));
+      stroke: light-dark(var(--cyan-50), var(--cyan-950));
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--cyan-600);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-on-dark);
+
+      &::before {
+        border-top-color: var(--cyan-600);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--cyan-600);
+    }
+
+    &.type-circle > .percent {
+      color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+  }
+
+  &.white {
+    > .bar,
+    > svg > .bar {
+      background-color: var(--color-transparent-neutral-12);
+      stroke: var(--color-transparent-neutral-12);
+    }
+
+    > .bar::after,
+    > .value,
+    > .value > span:not(.shine) {
+      background-color: var(--color-background-default);
+    }
+
+    > .value > span:not(.shine) {
+      color: var(--color-text-primary);
+
+      &::before {
+        border-top-color: var(--color-background-default);
+      }
+    }
+
+    > svg > .value,
+    &.is-idle > svg > .shine {
+      stroke: var(--color-background-default);
+    }
+
+    &.type-circle > .percent {
+      color: var(--color-text-primary);
+    }
+  }
+}
