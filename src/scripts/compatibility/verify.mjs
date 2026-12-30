@@ -6,13 +6,46 @@ import { fileURLToPath } from "node:url";
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const temporaryRoot = join(repositoryRoot, ".compat-tmp");
 
+// Yayınlanan her bileşen burada en az bir kez render edilir; Nuxt hedefi SSR hatalarını yakalar.
 const commonApp = `
 <script setup>
-import { Button } from "@harjs/vue-ui";
+import { h, ref } from "vue";
+import {
+  Accordion, Alert, Avatar, Badge, Button, Card, Chip, Divider, EmptyState, GridSystem, Icon, Paper, Pie,
+  Progress, Rating, SegmentedControl, Skeleton, Switch, Timeline, Typography,
+} from "@harjs/vue-ui";
+
+const { Row, Column, Flex, Box, Grid } = GridSystem;
+const open = ref(["a"]);
+const segment = ref("day");
+const enabled = ref(true);
+const rating = ref(3);
 </script>
 
 <template>
   <Button color="blue">Compatibility smoke test</Button>
+  <Accordion v-model="open" :items="[{ key: 'a', title: 'Title', content: 'Content' }]" />
+  <Alert status="success" heading="Heading" :message="['One', ['Two']]" :emphasize="['One']" />
+  <Avatar.Group :max="1">
+    <Avatar name="Ada Lovelace" status="online" />
+    <Avatar v-for="name in ['Alan Turing', 'Grace Hopper']" :key="name" :name="name" />
+  </Avatar.Group>
+  <Badge :count="120"><Button>Inbox</Button></Badge>
+  <Badge.Ribbon text="New"><Card title="Card"><template #actions>Edit</template>Body</Card></Badge.Ribbon>
+  <Chip text="Chip" @delete="() => {}" />
+  <Divider>Label</Divider>
+  <EmptyState title="Empty"><template #action><Button size="sm">Add</Button></template></EmptyState>
+  <Row><Column :size="6"><Flex :gap="8"><Box>Box</Box></Flex></Column></Row>
+  <Grid :columns="2" :gap="8"><Grid.Item :col-span="2">Item</Grid.Item></Grid>
+  <Paper title="Paper" :elevation="4">Body</Paper>
+  <Pie title="Pie" :data="[{ value: 1, text: 'A' }, { value: 3, text: 'B' }]" />
+  <Progress :value="40" /><Progress :value="40" type="circle" />
+  <Rating v-model="rating" label="Rating" :config="{ half: true }" />
+  <SegmentedControl v-model="segment" :options="[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]" />
+  <Skeleton :width="120" />
+  <Switch v-model="enabled" label="Switch" description="Description" />
+  <Timeline><Timeline.Item title="Created" :indicator="h(Icon, { icon: 'Add' })">Body</Timeline.Item></Timeline>
+  <Typography.Title>Title</Typography.Title>
 </template>
 `;
 

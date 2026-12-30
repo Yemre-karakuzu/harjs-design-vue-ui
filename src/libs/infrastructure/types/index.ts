@@ -1,7 +1,21 @@
 import type { VNode, VNodeChild } from "vue";
 
-// Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir:
-// export type { IRatingConfig } from "../../../components/form/rating/IProps";
+// Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir.
+export type {
+  IRatingConfig,
+  IRatingTexts,
+  RatingHighlight,
+  RatingSize,
+} from "../../../components/form/rating/IProps";
+
+export type {
+  ITimelineConfig,
+  ITimelineItemConfig,
+  ITimelineItemProps,
+  TimelineConnectorType,
+  TimelineSide,
+  TimelineSize,
+} from "../../../components/data-display/timeline/IProps";
 
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
