@@ -5,6 +5,7 @@ import Button from "./components/form/button";
 import Checkbox from "./components/form/checkbox";
 import Radio from "./components/form/radio";
 import Rating from "./components/form/rating";
+import DatePicker from "./components/form/date-picker";
 import Input from "./components/form/input";
 import SearchField from "./components/form/search-field";
 import Select from "./components/form/select";
@@ -67,6 +68,7 @@ export {
   Checkbox,
   Radio,
   Rating,
+  DatePicker,
   Input,
   SearchField,
   Select,

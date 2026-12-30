@@ -1,0 +1,4 @@
+&.__COLOR__:focus-within {
+  border-color: var(__FOCUS__);
+  outline-color: var(__FOCUS__);
+}

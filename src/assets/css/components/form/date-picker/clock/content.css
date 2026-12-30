@@ -1,0 +1,121 @@
+.har-date-calendar {
+  > .clock {
+    > .content {
+      position: relative;
+      display: flex;
+      flex: 1 1 auto;
+      justify-content: space-between;
+      min-height: 0;
+      overflow: hidden;
+
+      &::before,
+      &::after {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: var(--space-24);
+        pointer-events: none;
+        z-index: 1;
+        content: "";
+      }
+
+      &::before {
+        top: 0;
+        background: linear-gradient(
+          to bottom,
+          var(--color-background-floating),
+          transparent
+        );
+      }
+
+      &::after {
+        bottom: 0;
+        background: linear-gradient(
+          to top,
+          var(--color-background-floating),
+          transparent
+        );
+      }
+
+      /* Liste başı ve sonu fade yüksekliği kadar boşluk taşır; ilk/son ve seçili saat fade altında kalmaz. */
+      > ul {
+        box-sizing: border-box;
+        width: 50%;
+        padding-block: var(--space-24);
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        &:nth-child(2) {
+          border-left: solid var(--stroke-1) var(--color-border-subtle);
+        }
+
+        > li {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: var(--space-40);
+          cursor: pointer;
+
+          > span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: var(--space-40);
+            height: var(--space-40);
+
+            > span {
+              display: grid;
+              place-items: center;
+              width: var(--space-32);
+              height: var(--space-32);
+              border-radius: var(--radius-full);
+              color: var(--color-text-primary);
+              font-size: var(--font-size-14);
+              font-weight: var(--font-weight-strong);
+              line-height: var(--line-height-20);
+              font-variant-numeric: tabular-nums;
+              transition:
+                background-color var(--motion-duration-160) var(--motion-ease-standard),
+                color var(--motion-duration-160) var(--motion-ease-standard);
+            }
+          }
+
+          /* Takvim günüyle aynı: Neutral %8 / %12, seçili Brand Default / Strong */
+          &:not(.selection-time, .disabled-time) {
+            &:hover > span > span {
+              background-color: var(--color-transparent-neutral-8);
+            }
+
+            &:active > span > span {
+              background-color: var(--color-transparent-neutral-12);
+            }
+          }
+
+          &.selection-time > span > span {
+            background-color: var(--color-background-brand-default);
+            color: var(--color-text-on-dark);
+          }
+
+          &.selection-time:hover > span > span {
+            background-color: var(--color-background-brand-strong);
+          }
+
+          &.disabled-time {
+            cursor: not-allowed;
+            pointer-events: none;
+
+            > span > span {
+              color: var(--color-text-disabled);
+            }
+          }
+        }
+      }
+    }
+  }
+}

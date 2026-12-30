@@ -1,0 +1,6 @@
+&.__SIZE__ {
+  min-height: var(__HEIGHT__);
+  padding: 0 var(__PX__);
+  font-size: var(__FONT__);
+  line-height: var(__LINE__);
+}

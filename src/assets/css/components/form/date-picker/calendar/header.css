@@ -1,0 +1,62 @@
+/* Figma _Calendar Header: 40px, ay-yıl Body/md Strong, önceki/sonraki Icon Button Sm Ghost Neutral Circular */
+.har-date-calendar {
+  > .header {
+    display: flex;
+    align-items: center;
+    height: var(--space-40);
+    margin-bottom: var(--space-16);
+
+    > .select-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-8);
+      width: 100%;
+
+      > .prev,
+      > .next {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+
+        > button {
+          display: grid;
+          place-items: center;
+          width: var(--size-control-sm);
+          height: var(--size-control-sm);
+          padding: 0;
+          border: none;
+          border-radius: var(--radius-full);
+          background: transparent;
+          color: var(--color-icon-primary);
+          cursor: pointer;
+          outline: var(--stroke-2) solid transparent;
+          transition: background-color var(--motion-duration-160) var(--motion-ease-standard);
+
+          &:hover {
+            background-color: var(--color-transparent-neutral-8);
+          }
+
+          &:active {
+            background-color: var(--color-transparent-neutral-12);
+          }
+
+          &:focus-visible {
+            outline-color: var(--color-border-focus);
+          }
+        }
+      }
+
+      > .selects {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-14);
+        font-weight: var(--font-weight-strong);
+        line-height: var(--line-height-20);
+        user-select: none;
+      }
+    }
+  }
+}
