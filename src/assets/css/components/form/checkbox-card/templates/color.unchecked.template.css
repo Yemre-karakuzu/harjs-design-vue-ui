@@ -1,0 +1,78 @@
+&.__COLOR__ {
+  &.filled {
+    background-color: var(--__COLOR__-500);
+    border: solid var(--stroke-1) var(--__COLOR__-500);
+    color: var(--white);
+
+    &:hover {
+      background-color: var(--__COLOR__-400);
+      border-color: var(--__COLOR__-400);
+    }
+
+    &:active {
+      background-color: var(--__COLOR__-600);
+      border-color: var(--__COLOR__-600);
+    }
+  }
+
+  &.surface {
+    background-color: light-dark(var(--__COLOR__-100), var(--__COLOR__-900));
+    border: solid var(--stroke-1) light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
+    color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+
+    &:hover {
+      background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
+    }
+
+    &:active {
+      background-color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
+      border-color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
+    }
+  }
+
+  &.surface-borderless {
+    background-color: light-dark(var(--__COLOR__-100), var(--__COLOR__-900));
+    border: solid var(--stroke-1) transparent;
+    color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+
+    &:hover {
+      background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
+    }
+
+    &:active {
+      background-color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
+    }
+  }
+
+  &.outlined {
+    background-color: transparent;
+    border: solid var(--stroke-1) var(--__COLOR__-500);
+    color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+
+    &:hover {
+      background-color: light-dark(var(--__COLOR__-100), var(--__COLOR__-900));
+    }
+
+    &:active {
+      background-color: light-dark(var(--__COLOR__-200), var(--__COLOR__-800));
+    }
+  }
+
+  &.dashed {
+    background-color: transparent;
+    border: dashed var(--stroke-1) var(--__COLOR__-500);
+    color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+
+    &:hover {
+      border-color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
+      color: light-dark(var(--__COLOR__-300), var(--__COLOR__-700));
+      background-color: light-dark(var(--__COLOR__-50), var(--__COLOR__-950));
+    }
+
+    &:active {
+      border-color: var(--__COLOR__-500);
+      color: light-dark(var(--__COLOR__-700), var(--__COLOR__-300));
+      background-color: light-dark(var(--__COLOR__-100), var(--__COLOR__-900));
+    }
+  }
+}

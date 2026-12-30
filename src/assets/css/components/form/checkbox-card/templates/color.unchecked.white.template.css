@@ -1,0 +1,77 @@
+&.white {
+  &.filled {
+    background-color: var(--color-background-floating);
+    border: solid var(--stroke-1) var(--color-border-default);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      background-color: var(--color-background-subtle);
+      border-color: var(--color-border-strong);
+    }
+
+    &:active {
+      background-color: var(--color-background-surface);
+      border-color: var(--color-border-strong);
+    }
+  }
+
+  &.surface {
+    background-color: var(--color-background-floating);
+    border: solid var(--stroke-1) var(--color-border-default);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      background-color: var(--color-background-subtle);
+    }
+
+    &:active {
+      background-color: var(--color-background-surface);
+      border-color: var(--color-border-strong);
+    }
+  }
+
+  &.surface-borderless {
+    background-color: var(--color-background-floating);
+    border: solid var(--stroke-1) transparent;
+    color: var(--color-text-secondary);
+
+    &:hover {
+      background-color: var(--color-background-subtle);
+    }
+
+    &:active {
+      background-color: var(--color-background-surface);
+    }
+  }
+
+  /* Tasarım sistemi Checkbox Card: nötr ince çerçeve, birincil metin, hover/pressed %8/%12 katman */
+  &.outlined {
+    background-color: transparent;
+    border: solid var(--stroke-1) var(--color-border-subtle);
+    color: var(--color-text-primary);
+
+    &:hover {
+      background-color: var(--color-transparent-neutral-8);
+    }
+
+    &:active {
+      background-color: var(--color-transparent-neutral-12);
+    }
+  }
+
+  &.dashed {
+    background-color: transparent;
+    border: dashed var(--stroke-1) var(--color-border-default);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-background-subtle);
+    }
+
+    &:active {
+      border-color: var(--color-border-default);
+      background-color: var(--color-background-surface);
+    }
+  }
+}
