@@ -12,6 +12,7 @@ import Select from "./components/form/select";
 import SegmentedControl from "./components/form/segmented-control";
 import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
+import TextEditor from "./components/form/text-editor";
 import Upload from "./components/form/upload";
 
 // Charts
@@ -76,6 +77,7 @@ export {
   SegmentedControl,
   Slider,
   Switch,
+  TextEditor,
   Upload,
 
   // Charts

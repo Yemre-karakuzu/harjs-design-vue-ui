@@ -1,0 +1,4 @@
+&.__COLOR__ > .har-text-editor > .field:is(:focus-within, :has(> iframe.focused)) {
+  border-color: var(__FOCUS__);
+  outline-color: var(__FOCUS__);
+}
