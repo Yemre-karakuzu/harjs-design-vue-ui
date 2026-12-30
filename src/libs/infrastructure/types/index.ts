@@ -1,6 +1,19 @@
 import type { VNode, VNodeChild } from "vue";
 
 // Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir.
+export type { CalendarConfig, CalendarEvent } from "../../../components/data-display/calendar/IProps";
+export type { KanbanBoardQuery } from "../../../components/data-display/kanban-board/IProps";
+
+export type {
+  Actions as TableActions,
+  Config as TableConfig,
+  FilterValue as TableFilterValue,
+  ITableExposed,
+  NumberRangeValue as TableNumberRange,
+  SearchedParam as TableSearchedParam,
+  Sort as TableSort,
+} from "../../../components/data-display/table/IProps";
+
 export type {
   ITransferListChange,
   ITransferListPanel,
