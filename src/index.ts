@@ -5,7 +5,9 @@ import Button from "./components/form/button";
 import Checkbox from "./components/form/checkbox";
 import Radio from "./components/form/radio";
 import Rating from "./components/form/rating";
+import Input from "./components/form/input";
 import SearchField from "./components/form/search-field";
+import Select from "./components/form/select";
 import SegmentedControl from "./components/form/segmented-control";
 import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
@@ -64,7 +66,9 @@ export {
   Checkbox,
   Radio,
   Rating,
+  Input,
   SearchField,
+  Select,
   SegmentedControl,
   Slider,
   Switch,

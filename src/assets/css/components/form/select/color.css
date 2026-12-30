@@ -1,0 +1,65 @@
+.har-select {
+  > .wrapper {
+    > .selections {
+      &.primary:focus-within {
+        border-color: var(--color-border-focus);
+        outline-color: var(--color-border-focus);
+      }
+
+      &.gray:focus-within {
+        border-color: var(--color-border-focus);
+        outline-color: var(--color-border-focus);
+      }
+
+      &.white:focus-within {
+        border-color: var(--color-border-focus);
+        outline-color: var(--color-border-focus);
+      }
+
+      &.red:focus-within {
+        border-color: var(--color-border-danger);
+        outline-color: var(--color-border-danger);
+      }
+
+      &.blue:focus-within {
+        border-color: light-dark(var(--blue-700), var(--blue-400));
+        outline-color: light-dark(var(--blue-700), var(--blue-400));
+      }
+
+      &.purple:focus-within {
+        border-color: light-dark(var(--purple-700), var(--purple-400));
+        outline-color: light-dark(var(--purple-700), var(--purple-400));
+      }
+
+      &.pink:focus-within {
+        border-color: light-dark(var(--pink-700), var(--pink-400));
+        outline-color: light-dark(var(--pink-700), var(--pink-400));
+      }
+
+      &.orange:focus-within {
+        border-color: light-dark(var(--orange-700), var(--orange-400));
+        outline-color: light-dark(var(--orange-700), var(--orange-400));
+      }
+
+      &.yellow:focus-within {
+        border-color: light-dark(var(--yellow-700), var(--yellow-400));
+        outline-color: light-dark(var(--yellow-700), var(--yellow-400));
+      }
+
+      &.green:focus-within {
+        border-color: light-dark(var(--green-700), var(--green-400));
+        outline-color: light-dark(var(--green-700), var(--green-400));
+      }
+
+      &.teal:focus-within {
+        border-color: light-dark(var(--teal-700), var(--teal-400));
+        outline-color: light-dark(var(--teal-700), var(--teal-400));
+      }
+
+      &.cyan:focus-within {
+        border-color: light-dark(var(--cyan-700), var(--cyan-400));
+        outline-color: light-dark(var(--cyan-700), var(--cyan-400));
+      }
+    }
+  }
+}
