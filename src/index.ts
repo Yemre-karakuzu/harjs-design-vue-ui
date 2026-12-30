@@ -12,6 +12,7 @@ import Select from "./components/form/select";
 import SegmentedControl from "./components/form/segmented-control";
 import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
+import Upload from "./components/form/upload";
 
 // Charts
 import Pie from "./components/charts/pie";
@@ -75,6 +76,7 @@ export {
   SegmentedControl,
   Slider,
   Switch,
+  Upload,
 
   // Charts
   Pie,
