@@ -24,6 +24,7 @@ import EmptyState from "./components/data-display/empty-state";
 import Paper from "./components/data-display/paper";
 import Tabs from "./components/data-display/tabs";
 import Timeline from "./components/data-display/timeline";
+import Tour from "./components/data-display/tour";
 import Typography from "./components/data-display/typography";
 
 // Feedback
@@ -37,6 +38,7 @@ import PopupConfirm from "./components/feedback/popup-confirm";
 import Progress from "./components/feedback/progress";
 import Skeleton from "./components/feedback/skeleton";
 import Spinner from "./components/feedback/spinner";
+import ToggleTip from "./components/feedback/toggle-tip";
 import Tooltip from "./components/feedback/tooltip";
 
 // Layout
@@ -73,6 +75,7 @@ export {
   Paper,
   Tabs,
   Timeline,
+  Tour,
   Typography,
 
   // Feedback
@@ -86,6 +89,7 @@ export {
   Progress,
   Skeleton,
   Spinner,
+  ToggleTip,
   Tooltip,
 
   // Layout
