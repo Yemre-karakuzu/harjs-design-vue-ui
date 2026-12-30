@@ -102,6 +102,8 @@ const menu = [{ key: "a", render: "A", icon: h(Icon, { icon: "Add" }) }, { key: 
   <Timeline><Timeline.Item title="Created" :indicator="h(Icon, { icon: 'Add' })">Body</Timeline.Item></Timeline>
   <Tooltip text="Tooltip"><Button>Hover</Button></Tooltip>
   <Typography.Title>Title</Typography.Title>
+  <Typography.Blockquote cite="Cite">Quote</Typography.Blockquote><Typography.Kbd>K</Typography.Kbd>
+  <Typography.Code code="const a = 1;" />
   <Input v-model="text" label="Input" clearable><Input.AddonBefore>https://</Input.AddonBefore></Input>
   <Input.Textarea v-model="text" label="Textarea" /><Input.Pin v-model="text" :character="4" /><Input.Tags v-model="tags" />
   <Input.Decimal v-model="amount" /><Input.FormattedDecimal v-model="amount" name="amount" /><Input.Phone v-model="phone" />
