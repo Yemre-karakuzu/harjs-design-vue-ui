@@ -1,0 +1,37 @@
+import ITextEditorLocale from "./ITextEditorLocale";
+
+const TextEditorEN: ITextEditorLocale = {
+  "TextEditor.Bold": "Bold",
+  "TextEditor.Italic": "Italic",
+  "TextEditor.Underline": "Underline",
+  "TextEditor.BulletedList": "Bulleted List",
+  "TextEditor.NumberedList": "Numbered List",
+  "TextEditor.AlignLeft": "Align Left",
+  "TextEditor.AlignCenter": "Align Center",
+  "TextEditor.AlignRight": "Align Right",
+  "TextEditor.Label": "Text Editor",
+  "TextEditor.Toolbar": "Formatting Tools",
+  "TextEditor.Resize": "Editor Height",
+  "TextEditor.Undo": "Undo",
+  "TextEditor.Redo": "Redo",
+  "TextEditor.Heading1": "Heading 1",
+  "TextEditor.Heading2": "Heading 2",
+  "TextEditor.Heading3": "Heading 3",
+  "TextEditor.Strikethrough": "Strikethrough",
+  "TextEditor.Quote": "Quote",
+  "TextEditor.Link": "Link",
+  "TextEditor.Link.Url": "Link address",
+  "TextEditor.Link.Invalid": "Enter a valid address.",
+  "TextEditor.Link.Apply": "Apply",
+  "TextEditor.Link.Remove": "Remove",
+  "TextEditor.Link.Cancel": "Cancel",
+  "TextEditor.Counter": "{0} characters",
+  "TextEditor.Counter.Max": "{0} / {1} characters",
+  "TextEditor.Mentions": "Mentions",
+  "TextEditor.Mentions.Empty": "No matches",
+  "TextEditor.Mentions.Navigate": "Navigate",
+  "TextEditor.Mentions.Select": "Select",
+  "TextEditor.Mentions.Close": "Close",
+};
+
+export default TextEditorEN;

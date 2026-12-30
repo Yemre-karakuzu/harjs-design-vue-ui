@@ -1,0 +1,239 @@
+/* src/scripts/tokens/tokens.json kaynağından üretildi (npm run tokens). Elle düzenlemeyin. */
+
+:root {
+  /* Font size ölçeği (text style'lardan) */
+  --font-size-10: 10px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-28: 28px;
+  --font-size-32: 32px;
+  --font-size-40: 40px;
+  --font-size-68: 68px;
+
+  /* Line height ölçeği (text style'lardan) */
+  --line-height-12: 12px;
+  --line-height-14: 14px;
+  --line-height-14-4: 14.4px;
+  --line-height-15-6: 15.6px;
+  --line-height-16: 16px;
+  --line-height-16-8: 16.8px;
+  --line-height-19-2: 19.2px;
+  --line-height-20: 20px;
+  --line-height-21-6: 21.6px;
+  --line-height-22: 22px;
+  --line-height-22-1: 22.1px;
+  --line-height-24: 24px;
+  --line-height-26: 26px;
+  --line-height-28: 28px;
+  --line-height-30: 30px;
+  --line-height-32: 32px;
+  --line-height-36: 36px;
+  --line-height-40: 40px;
+  --line-height-52: 52px;
+  --line-height-92: 92px;
+
+  /* Letter spacing ölçeği (Figma yüzdesi, em) */
+  --letter-spacing-minus-3: -0.03em;
+  --letter-spacing-minus-2-5: -0.025em;
+  --letter-spacing-minus-2: -0.02em;
+  --letter-spacing-minus-1-5: -0.015em;
+  --letter-spacing-minus-1: -0.01em;
+  --letter-spacing-0: 0;
+  --letter-spacing-2: 0.02em;
+}
+
+/* Text style yardımcı sınıfları */
+.har-type-caption-md {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-10);
+  line-height: var(--line-height-14);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-0);
+}
+.har-type-caption-md-strong {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-10);
+  line-height: var(--line-height-14);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-0);
+}
+.har-type-caption-lg {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-caption-lg-strong {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-body-md {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-body-md-strong {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-subtitle-md {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-22);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+}
+.har-type-subtitle-md-stronger {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-22);
+  font-weight: var(--font-weight-stronger);
+  letter-spacing: var(--letter-spacing-minus-1-5);
+}
+.har-type-subtitle-lg {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-26);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-2);
+}
+.har-type-title-md {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-32);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-2-5);
+}
+.har-type-body-md-stronger {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-stronger);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-body-lg {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-paragraph-lg {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-28);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-paragraph-xl {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-30);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-paragraph-2xl {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-36);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-utility-kbd-xs {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-10);
+  line-height: var(--line-height-12);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-2);
+}
+.har-type-utility-kbd-sm {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-14-4);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-2);
+}
+.har-type-utility-kbd-md {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-15-6);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-2);
+}
+.har-type-utility-kbd-lg {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-16-8);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-2);
+}
+.har-type-utility-kbd-xl {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-19-2);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-2);
+}
+.har-type-utility-kbd-2xl {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-21-6);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-2);
+}
+.har-type-utility-code-base {
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-22-1);
+  font-weight: var(--font-weight-default);
+  letter-spacing: var(--letter-spacing-0);
+}
+.har-type-caption-lg-stronger {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-stronger);
+  letter-spacing: var(--letter-spacing-minus-1);
+}
+.har-type-title-lg {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-28);
+  line-height: var(--line-height-36);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-0);
+}
+.har-type-title-xl {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-32);
+  line-height: var(--line-height-40);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-3);
+}
+.har-type-title-2xl {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-40);
+  line-height: var(--line-height-52);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-0);
+}
+.har-type-display-md {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-68);
+  line-height: var(--line-height-92);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-0);
+}

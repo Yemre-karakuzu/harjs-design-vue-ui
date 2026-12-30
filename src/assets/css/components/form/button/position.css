@@ -1,0 +1,21 @@
+.har-button {
+  &.fixed {
+    position: fixed;
+  }
+  &.absolute {
+    position: absolute;
+  }
+
+  &.top {
+    top: var(--space-8);
+  }
+  &.right {
+    right: var(--space-8);
+  }
+  &.bottom {
+    bottom: var(--space-8);
+  }
+  &.left {
+    left: var(--space-8);
+  }
+}

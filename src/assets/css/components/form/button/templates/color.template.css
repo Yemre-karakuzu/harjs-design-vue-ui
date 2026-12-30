@@ -1,0 +1,55 @@
+&.__COLOR__ {
+  &.filled {
+    background-color: var(__SOLID__);
+    border-color: transparent;
+    color: var(--color-text-on-dark);
+  }
+
+  &:is(.outlined, .dashed) {
+    background-color: var(__A0__);
+    border-color: var(__BORDER__);
+    color: var(__TONE__);
+  }
+
+  &.borderless {
+    background-color: var(__A0__);
+    border-color: transparent;
+    color: var(__TONE__);
+  }
+
+  &:is(.surface, .surface-borderless) {
+    background-color: var(__SUBTLE__);
+    border-color: var(--color-border-subtle);
+    color: var(__SUBTLE_TEXT__);
+  }
+
+  &.surface-borderless {
+    border-color: transparent;
+  }
+
+  &:not(.disabled, .loading) {
+    &.filled:hover {
+      background-color: var(__SOLID_HOVER__);
+    }
+
+    &.filled:active {
+      background-color: var(__SOLID_PRESSED__);
+    }
+
+    &:is(.outlined, .dashed, .borderless):hover {
+      background-color: var(__A8__);
+    }
+
+    &:is(.outlined, .dashed, .borderless):active {
+      background-color: var(__A12__);
+    }
+
+    &:is(.surface, .surface-borderless):hover {
+      background-image: linear-gradient(var(__A8__), var(__A8__));
+    }
+
+    &:is(.surface, .surface-borderless):active {
+      background-image: linear-gradient(var(__A12__), var(__A12__));
+    }
+  }
+}

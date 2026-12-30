@@ -1,0 +1,138 @@
+/*
+  Figma'da değişken karşılığı olmayan, fakat tasarım kararı olarak sabitlenen ölçekler.
+  Bileşen CSS'i ham değer yazmaz; ya bu dosyadaki ya da tokens/ altındaki token'ları kullanır.
+  Kaynaklar: Caner Şanlı tasarım teslimi (DESIGN_TO_CODE_HANDOFF.md) ve Figma bileşen ölçüleri.
+*/
+
+:root {
+  /* #region Kontrol ölçüleri (Button, Icon Button, segment, chip ...) */
+  --size-control-xs: 24px;
+  --size-control-sm: 28px;
+  --size-control-md: 36px;
+  --size-control-lg: 44px;
+  --size-control-xl: 52px;
+  --size-control-2xl: 60px;
+  /* Form alanı gövdeleri (Standard / Floating Input, Select) */
+  --size-field-sm: 40px;
+  --size-field-md: 52px;
+  /* #endregion */
+
+  /* #region Boyut ölçeği (bileşen genişlik/yükseklikleri; 80px altı için --space-* kullanılır) */
+  --size-88: 88px;
+  --size-96: 96px;
+  --size-112: 112px;
+  --size-128: 128px;
+  --size-136: 136px;
+  --size-144: 144px;
+  --size-150: 150px;
+  --size-152: 152px;
+  --size-160: 160px;
+  --size-168: 168px;
+  --size-176: 176px;
+  --size-192: 192px;
+  --size-200: 200px;
+  --size-220: 220px;
+  --size-224: 224px;
+  --size-232: 232px;
+  --size-240: 240px;
+  --size-248: 248px;
+  --size-250: 250px;
+  --size-256: 256px;
+  --size-260: 260px;
+  --size-264: 264px;
+  --size-280: 280px;
+  --size-288: 288px;
+  --size-296: 296px;
+  --size-320: 320px;
+  --size-328: 328px;
+  --size-336: 336px;
+  --size-352: 352px;
+  --size-360: 360px;
+  --size-384: 384px;
+  --size-420: 420px;
+  --size-448: 448px;
+  --size-480: 480px;
+  --size-512: 512px;
+  --size-576: 576px;
+  --size-640: 640px;
+  --size-720: 720px;
+  --size-768: 768px;
+  --size-896: 896px;
+  --size-960: 960px;
+  --size-1024: 1024px;
+  --size-1140: 1140px;
+  --size-1200: 1200px;
+  --size-1280: 1280px;
+  --size-1320: 1320px;
+  /* #endregion */
+
+  /* #region İkon ölçüleri */
+  --size-icon-xs: 12px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-icon-xl: 32px;
+  /* #endregion */
+
+  /* #region Katmanlar (z-index) */
+  --z-index-sticky: 100;
+  --z-index-raised: 200;
+  --z-index-overlay: 1050;
+  --z-index-floating: 1051;
+  --z-index-popup: 1052;
+  --z-index-popover: 2000;
+  --z-index-tour: 2100;
+  /* #endregion */
+
+  /* #region Hareket: Caner'in teslim sitesindeki süreler; 650 ms ve üstü döngü animasyonlarıdır, reduced-motion'da bileşen kendi animasyonunu kapatır */
+  --motion-duration-40: 40ms;
+  --motion-duration-100: 100ms;
+  --motion-duration-120: 120ms;
+  --motion-duration-140: 140ms;
+  --motion-duration-150: 150ms;
+  --motion-duration-160: 160ms;
+  --motion-duration-180: 180ms;
+  --motion-duration-200: 200ms;
+  --motion-duration-220: 220ms;
+  --motion-duration-240: 240ms;
+  --motion-duration-260: 260ms;
+  --motion-duration-280: 280ms;
+  --motion-duration-360: 360ms;
+  --motion-duration-420: 420ms;
+  --motion-duration-650: 650ms;
+  --motion-duration-750: 750ms;
+  --motion-duration-900: 900ms;
+  --motion-duration-1000: 1000ms;
+  --motion-duration-1200: 1200ms;
+  --motion-duration-1400: 1400ms;
+  --motion-duration-1600: 1600ms;
+  --motion-duration-2400: 2400ms;
+  --motion-duration-2600: 2600ms;
+  --motion-duration-2800: 2800ms;
+  --motion-ease-standard: cubic-bezier(0, 0, 0.2, 1);
+  --motion-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-move: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-linear: linear;
+  /* #endregion */
+
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-40: 0ms;
+    --motion-duration-100: 0ms;
+    --motion-duration-120: 0ms;
+    --motion-duration-140: 0ms;
+    --motion-duration-150: 0ms;
+    --motion-duration-160: 0ms;
+    --motion-duration-180: 0ms;
+    --motion-duration-200: 0ms;
+    --motion-duration-220: 0ms;
+    --motion-duration-240: 0ms;
+    --motion-duration-260: 0ms;
+    --motion-duration-280: 0ms;
+    --motion-duration-360: 0ms;
+    --motion-duration-420: 0ms;
+  }
+}

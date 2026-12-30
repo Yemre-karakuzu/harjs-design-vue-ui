@@ -1,0 +1,131 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const temporaryRoot = join(repositoryRoot, ".compat-tmp");
+
+const commonApp = `
+<script setup>
+import { Button } from "@harjs/vue-ui";
+</script>
+
+<template>
+  <Button color="blue">Compatibility smoke test</Button>
+</template>
+`;
+
+const fixtures = {
+  vite: {
+    package: {
+      type: "module",
+      scripts: { build: "vite build" },
+      dependencies: {
+        "@vitejs/plugin-vue": "5.2.4",
+        vite: "6.4.6",
+        vue: "3.5.48",
+      },
+    },
+    files: {
+      "index.html": '<div id="root"></div><script type="module" src="/src.js"></script>',
+      "src.js": `
+import { createApp } from "vue";
+import "@harjs/vue-ui/styles.css";
+import App from "./App.vue";
+
+createApp(App).mount("#root");
+`,
+      "App.vue": commonApp,
+      "vite.config.js": `
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+
+export default defineConfig({ plugins: [vue()] });
+`,
+    },
+  },
+  // Sayfa build sırasında prerender edilir; kütüphanenin SSR'da da çalıştığını doğrular.
+  nuxt: {
+    package: {
+      type: "module",
+      scripts: { build: "nuxt generate" },
+      dependencies: {
+        nuxt: "4.7.1",
+        vue: "3.5.48",
+      },
+    },
+    files: {
+      "nuxt.config.js": `
+export default defineNuxtConfig({
+  css: ["@harjs/vue-ui/styles.css"],
+  telemetry: false,
+  nitro: { prerender: { failOnError: true } },
+});
+`,
+      "app/app.vue": commonApp,
+    },
+  },
+};
+
+function run(command, args, cwd = repositoryRoot, capture = false) {
+  return execFileSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    stdio: capture ? ["ignore", "pipe", "inherit"] : "inherit",
+  });
+}
+
+function writeFixture(name, fixture, packageTarball) {
+  const fixtureRoot = join(temporaryRoot, name);
+  const packageJson = {
+    name: `compat-${name}`,
+    private: true,
+    ...fixture.package,
+    dependencies: {
+      ...fixture.package.dependencies,
+      "@harjs/vue-ui": `file:${packageTarball}`,
+    },
+  };
+
+  mkdirSync(fixtureRoot, { recursive: true });
+  writeFileSync(join(fixtureRoot, "package.json"), `${JSON.stringify(packageJson, null, 2)}\n`);
+
+  for (const [path, content] of Object.entries(fixture.files)) {
+    const outputPath = join(fixtureRoot, path);
+    mkdirSync(dirname(outputPath), { recursive: true });
+    writeFileSync(outputPath, content.trimStart());
+  }
+
+  return fixtureRoot;
+}
+
+const requested = process.argv.slice(2);
+const targets = requested.length > 0 ? requested : Object.keys(fixtures);
+const unknown = targets.filter((target) => !fixtures[target]);
+
+if (unknown.length > 0) {
+  throw new Error(`Unknown compatibility target(s): ${unknown.join(", ")}`);
+}
+
+rmSync(temporaryRoot, { recursive: true, force: true });
+mkdirSync(temporaryRoot, { recursive: true });
+
+try {
+  run("npm", ["run", "build"]);
+  const packResult = JSON.parse(
+    run("npm", ["pack", "--json", "--pack-destination", temporaryRoot], repositoryRoot, true),
+  );
+  const packageTarball = join(temporaryRoot, packResult[0].filename);
+
+  for (const target of targets) {
+    const fixtureRoot = writeFixture(target, fixtures[target], packageTarball);
+    console.log(`\nVerifying ${target}...`);
+    run("npm", ["install", "--no-package-lock", "--legacy-peer-deps"], fixtureRoot);
+    run("npm", ["run", "build"], fixtureRoot);
+  }
+
+  console.log(`\nVerified: ${targets.join(", ")}`);
+} finally {
+  rmSync(temporaryRoot, { recursive: true, force: true });
+}

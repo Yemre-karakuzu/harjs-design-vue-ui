@@ -1,0 +1,159 @@
+/* Figma Dialog (onay): Canvas/floating, Border subtle, Radius/8, Shadow/default; başlık Subtitle/md, açıklama Body/md Text/secondary, ikon 20 durum rengi */
+.har-notification-popup-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-16);
+
+  > .har-notification-popup-bg {
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-transparent-overlay);
+    opacity: 0;
+    transition: opacity var(--motion-duration-200) ease;
+  }
+
+  &.open > .har-notification-popup-bg {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > .har-notification-popup-bg {
+      transition: none;
+    }
+  }
+}
+
+.har-notification-popup {
+  visibility: hidden;
+  opacity: 0;
+  position: relative;
+  z-index: var(--z-index-floating);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon content"
+    "footer footer";
+  align-items: start;
+  column-gap: var(--space-16);
+  width: var(--size-512);
+  max-width: 100%;
+  max-height: calc(100vh - var(--space-32));
+  overflow: hidden;
+  border: solid var(--stroke-1) var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+  outline: none;
+  transform: translate3d(0, var(--space-8), 0) scale(0.98);
+  transform-origin: center;
+  transition:
+    opacity var(--motion-duration-200) ease,
+    transform var(--motion-duration-260) var(--motion-ease-emphasized),
+    visibility var(--motion-duration-200) ease;
+
+  &.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-2);
+  }
+
+  > .icon {
+    grid-area: icon;
+    display: flex;
+    align-items: center;
+    height: var(--line-height-24);
+    padding: var(--space-20) 0 0 var(--space-20);
+    box-sizing: content-box;
+
+    > svg {
+      display: block;
+    }
+
+    &.success,
+    &.save {
+      color: var(--color-icon-success);
+    }
+
+    &.warning {
+      color: var(--color-icon-warning);
+    }
+
+    &.information {
+      color: var(--color-icon-info);
+    }
+
+    &.error,
+    &.delete {
+      color: var(--color-icon-danger);
+    }
+  }
+
+  > .content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-20) var(--space-20) var(--space-20) 0;
+
+    > .title {
+      margin: 0;
+      color: var(--color-text-primary);
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-24);
+      text-align: left;
+    }
+
+    > .message {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  > .footer {
+    grid-area: footer;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-20);
+    border-top: solid var(--stroke-1) var(--color-border-subtle);
+  }
+
+  @media only screen and (max-width: 480px) {
+    width: 100%;
+
+    > .footer {
+      flex-direction: column;
+      align-items: stretch;
+
+      > .har-button {
+        width: 100%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+  }
+}

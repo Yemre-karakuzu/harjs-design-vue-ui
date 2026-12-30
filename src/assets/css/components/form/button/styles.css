@@ -1,0 +1,85 @@
+/* Figma Button (Caner Şanlı): ölçüler size.css, renkler color.css (templates + css.cjs) içinde. */
+@import url("./color.css");
+@import url("./icon.css");
+@import url("./loading.css");
+@import url("./position.css");
+@import url("./radius.css");
+@import url("./shape.css");
+@import url("./size.css");
+
+.har-button {
+  position: relative;
+  box-sizing: border-box;
+  min-width: fit-content;
+  border: var(--stroke-1) solid transparent;
+  font-family: var(--font-family-interface);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--letter-spacing-minus-1);
+  cursor: pointer;
+  transform-origin: center;
+  /* Caner: renk değişimi anlık, basılıyken 160ms içinde 0.97'ye küçülür */
+  transition: transform var(--motion-duration-160) var(--motion-ease-emphasized);
+  outline: none;
+
+  &:active:not(:disabled, .disabled, .loading) {
+    transform: scale(0.97);
+  }
+
+  /* Caner: Neutral Outlined ikonu Icon/secondary; Neutral Ghost ikonu hover ve pressed'de Icon/primary olur */
+  &.gray:is(.outlined, .dashed, .borderless) > .text > svg {
+    color: var(--color-icon-secondary);
+  }
+
+  &.gray.borderless:not(:disabled, .disabled, .loading):is(:hover, :active) > .text > svg {
+    color: var(--color-icon-primary);
+  }
+
+  &.dashed {
+    border-style: dashed;
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-2) solid var(--color-border-focus);
+    outline-offset: var(--stroke-2);
+  }
+
+  /* Figma: disabled, varsayılan görünümün root seviyesinde Opacity/disabled ile soluklaşmış halidir. */
+  &.disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  &.full-width {
+    min-width: 100%;
+  }
+
+  > .text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-wrap: nowrap;
+  }
+
+  &.align-left > .text {
+    justify-content: flex-start;
+  }
+
+  &.align-center > .text {
+    justify-content: center;
+  }
+
+  &.align-right > .text {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-button {
+    transition: none;
+
+    &:active:not(:disabled, .disabled, .loading) {
+      transform: none;
+    }
+  }
+}

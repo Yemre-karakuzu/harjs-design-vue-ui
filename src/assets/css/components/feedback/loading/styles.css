@@ -1,0 +1,20 @@
+/* Figma Loading Overlay: Background/Transparent/Overlay, ortada Lg Spinner (Icon/on-dark) */
+.har-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-transparent-overlay);
+  z-index: var(--z-index-floating);
+
+  /* Caner: overlay spinner'ı 900ms linear döner, overlay geçişsiz gelir */
+  /* Spinner durum rengini ezmek için özgüllük artırıldı: overlay üstünde her zaman beyaz görünür. */
+  > .har-spinner.har-spinner {
+    color: var(--color-icon-on-dark);
+
+    > .track {
+      animation-duration: var(--motion-duration-900);
+    }
+  }
+}

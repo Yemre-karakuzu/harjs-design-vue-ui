@@ -1,0 +1,102 @@
+.har-typography-title,
+.har-typography-paragraph {
+  margin: 0;
+  font-family: var(--font-family-interface);
+  text-wrap: pretty;
+
+  &.left {
+    text-align: left;
+  }
+
+  &.center {
+    text-align: center;
+  }
+
+  &.right {
+    text-align: right;
+  }
+
+  &.blue {
+    color: var(--blue-500);
+  }
+
+  &.purple {
+    color: var(--purple-500);
+  }
+
+  &.pink {
+    color: var(--pink-500);
+  }
+
+  &.red {
+    color: var(--red-500);
+  }
+
+  &.orange {
+    color: var(--orange-500);
+  }
+
+  &.yellow {
+    color: var(--yellow-500);
+  }
+
+  &.green {
+    color: var(--green-500);
+  }
+
+  &.teal {
+    color: var(--teal-500);
+  }
+
+  &.cyan {
+    color: var(--cyan-500);
+  }
+
+  &.gray {
+    color: var(--color-text-tertiary);
+  }
+
+  &.white {
+    color: var(--white);
+  }
+
+  &.gray-50 {
+    color: light-dark(var(--gray-50), var(--gray-950));
+  }
+
+  &.gray-100 {
+    color: light-dark(var(--gray-100), var(--gray-900));
+  }
+
+  &.gray-200 {
+    color: light-dark(var(--gray-200), var(--gray-800));
+  }
+
+  &.gray-300 {
+    color: var(--color-text-disabled);
+  }
+
+  &.gray-400 {
+    color: var(--color-text-disabled);
+  }
+
+  &.gray-500 {
+    color: var(--color-text-tertiary);
+  }
+
+  &.gray-600 {
+    color: var(--color-text-secondary);
+  }
+
+  &.gray-700 {
+    color: var(--color-text-secondary);
+  }
+
+  &.gray-800 {
+    color: var(--color-text-primary);
+  }
+
+  &.gray-900 {
+    color: var(--color-text-primary);
+  }
+}

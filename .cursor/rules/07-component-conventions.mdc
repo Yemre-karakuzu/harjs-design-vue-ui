@@ -1,0 +1,10 @@
+---
+description: Canonical component writing conventions (section order, naming, props, CSS)
+alwaysApply: true
+---
+
+# Component Conventions
+
+The canonical, binding rules for writing components live in the repository root `CLAUDE.md`. Every new component must follow them.
+
+@CLAUDE.md

@@ -1,0 +1,15 @@
+.har-button {
+  &.no-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    > .text {
+      gap: 0;
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}

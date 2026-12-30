@@ -1,0 +1,254 @@
+/* Figma Notification: köşe kapsayıcısı yığını yönetir, öğeler içeriğe göre büyür (Hug height). */
+.har-notification {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: min(var(--size-360), calc(100vw - var(--space-32)));
+  z-index: var(--z-index-floating);
+  pointer-events: none;
+
+  &.top-left {
+    inset: var(--space-24) auto auto var(--space-24);
+  }
+
+  &.top-right {
+    inset: var(--space-24) var(--space-24) auto auto;
+  }
+
+  &.bottom-left {
+    inset: auto auto var(--space-24) var(--space-24);
+    flex-direction: column-reverse;
+  }
+
+  &.bottom-right {
+    inset: auto var(--space-24) var(--space-24) auto;
+    flex-direction: column-reverse;
+  }
+
+  &:is(.bottom-left, .bottom-right) > .har-notification-item {
+    animation-name: har-notification-enter-up;
+  }
+
+  /* Çok bildirim birikince hepsi aynı köşede merdiven gibi üst üste biner: her biri bir öncekinin
+     --space-10 ilerisinde durur ve en yenisi en üsttedir. Bildirimin kendi görünümü değişmez.
+     Hover ya da klavye odağı yığına gelince kartlar açılır ve her bildirim okunabilir.
+     Sayı sınırın altına inince liste yeniden açılır. */
+  &.is-stacked {
+    display: grid;
+    align-items: start;
+
+    &:is(.bottom-left, .bottom-right) {
+      align-items: end;
+    }
+
+    > .har-notification-item {
+      grid-area: 1 / 1;
+      translate: 0 calc(var(--space-10) * var(--_notification-step, 0));
+      transition: translate var(--motion-duration-220) var(--motion-ease-emphasized);
+    }
+
+    &:is(:hover, :focus-within) {
+      display: flex;
+      max-height: calc(100vh - var(--space-48));
+      overflow-y: auto;
+
+      > .har-notification-item {
+        translate: none;
+      }
+    }
+
+    /* Yığında yalnız öndeki kartın zaman çizgisi görünür; yığın açılınca hepsi görünür. */
+    &:not(:hover, :focus-within) > .is-behind > .timeline {
+      visibility: hidden;
+    }
+  }
+
+  /* Kullanıcı okurken (hover ya da odak) süreler durur; zaman çizgisi de aynı anda durur. */
+  &:is(:hover, :focus-within) .timeline > .fill {
+    animation-play-state: paused;
+  }
+}
+
+/* Öğe: Canvas/floating, Border subtle, Radius/8, Shadow/subtle; başlık Body/md Strong, mesaj Text/secondary */
+.har-notification-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-16) var(--space-12) var(--space-16) var(--space-16);
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-8);
+  background-color: var(--color-background-floating);
+  box-shadow: var(--shadow-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+  overflow-wrap: anywhere;
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  animation: har-notification-enter var(--motion-duration-280) var(--motion-ease-emphasized) both;
+
+  > .status-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+
+    > :is(.ring, .glyph) {
+      grid-area: 1 / 1;
+      display: grid;
+    }
+
+    /* Aynı ikon iki katmanda: dış halka sabit, iç işaret soldan sağa (uyarı ve bilgide yukarıdan aşağı) çizilir. */
+    > .ring {
+      mask: radial-gradient(circle closest-side, transparent 52%, black 54%);
+    }
+
+    > .glyph {
+      mask: radial-gradient(circle closest-side, black 52%, transparent 54%);
+      animation: har-notification-icon-draw var(--motion-duration-360) var(--motion-ease-emphasized)
+        var(--motion-duration-100) both;
+    }
+  }
+
+  &:is(.warning, .information) > .status-icon > .glyph {
+    animation-name: har-notification-icon-drop;
+  }
+
+  > .timeline {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--stroke-3);
+    background-color: var(--color-background-neutral-weaker);
+    pointer-events: none;
+
+    > .fill {
+      display: block;
+      height: 100%;
+      background-color: var(--color-border-subtle);
+      transform-origin: left center;
+      animation: har-notification-timeline var(--_notification-duration) linear both;
+    }
+  }
+
+  &.information > .status-icon {
+    color: var(--color-icon-info);
+  }
+
+  &.success > .status-icon {
+    color: var(--color-icon-success);
+  }
+
+  &.warning > .status-icon {
+    color: var(--color-icon-warning);
+  }
+
+  &.error > .status-icon {
+    color: var(--color-icon-danger);
+  }
+
+  &.loading > .status-icon {
+    color: var(--color-icon-brand);
+  }
+
+  > .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+    min-width: 0;
+
+    > .title {
+      font-weight: var(--font-weight-strong);
+    }
+
+    > .message {
+      color: var(--color-text-secondary);
+    }
+  }
+
+  > .close {
+    flex-shrink: 0;
+    margin-block: calc(var(--space-4) * -1);
+  }
+}
+
+@media (max-width: 480px) {
+  .har-notification:is(.top-left, .top-right, .bottom-left, .bottom-right) {
+    right: var(--space-16);
+    left: var(--space-16);
+    width: auto;
+  }
+}
+
+@keyframes har-notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-16) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes har-notification-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-20));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Caner: durum ikonu soldan sağa çizilerek gelir */
+@keyframes har-notification-icon-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes har-notification-icon-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes har-notification-timeline {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-notification-item,
+  .har-notification-item > .status-icon > .glyph {
+    animation: none;
+  }
+
+  .har-notification.is-stacked > .har-notification-item {
+    transition: none;
+  }
+}
