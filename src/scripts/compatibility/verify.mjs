@@ -11,9 +11,10 @@ const commonApp = `
 <script setup>
 import { h, ref } from "vue";
 import {
-  Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, Chip, Divider, Drawer, EmptyState, GridSystem,
-  Icon, Layout, Menu, Modal, Paper, Pie, Popover, Progress, Radio, Rating, SearchField, SegmentedControl, Skeleton,
-  Slider, Splitter, Steps, Switch, Tabs, Timeline, ToggleTip, Tooltip, Tour, Typography, Wizard,
+  Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, Chip, DatePicker, Divider, Drawer, EmptyState,
+  GridSystem, Icon, Input, Layout, Menu, Modal, Pagination, Paper, Pie, PopupConfirm, Popover, Progress, Radio, Rating,
+  SearchField, SegmentedControl, Select, Skeleton, Slider, Spinner, Splitter, Steps, Switch, Tabs, TextEditor, Timeline,
+  ToggleTip, Tooltip, Tour, Typography, Upload, Wizard,
 } from "@harjs/vue-ui";
 
 const { Row, Column, Flex, Box, Grid } = GridSystem;
@@ -27,6 +28,18 @@ const search = ref("");
 const range = ref([20, 60]);
 const shown = ref(true);
 const collapsed = ref(true);
+const text = ref("Text");
+const amount = ref(12.5);
+const phone = ref("");
+const tags = ref(["vue"]);
+const city = ref({ value: "1", text: "Ankara" });
+const cities = ref([]);
+const date = ref(new Date(2026, 0, 15));
+const dates = ref([]);
+const files = ref([]);
+const html = ref("<p>Text</p>");
+const page = ref(2);
+const options = [{ value: "1", text: "Ankara" }, { value: "2", text: "İzmir" }];
 const steps = [{ key: "a", title: "One" }, { key: "b", title: "Two", content: "Content" }];
 const trail = [{ label: "Home", href: "/" }, { label: "List", menu: [{ label: "Other" }] }, { label: "Page" }];
 const menu = [{ key: "a", render: "A", icon: h(Icon, { icon: "Add" }) }, { key: "b", type: "group", render: "B", submenu: [{ key: "c" }] }];
@@ -78,6 +91,16 @@ const menu = [{ key: "a", render: "A", icon: h(Icon, { icon: "Add" }) }, { key: 
   <Timeline><Timeline.Item title="Created" :indicator="h(Icon, { icon: 'Add' })">Body</Timeline.Item></Timeline>
   <Tooltip text="Tooltip"><Button>Hover</Button></Tooltip>
   <Typography.Title>Title</Typography.Title>
+  <Input v-model="text" label="Input" clearable><Input.AddonBefore>https://</Input.AddonBefore></Input>
+  <Input.Textarea v-model="text" label="Textarea" /><Input.Pin v-model="text" :character="4" /><Input.Tags v-model="tags" />
+  <Input.Decimal v-model="amount" /><Input.FormattedDecimal v-model="amount" name="amount" /><Input.Phone v-model="phone" />
+  <Select v-model="city" :options="options" /><Select v-model="cities" :options="options" multiple />
+  <DatePicker v-model="date" /><DatePicker v-model="dates" multiple />
+  <Upload v-model="files" text="Upload" /><Upload text="Upload" type="dropzone" multiple />
+  <TextEditor v-model="html" />
+  <Pagination v-model="page" :total-records="95" :per-page="10" />
+  <PopupConfirm title="Title" message="Message" status="delete" :is-open="shown" />
+  <Spinner />
 </template>
 `;
 
