@@ -62,6 +62,23 @@ test("resolveDraggedRange keeps a milestone without duration", () => {
   assert.equal(move.start.getTime(), move.end.getTime());
 });
 
+test("moving a task keeps its duration across days off", () => {
+  // 1 Ocak 2026 perşembe
+  const base = {
+    start: new Date(2026, 0, 1, 11),
+    end: new Date(2026, 0, 2, 11),
+    snap: "15min" as const,
+    minDurationMs: 15 * 60_000,
+  };
+
+  const starts = [1, 2, 3, 4].map((days) => {
+    const range = resolveDraggedRange({ ...base, mode: "move", deltaMs: days * 24 * HOUR });
+    assert.equal(range.end.getTime() - range.start.getTime(), 24 * HOUR);
+    return range.start.getDate();
+  });
+  assert.deepEqual(starts, [2, 5, 5, 5]);
+});
+
 test("restoreSchedule keeps new tasks and other fields", () => {
   const before = [{ id: 1, name: "Old", start: "2026-10-01", end: "2026-10-02" }];
   const current = [
