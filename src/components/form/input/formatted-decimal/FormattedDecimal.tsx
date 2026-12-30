@@ -3,6 +3,8 @@ import type { SlotsType } from "vue";
 import type IProps from "./IProps";
 import type { IInputExposed, IInputSlots } from "../IProps";
 import Input from "../Input";
+import { formatDecimalText } from "../helpers";
+import type { IDecimalFormat } from "../helpers";
 import NUMBER from "../../../../libs/infrastructure/shared/NUMBER";
 import Utils from "../../../../libs/infrastructure/shared/Utils";
 
@@ -10,6 +12,8 @@ const FormattedDecimal = defineComponent(
   (props: IProps, { emit, expose, slots }) => {
     // refs
     const _input = ref<IInputExposed | null>(null);
+    /** Son yazılan değer; üst bileşen aynısını geri verirse yazılmakta olan metin bozulmaz. */
+    let _typed: string | undefined;
 
     // states
     const text = ref("");
@@ -23,11 +27,16 @@ const FormattedDecimal = defineComponent(
 
     // variables
     const formatter = computed(() => NUMBER.Decimal(props.locale, props.digits));
-    const separators = computed(() => {
+    const decimalFormat = computed<IDecimalFormat>(() => {
+      const integerFormatter = new Intl.NumberFormat(props.locale, { maximumFractionDigits: 0 });
       const parts = new Intl.NumberFormat(props.locale).formatToParts(1000.1);
+      const { minimumFractionDigits, maximumFractionDigits } = formatter.value.resolvedOptions();
+
       return {
         group: parts.find((part) => part.type === "group")?.value ?? ",",
         decimal: parts.find((part) => part.type === "decimal")?.value ?? ".",
+        digits: { minimum: minimumFractionDigits ?? 0, maximum: maximumFractionDigits ?? 2 },
+        formatInteger: (integer) => integerFormatter.format(BigInt(integer)),
       };
     });
 
@@ -48,24 +57,40 @@ const FormattedDecimal = defineComponent(
       else if (["ArrowRight", "ArrowUp", "ArrowDown"].includes(event.code)) selectCharacter(caret);
     };
 
-    const handleChange = (value: string) => {
-      const { group, decimal } = separators.value;
-      // Yerele göre izin verilen karakterler kalır; ondalık ayırıcı gönderilen değerde hep noktadır
-      const cleaned = value.replace(new RegExp(`[^0-9\\${group}\\${decimal}]`, "g"), "");
-      const normalized = cleaned.replace(new RegExp(`\\${group}`, "g"), "").replace(decimal, ".");
-      const parsed = parseFloat(normalized);
+    const isTyped = (value: string | number | undefined) =>
+      _typed !== undefined && String(value ?? "") !== "" && _typed !== "" && Number(value) === Number(_typed);
 
-      text.value = cleaned === "" ? "" : formatter.value.format(Number.isNaN(parsed) ? 0 : parsed);
-      emit("update:modelValue", normalized as never);
+    const handleChange = (raw: string) => {
+      const input = _input.value?.input;
+      const next = formatDecimalText(raw, input?.selectionStart ?? raw.length, decimalFormat.value, text.value);
 
-      // Üst bileşen yeni değeri kabul etmezse yazılan metin geri alınır
+      _typed = next.value;
+      text.value = next.text;
+      emit("update:modelValue", next.value as never);
+
       nextTick(() => {
-        if (props.modelValue !== undefined) syncText(props.modelValue);
+        // Üst bileşen yeni değeri kabul etmezse yazılan metin geri alınır
+        if (props.modelValue !== undefined && !isTyped(props.modelValue)) syncText(props.modelValue);
+        if (!input || text.value !== next.text) return;
+
+        // Metin yeniden yazılınca tarayıcı imleci sona atar
+        input.value = next.text;
+        if (document.activeElement === input) input.setSelectionRange(next.caret, next.caret);
       });
     };
 
+    // Alandan çıkınca yarım kalan metin ("12,") düzgün biçimini alır
+    const handleBlur = () => {
+      const value = _typed;
+      _typed = undefined;
+      if (value !== undefined) syncText(props.modelValue ?? value);
+    };
+
     // effects
-    watch([() => props.modelValue, formatter], () => syncText(props.modelValue));
+    watch([() => props.modelValue, formatter], ([value, nextFormatter], [, previousFormatter]) => {
+      if (nextFormatter === previousFormatter && isTyped(value)) return;
+      syncText(value);
+    });
     syncText(props.modelValue ?? props.defaultValue);
 
     return () => (
@@ -76,6 +101,7 @@ const FormattedDecimal = defineComponent(
         disabled={props.disabled}
         modelValue={text.value}
         onUpdate:modelValue={handleChange}
+        onBlur={handleBlur}
         onClick={handleClick}
         onKeyup={handleKeyUp}
       >
