@@ -1,0 +1,38 @@
+&.__COLOR__ {
+  background-color: var(__WEAK__);
+  border-color: var(__LINE__);
+  color: var(__TEXT__);
+
+  > .icon,
+  > .har-chip-delete {
+    color: var(__ICON__);
+  }
+
+  > .har-chip-delete:hover {
+    background-color: var(__A8__);
+  }
+
+  &.filled {
+    background-color: var(__SOLID__);
+    border-color: var(__SOLID__);
+    color: var(__ON_SOLID__);
+
+    > .icon,
+    > .har-chip-delete {
+      color: var(__ON_SOLID__);
+    }
+  }
+
+  &:is(.surface, .surface-borderless) {
+    border-color: var(__SOFT__);
+  }
+
+  &.surface-borderless,
+  &.borderless {
+    border-color: transparent;
+  }
+
+  &:is(.dashed, .borderless) {
+    background-color: transparent;
+  }
+}
