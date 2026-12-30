@@ -1,7 +1,8 @@
 import ButtonBase from "./Button";
+import ButtonAction from "./action";
+import ButtonGroup from "./group";
+import ButtonSplit from "./split";
 
-// Alt parçalar (Group, Action, Split) eklendikçe burada bağlanır:
-// const Button = Object.assign(ButtonBase, { Group: ButtonGroup });
-const Button = ButtonBase;
+const Button = Object.assign(ButtonBase, { Group: ButtonGroup, Action: ButtonAction, Split: ButtonSplit });
 
 export default Button;

@@ -11,8 +11,8 @@ const commonApp = `
 <script setup>
 import { h, ref } from "vue";
 import {
-  Accordion, Alert, Avatar, Badge, Button, Card, Chip, Divider, EmptyState, GridSystem, Icon, Paper, Pie,
-  Progress, Rating, SegmentedControl, Skeleton, Switch, Timeline, Typography,
+  Accordion, Alert, Avatar, Badge, Button, Card, Checkbox, Chip, Divider, EmptyState, GridSystem, Icon, Paper, Pie,
+  Progress, Radio, Rating, SearchField, SegmentedControl, Skeleton, Slider, Switch, Timeline, Tooltip, Typography,
 } from "@harjs/vue-ui";
 
 const { Row, Column, Flex, Box, Grid } = GridSystem;
@@ -20,10 +20,17 @@ const open = ref(["a"]);
 const segment = ref("day");
 const enabled = ref(true);
 const rating = ref(3);
+const agreed = ref(false);
+const plan = ref("a");
+const search = ref("");
+const range = ref([20, 60]);
 </script>
 
 <template>
   <Button color="blue">Compatibility smoke test</Button>
+  <Button.Group><Button>One</Button><Button>Two</Button></Button.Group>
+  <Button.Action title="Actions"><Button>Edit</Button></Button.Action>
+  <Button.Split>Save<Button>Save as</Button></Button.Split>
   <Accordion v-model="open" :items="[{ key: 'a', title: 'Title', content: 'Content' }]" />
   <Alert status="success" heading="Heading" :message="['One', ['Two']]" :emphasize="['One']" />
   <Avatar.Group :max="1">
@@ -32,6 +39,8 @@ const rating = ref(3);
   </Avatar.Group>
   <Badge :count="120"><Button>Inbox</Button></Badge>
   <Badge.Ribbon text="New"><Card title="Card"><template #actions>Edit</template>Body</Card></Badge.Ribbon>
+  <Checkbox v-model="agreed" label="Checkbox" indeterminate />
+  <Checkbox.Group title="Group" :columns="2"><Checkbox label="A" /><Checkbox.Card title="B" /></Checkbox.Group>
   <Chip text="Chip" @delete="() => {}" />
   <Divider>Label</Divider>
   <EmptyState title="Empty"><template #action><Button size="sm">Add</Button></template></EmptyState>
@@ -40,11 +49,15 @@ const rating = ref(3);
   <Paper title="Paper" :elevation="4">Body</Paper>
   <Pie title="Pie" :data="[{ value: 1, text: 'A' }, { value: 3, text: 'B' }]" />
   <Progress :value="40" /><Progress :value="40" type="circle" />
+  <Radio.Group v-model="plan" title="Plan"><Radio value="a" label="A" /><Radio.Card value="b" title="B" /></Radio.Group>
   <Rating v-model="rating" label="Rating" :config="{ half: true }" />
+  <SearchField v-model="search" :shortcut="['⌘', 'K']" />
   <SegmentedControl v-model="segment" :options="[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]" />
   <Skeleton :width="120" />
+  <Slider v-model="range" label="Slider" multiple />
   <Switch v-model="enabled" label="Switch" description="Description" />
   <Timeline><Timeline.Item title="Created" :indicator="h(Icon, { icon: 'Add' })">Body</Timeline.Item></Timeline>
+  <Tooltip text="Tooltip"><Button>Hover</Button></Tooltip>
   <Typography.Title>Title</Typography.Title>
 </template>
 `;
