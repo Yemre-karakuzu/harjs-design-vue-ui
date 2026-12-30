@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { Comment, Fragment, createTextVNode, h } from "vue";
+import type { VNode } from "vue";
 import SLOTS from "./SLOTS.ts";
 
 test("IsEmpty yorum, boş metin ve boş fragment'i boş sayar", () => {
@@ -43,4 +44,28 @@ test("WithDefaults çocuğun kendi prop'unu ezmez, yazım farkını gözetmez", 
     color: "red",
   });
   assert.deepEqual(node.props, { size: "sm", "upper-case": true, color: "red" });
+});
+
+test("InjectProps yalnızca prop'u bildiren bileşenlere veri geçirir", () => {
+  const errors = { name: "Zorunlu" };
+  const update = () => {};
+  const values = { data: 1, errors, "onUpdate:data": update };
+  const Full = { props: ["errors", "data"], render: () => null };
+  const Partial = { props: { errors: null }, render: () => null };
+
+  const [full, partial, element, text] = SLOTS.InjectProps(
+    [h(Full, { id: "a" }), h(Partial), h("p"), "metin"],
+    values,
+  ) as VNode[];
+
+  assert.deepEqual(full.props, { id: "a", ...values });
+  assert.deepEqual(partial.props, { errors });
+  assert.equal(element.props, null);
+  assert.equal(text, "metin");
+});
+
+test("InjectProps v-if ve v-for sarmalayıcılarının içine de bakar", () => {
+  const Field = { props: ["errors"], render: () => null };
+  const wrapper = SLOTS.InjectProps(h(Fragment, [h(Field)]), { errors: {} }) as VNode;
+  assert.deepEqual((wrapper.children as VNode[])[0].props, { errors: {} });
 });
