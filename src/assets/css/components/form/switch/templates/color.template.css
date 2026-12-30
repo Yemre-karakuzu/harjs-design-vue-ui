@@ -1,0 +1,18 @@
+&.__COLOR__ {
+  &.filled {
+    background-color: var(__SOLID__);
+  }
+
+  &:is(.surface, .surface-borderless) {
+    background-color: var(__SUBTLE__);
+    border-color: var(__BORDER__);
+
+    > .handle {
+      background-color: var(__SOLID__);
+    }
+  }
+
+  &.surface-borderless {
+    border-color: transparent;
+  }
+}

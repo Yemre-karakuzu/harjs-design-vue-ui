@@ -30,6 +30,10 @@ jobs:
         environment:
           - vite
           - nuxt
+          - vue-cli
+          - quasar
+          - astro
+          - vitepress
 
     steps:
       - uses: actions/checkout@v4

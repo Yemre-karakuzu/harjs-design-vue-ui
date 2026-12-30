@@ -1,0 +1,529 @@
+.har-card {
+  &.primary {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--primary-300), var(--primary-700));
+    }
+
+    &.dashed {
+      border-color: var(--color-border-brand);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-brand-weakest);
+      border-color: light-dark(var(--primary-300), var(--primary-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-brand-default);
+      border-color: var(--color-background-brand-default);
+    }
+  }
+
+  &.gray {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-50 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-100 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-200 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-300 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-400 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-500 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-600 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-700 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-800 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.gray-900 {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-neutral-weakest);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-neutral-default);
+      border-color: var(--color-background-neutral-default);
+    }
+  }
+
+  &.red {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-danger-weaker);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-danger);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-danger-weakest);
+      border-color: var(--color-border-danger-weaker);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-danger-default);
+      border-color: var(--color-background-danger-default);
+    }
+  }
+
+  &.blue {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--blue-300), var(--blue-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--blue-700), var(--blue-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--blue-50), var(--blue-950));
+      border-color: light-dark(var(--blue-300), var(--blue-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--blue-600);
+      border-color: var(--blue-600);
+    }
+  }
+
+  &.purple {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--purple-300), var(--purple-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--purple-700), var(--purple-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--purple-50), var(--purple-950));
+      border-color: light-dark(var(--purple-300), var(--purple-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--purple-600);
+      border-color: var(--purple-600);
+    }
+  }
+
+  &.pink {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--pink-300), var(--pink-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--pink-700), var(--pink-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--pink-50), var(--pink-950));
+      border-color: light-dark(var(--pink-300), var(--pink-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--pink-600);
+      border-color: var(--pink-600);
+    }
+  }
+
+  &.orange {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--orange-300), var(--orange-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--orange-700), var(--orange-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--orange-50), var(--orange-950));
+      border-color: light-dark(var(--orange-300), var(--orange-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--orange-600);
+      border-color: var(--orange-600);
+    }
+  }
+
+  &.yellow {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--yellow-300), var(--yellow-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--yellow-700), var(--yellow-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--yellow-50), var(--yellow-950));
+      border-color: light-dark(var(--yellow-300), var(--yellow-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--yellow-600);
+      border-color: var(--yellow-600);
+    }
+  }
+
+  &.green {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--green-300), var(--green-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--green-700), var(--green-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--green-50), var(--green-950));
+      border-color: light-dark(var(--green-300), var(--green-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--green-600);
+      border-color: var(--green-600);
+    }
+  }
+
+  &.teal {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--teal-300), var(--teal-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--teal-700), var(--teal-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--teal-50), var(--teal-950));
+      border-color: light-dark(var(--teal-300), var(--teal-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--teal-600);
+      border-color: var(--teal-600);
+    }
+  }
+
+  &.cyan {
+    &:is(.outlined, .dashed) {
+      border-color: light-dark(var(--cyan-300), var(--cyan-700));
+    }
+
+    &.dashed {
+      border-color: light-dark(var(--cyan-700), var(--cyan-400));
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: light-dark(var(--cyan-50), var(--cyan-950));
+      border-color: light-dark(var(--cyan-300), var(--cyan-700));
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--cyan-600);
+      border-color: var(--cyan-600);
+    }
+  }
+
+  &.white {
+    &:is(.outlined, .dashed) {
+      border-color: var(--color-border-subtle);
+    }
+
+    &.dashed {
+      border-color: var(--color-border-default);
+    }
+
+    &:is(.surface, .surface-borderless) {
+      background-color: var(--color-background-default);
+      border-color: var(--color-border-subtle);
+    }
+
+    &.surface-borderless {
+      border-color: transparent;
+    }
+
+    &.filled {
+      background-color: var(--color-background-floating);
+      border-color: var(--color-background-floating);
+    }
+  }
+}

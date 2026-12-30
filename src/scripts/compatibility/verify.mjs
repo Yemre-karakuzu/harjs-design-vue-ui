@@ -1,18 +1,51 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const temporaryRoot = join(repositoryRoot, ".compat-tmp");
 
+// Yayınlanan her bileşen burada en az bir kez render edilir; Nuxt hedefi SSR hatalarını yakalar.
 const commonApp = `
 <script setup>
-import { Button } from "@harjs/vue-ui";
+import { h, ref } from "vue";
+import {
+  Accordion, Alert, Avatar, Badge, Button, Card, Chip, Divider, EmptyState, GridSystem, Icon, Paper, Pie,
+  Progress, Rating, SegmentedControl, Skeleton, Switch, Timeline, Typography,
+} from "@harjs/vue-ui";
+
+const { Row, Column, Flex, Box, Grid } = GridSystem;
+const open = ref(["a"]);
+const segment = ref("day");
+const enabled = ref(true);
+const rating = ref(3);
 </script>
 
 <template>
   <Button color="blue">Compatibility smoke test</Button>
+  <Accordion v-model="open" :items="[{ key: 'a', title: 'Title', content: 'Content' }]" />
+  <Alert status="success" heading="Heading" :message="['One', ['Two']]" :emphasize="['One']" />
+  <Avatar.Group :max="1">
+    <Avatar name="Ada Lovelace" status="online" />
+    <Avatar v-for="name in ['Alan Turing', 'Grace Hopper']" :key="name" :name="name" />
+  </Avatar.Group>
+  <Badge :count="120"><Button>Inbox</Button></Badge>
+  <Badge.Ribbon text="New"><Card title="Card"><template #actions>Edit</template>Body</Card></Badge.Ribbon>
+  <Chip text="Chip" @delete="() => {}" />
+  <Divider>Label</Divider>
+  <EmptyState title="Empty"><template #action><Button size="sm">Add</Button></template></EmptyState>
+  <Row><Column :size="6"><Flex :gap="8"><Box>Box</Box></Flex></Column></Row>
+  <Grid :columns="2" :gap="8"><Grid.Item :col-span="2">Item</Grid.Item></Grid>
+  <Paper title="Paper" :elevation="4">Body</Paper>
+  <Pie title="Pie" :data="[{ value: 1, text: 'A' }, { value: 3, text: 'B' }]" />
+  <Progress :value="40" /><Progress :value="40" type="circle" />
+  <Rating v-model="rating" label="Rating" :config="{ half: true }" />
+  <SegmentedControl v-model="segment" :options="[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]" />
+  <Skeleton :width="120" />
+  <Switch v-model="enabled" label="Switch" description="Description" />
+  <Timeline><Timeline.Item title="Created" :indicator="h(Icon, { icon: 'Add' })">Body</Timeline.Item></Timeline>
+  <Typography.Title>Title</Typography.Title>
 </template>
 `;
 
@@ -47,6 +80,7 @@ export default defineConfig({ plugins: [vue()] });
   },
   // Sayfa build sırasında prerender edilir; kütüphanenin SSR'da da çalıştığını doğrular.
   nuxt: {
+    prerendered: ".output/public/index.html",
     package: {
       type: "module",
       scripts: { build: "nuxt generate" },
@@ -64,6 +98,121 @@ export default defineNuxtConfig({
 });
 `,
       "app/app.vue": commonApp,
+    },
+  },
+  // Webpack kullanan eski Vue projeleri.
+  "vue-cli": {
+    package: {
+      scripts: { build: "vue-cli-service build" },
+      dependencies: {
+        "@vue/cli-service": "5.0.9",
+        vue: "3.5.48",
+      },
+      browserslist: ["> 1%", "last 2 versions", "not dead"],
+    },
+    files: {
+      "public/index.html": '<!DOCTYPE html><html lang="en"><body><div id="app"></div></body></html>',
+      "src/main.js": `
+import { createApp } from "vue";
+import "@harjs/vue-ui/styles.css";
+import App from "./App.vue";
+
+createApp(App).mount("#app");
+`,
+      "src/App.vue": commonApp,
+    },
+  },
+  quasar: {
+    package: {
+      type: "module",
+      scripts: { build: "quasar build" },
+      dependencies: {
+        "@quasar/app-vite": "3.11.0",
+        "@quasar/extras": "2.1.0",
+        quasar: "2.37.0",
+        vue: "3.5.48",
+        "vue-router": "4.6.5",
+      },
+    },
+    files: {
+      "index.html": '<!DOCTYPE html><html lang="en"><head><title>compat</title></head><body><!-- quasar:entry-point --></body></html>',
+      "quasar.config.js": `
+import { defineConfig } from "#q-app";
+
+export default defineConfig(() => ({ boot: ["harjs"] }));
+`,
+      "src/boot/harjs.js": `
+import { defineBoot } from "#q-app";
+import "@harjs/vue-ui/styles.css";
+
+export default defineBoot(() => {});
+`,
+      // Quasar yönlendirici dosyasını zorunlu tutar
+      "src/router/index.js": `
+import { defineRouter } from "#q-app";
+import { createMemoryHistory, createRouter } from "vue-router";
+
+export default defineRouter(() =>
+  createRouter({ history: createMemoryHistory(), routes: [{ path: "/", component: { render: () => null } }] }),
+);
+`,
+      "src/App.vue": commonApp,
+    },
+  },
+  // Bileşenler build sırasında sunucuda çizilir, tarayıcı paketi ayrıca derlenir.
+  astro: {
+    prerendered: "dist/index.html",
+    package: {
+      type: "module",
+      scripts: { build: "astro build" },
+      dependencies: {
+        "@astrojs/vue": "7.1.7",
+        astro: "7.5.5",
+        vue: "3.5.48",
+      },
+    },
+    files: {
+      "astro.config.mjs": `
+import { defineConfig } from "astro/config";
+import vue from "@astrojs/vue";
+
+export default defineConfig({ integrations: [vue()] });
+`,
+      "src/pages/index.astro": `
+---
+import "@harjs/vue-ui/styles.css";
+import App from "../App.vue";
+---
+<html lang="en"><body><App client:load /></body></html>
+`,
+      "src/App.vue": commonApp,
+    },
+  },
+  vitepress: {
+    prerendered: ".vitepress/dist/index.html",
+    package: {
+      type: "module",
+      scripts: { build: "vitepress build" },
+      dependencies: {
+        vitepress: "1.6.4",
+        vue: "3.5.48",
+      },
+    },
+    files: {
+      ".vitepress/theme/index.js": `
+import DefaultTheme from "vitepress/theme";
+import "@harjs/vue-ui/styles.css";
+
+export default DefaultTheme;
+`,
+      "App.vue": commonApp,
+      "index.md": `
+<script setup>
+import App from "./App.vue";
+</script>
+
+<App />
+`,
     },
   },
 };
@@ -123,6 +272,12 @@ try {
     console.log(`\nVerifying ${target}...`);
     run("npm", ["install", "--no-package-lock", "--legacy-peer-deps"], fixtureRoot);
     run("npm", ["run", "build"], fixtureRoot);
+
+    // Derleme geçse de sayfa boş üretilmiş olabilir
+    const { prerendered } = fixtures[target];
+    if (prerendered && !readFileSync(join(fixtureRoot, prerendered), "utf8").includes("har-button")) {
+      throw new Error(`${target}: ${prerendered} does not contain the rendered components`);
+    }
   }
 
   console.log(`\nVerified: ${targets.join(", ")}`);
