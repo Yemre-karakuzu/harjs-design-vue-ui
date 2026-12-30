@@ -139,6 +139,7 @@ Boş kalan bölümün başlığı yazılmaz:
 - Boolean prop'lar `Boolean` ile bildirilir. Aksi halde şablondaki `<Button loading>` yazımı boş metin olarak gelir.
 - Kök eleman tek değilse (Fragment, Teleport) nitelikler kendiliğinden aktarılmaz; `inheritAttrs: false` ile `attrs` elle bağlanır.
 - Slot metnine ya da boşluğuna bakmak gerekiyorsa `shared/SLOTS` kullanılır.
+- `key`, JSX'te yayılan prop'lardan önce yazılır: `<Item key={id} {...props} />`. Sonra yazılırsa `tsc`, Vue'da olmayan `createElement`'i import eder ve hata ancak tüketici uygulamada görülür.
 
 ## 4. İsimlendirme ve className
 

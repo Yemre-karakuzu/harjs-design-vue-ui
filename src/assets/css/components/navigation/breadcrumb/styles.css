@@ -1,0 +1,179 @@
+/* Figma Breadcrumb: Body/md, öğe 2px iç boşluk + Radius/4, 256px'te kısaltma; ayraç Text/tertiary, mevcut sayfa Strong */
+.har-breadcrumb {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: var(--space-2) 0;
+
+    > li {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      max-width: 100%;
+
+      > .separator {
+        display: inline-flex;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: var(--space-12);
+        margin-inline: var(--space-2);
+        color: var(--color-text-tertiary);
+        user-select: none;
+
+        svg {
+          display: block;
+        }
+      }
+
+      > .crumb {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+        max-width: var(--size-256);
+
+        > .link,
+        > .label,
+        > .current {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--space-6);
+          min-width: 0;
+          max-width: 100%;
+          overflow: hidden;
+          border-radius: var(--radius-4);
+          padding: var(--space-2);
+          color: inherit;
+          font: inherit;
+          line-height: inherit;
+          text-align: start;
+          text-decoration: none;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        > .link {
+          color: var(--color-text-secondary);
+          cursor: pointer;
+          transition:
+            color var(--motion-duration-160) ease,
+            background-color var(--motion-duration-160) ease;
+
+          &:hover {
+            background-color: var(--color-transparent-neutral-8);
+            color: var(--color-text-primary);
+          }
+
+          &:focus-visible {
+            outline: var(--stroke-2) solid var(--color-border-focus);
+            outline-offset: var(--stroke-2);
+          }
+        }
+
+        > .current {
+          color: var(--color-text-primary);
+          font-weight: var(--font-weight-strong);
+        }
+      }
+
+      &.is-disabled > .crumb > .label {
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+      }
+
+      > .menu-trigger {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+
+    > ol > li > .crumb {
+      max-width: var(--size-152);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > ol > li > .crumb > .link {
+      transition: none;
+    }
+  }
+}
+
+.har-breadcrumb-menu {
+  position: fixed;
+  z-index: var(--z-index-popover);
+  display: flex;
+  flex-direction: column;
+  min-width: var(--size-160);
+  max-width: min(var(--size-288), calc(100vw - var(--space-16)));
+  max-height: min(var(--size-256), calc(100vh - var(--space-16)));
+  overflow: auto;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border: solid var(--stroke-1) var(--color-border-subtle);
+  border-radius: var(--radius-16);
+  background-color: var(--color-background-default);
+  box-shadow: var(--shadow-default);
+  color: var(--color-text-primary);
+
+  > .link,
+  > .label,
+  > .har-button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  > .link,
+  > .label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    overflow: hidden;
+    border-radius: var(--radius-8);
+    padding: var(--space-8) var(--space-12);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-minus-1);
+    text-align: start;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > .link {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-transparent-neutral-8);
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-2) solid var(--color-border-focus);
+      outline-offset: calc(var(--stroke-2) * -1);
+    }
+  }
+
+  > .label[aria-disabled="true"] {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+}

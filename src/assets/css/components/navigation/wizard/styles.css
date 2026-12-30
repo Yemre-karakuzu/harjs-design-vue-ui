@@ -1,0 +1,271 @@
+/* Figma Wizard: Neutral %8 zemin, Border/subtle, Radius/12; aktif adım Canvas/default + Strong; panel Canvas/default, ayraçlar Border/subtle */
+.har-wizard {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: var(--size-448);
+  max-height: 100dvh;
+  overflow: hidden;
+  border: var(--stroke-1) solid var(--color-border-subtle);
+  border-radius: var(--radius-12);
+  background-color: var(--color-transparent-neutral-8);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > .side-bar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--size-260);
+    padding: var(--space-24);
+
+    .divider {
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
+    }
+
+    > .steps,
+    ol.steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Caner: aktif adım zemini Canvas/default, Radius/8; 260ms emphasized ile kayar */
+    .active-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: var(--radius-8);
+      background-color: var(--color-background-default);
+      pointer-events: none;
+      transition:
+        transform var(--motion-duration-260) var(--motion-ease-emphasized),
+        width var(--motion-duration-260) var(--motion-ease-emphasized),
+        height var(--motion-duration-260) var(--motion-ease-emphasized);
+
+      &.is-instant {
+        transition: none;
+      }
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+
+      &.is-current > .step-trigger {
+        > .step-title {
+          color: var(--color-text-primary);
+          font-weight: var(--font-weight-strong);
+        }
+      }
+    }
+
+    .step-trigger {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-10);
+      width: 100%;
+      margin: 0;
+      padding: var(--space-10);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      border-radius: var(--radius-8);
+
+      &:disabled {
+        cursor: not-allowed;
+
+        > .step-title {
+          color: var(--color-text-disabled);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--stroke-2) solid var(--color-border-focus);
+        outline-offset: var(--stroke-2);
+      }
+
+      &:not(:disabled):hover {
+        background-color: var(--color-transparent-neutral-8);
+      }
+    }
+
+    .step-item.is-current > .step-trigger:not(:disabled):hover {
+      background-color: transparent;
+    }
+
+    .step-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-14);
+      font-weight: var(--font-weight-default);
+      line-height: var(--line-height-20);
+    }
+
+    .status-icon,
+    .caret {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .caret {
+      margin-left: auto;
+    }
+
+    .status-icon .is-spinning {
+      transform-origin: 50% 50%;
+      animation: har-wizard-spin var(--motion-duration-1000) linear infinite;
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
+    padding: 0;
+    margin: calc(var(--stroke-1) * -1);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  > .panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--color-background-default);
+    border-left: solid var(--stroke-1) var(--color-border-subtle);
+
+    > .header {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-16);
+      padding: var(--space-24);
+      border-bottom: solid var(--stroke-1) var(--color-border-subtle);
+
+      > .header-right {
+        display: flex;
+        align-items: center;
+        gap: var(--space-12);
+      }
+
+      .progress {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-8);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-12);
+        line-height: var(--line-height-16);
+        white-space: nowrap;
+
+        > .track {
+          width: var(--space-80);
+          height: var(--space-6);
+          overflow: hidden;
+          background: var(--color-transparent-neutral-12);
+          border-radius: var(--radius-full);
+
+          > .fill {
+            height: 100%;
+            background: var(--color-background-brand-default);
+            border-radius: inherit;
+            transition: width var(--motion-duration-260) var(--motion-ease-emphasized);
+          }
+        }
+      }
+    }
+
+    > .content {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: var(--space-24);
+      overflow-y: auto;
+    }
+
+    > .footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: var(--space-8);
+      margin-top: auto;
+      padding: var(--space-16) var(--space-24);
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+
+    > .side-bar {
+      width: 100%;
+      padding: var(--space-20);
+
+      ol.steps {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .step-trigger {
+        flex-wrap: nowrap;
+        min-width: max-content;
+      }
+
+      .step-item:not(.is-current) .step-title {
+        position: absolute;
+        width: var(--stroke-1);
+        height: var(--stroke-1);
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+    }
+
+    > .panel > .header,
+    > .panel > .content,
+    > .panel > .footer {
+      padding-inline: var(--space-16);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > .side-bar .status-icon .is-spinning,
+    > .panel > .header .progress > .track > .fill,
+    > .side-bar .active-indicator {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes har-wizard-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

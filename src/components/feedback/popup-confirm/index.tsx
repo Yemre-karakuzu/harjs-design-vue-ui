@@ -1,4 +1,4 @@
-import { Teleport, computed, defineComponent, inject, onMounted, ref, useId, watch } from "vue";
+import { Teleport, computed, defineComponent, inject, ref, useId, watch } from "vue";
 import type IProps from "./IProps";
 import "../../../assets/css/components/feedback/popup-confirm/styles.css";
 import Button from "../../form/button";
@@ -8,6 +8,8 @@ import Typography from "../../data-display/typography";
 import { getPopupConfirmConfig } from "./helpers";
 import { normalizeStatus } from "../notification/helpers";
 import { Icon } from "../../icons";
+import OVERLAY from "../../../libs/infrastructure/shared/OVERLAY";
+import usePresence from "../../../libs/core/application/hooks/usePresence";
 import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import type IPopupConfirmLocale from "../../../libs/core/application/locales/popup-confirm/IPopupConfirmLocale";
 import PopupConfirmTR from "../../../libs/core/application/locales/popup-confirm/tr";
@@ -15,32 +17,7 @@ import PopupConfirmEN from "../../../libs/core/application/locales/popup-confirm
 
 const { Title, Paragraph } = Typography;
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 const EXIT_MS = 260;
-
-let lockCount = 0;
-
-const lockScroll = () => {
-  if (lockCount === 0) {
-    const gutter = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    if (gutter > 0) document.body.style.paddingRight = `${gutter}px`;
-  }
-  lockCount += 1;
-};
-
-const unlockScroll = () => {
-  lockCount = Math.max(0, lockCount - 1);
-  if (lockCount === 0) {
-    document.body.style.removeProperty("overflow");
-    document.body.style.removeProperty("padding-right");
-  }
-};
-
-const visibleFocusable = (root: HTMLElement) =>
-  [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((node) => node.getClientRects().length > 0);
 
 // children düğmenin prop'u değildir; slot olarak verilmek üzere ayrılır.
 const splitChildren = ({ children, ...attributes }: PopupButtonProps = {}) => ({ children, attributes });
@@ -50,11 +27,6 @@ const PopupConfirm = defineComponent(
     // refs
     const _dialog = ref<HTMLDivElement | null>(null);
 
-    // states
-    const mounted = ref(false);
-    const entered = ref(false);
-    const exited = ref(!props.isOpen);
-
     // hooks
     const uid = useId();
     const context = inject(NotificationContext, null);
@@ -62,11 +34,19 @@ const PopupConfirm = defineComponent(
       tr: PopupConfirmTR,
       en: PopupConfirmEN,
     });
+    const { mounted, active, entered, visible } = usePresence(() => props.isOpen, {
+      exitMs: EXIT_MS,
+      // Yıkıcı işlemde iptale, diğerlerinde onaya odaklan
+      onEntered: () => {
+        const nodes = OVERLAY.GetFocusable(_dialog.value);
+        const target = visual.value.destructive && props.buttons?.cancel ? nodes[0] : nodes[nodes.length - 1];
+        (target ?? _dialog.value)?.focus({ preventScroll: true });
+      },
+    });
 
     // variables
     const titleId = `${uid}-title`;
     const messageId = `${uid}-message`;
-    const isActive = computed(() => mounted.value && props.isOpen);
     const visual = computed(() =>
       getPopupConfirmConfig(typeof props.status === "number" ? normalizeStatus(props.status) : props.status),
     );
@@ -78,24 +58,8 @@ const PopupConfirm = defineComponent(
     };
 
     const handleKeys = (event: KeyboardEvent) => {
-      const root = _dialog.value;
-      if (!root) return;
-
       if (event.key === "Tab") {
-        const nodes = visibleFocusable(root);
-        if (nodes.length === 0) {
-          event.preventDefault();
-          return;
-        }
-        const first = nodes[0];
-        const last = nodes[nodes.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+        OVERLAY.TrapTab(event, _dialog.value);
         return;
       }
 
@@ -106,79 +70,23 @@ const PopupConfirm = defineComponent(
     };
 
     // effects
-    onMounted(() => {
-      mounted.value = true;
-    });
-
-    // Kapanırken çıkış animasyonu bitene kadar DOM'da tut
-    watch(
-      () => props.isOpen,
-      (isOpen, _previous, onCleanup) => {
-        if (isOpen) {
-          exited.value = false;
-          return;
-        }
-
-        entered.value = false;
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          exited.value = true;
-          return;
-        }
-
-        const timeout = window.setTimeout(() => {
-          exited.value = true;
-        }, EXIT_MS);
-        onCleanup(() => window.clearTimeout(timeout));
-      },
-    );
-
-    // Açıkken kaydırmayı kilitle, klavyeyi dinle ve iki frame sonra giriş animasyonunu başlat; kapanınca odağı geri ver
-    watch(isActive, (active, _previous, onCleanup) => {
-      if (!active) return;
+    // Açıkken kaydırmayı kilitle ve klavyeyi dinle; kapanınca odağı geri ver
+    watch(active, (isActive, _previous, onCleanup) => {
+      if (!isActive) return;
 
       const previousFocus = document.activeElement as HTMLElement | null;
-      lockScroll();
+      const unlockScroll = OVERLAY.LockScroll();
       document.addEventListener("keydown", handleKeys, true);
 
-      let inner = 0;
-      const outer = window.requestAnimationFrame(() => {
-        inner = window.requestAnimationFrame(() => {
-          entered.value = true;
-        });
-      });
-
       onCleanup(() => {
-        window.cancelAnimationFrame(outer);
-        window.cancelAnimationFrame(inner);
         document.removeEventListener("keydown", handleKeys, true);
         unlockScroll();
         previousFocus?.focus({ preventScroll: true });
       });
     });
 
-    // Yıkıcı işlemde iptale, diğerlerinde onaya odaklan.
-    // visibility geçişi başlamadan panel odak kabul etmez; bu yüzden bir frame beklenir.
-    watch(
-      entered,
-      (isEntered, _previous, onCleanup) => {
-        if (!isEntered) return;
-
-        const frame = window.requestAnimationFrame(() => {
-          const root = _dialog.value;
-          if (!root) return;
-
-          const nodes = visibleFocusable(root);
-          const target = visual.value.destructive && props.buttons?.cancel ? nodes[0] : nodes[nodes.length - 1];
-          (target ?? root).focus({ preventScroll: true });
-        });
-        onCleanup(() => window.cancelAnimationFrame(frame));
-      },
-      { flush: "post" },
-    );
-
     return () => {
-      if (!mounted.value || (!props.isOpen && exited.value)) return null;
+      if (!mounted.value || !visible.value) return null;
 
       // variables
       const cancel = splitChildren(props.buttons?.cancel);

@@ -1,0 +1,27 @@
+.har-modal-wrapper {
+  > .har-modal {
+    &.size-xs {
+      width: var(--space-320);
+    }
+
+    &.size-sm {
+      width: var(--size-384);
+    }
+
+    &.size-md {
+      width: var(--size-512);
+    }
+
+    &.size-lg {
+      width: var(--size-640);
+    }
+
+    &.size-xl {
+      width: var(--size-896);
+    }
+
+    &.size-2xl {
+      width: var(--size-1200);
+    }
+  }
+}

@@ -11,8 +11,9 @@ const commonApp = `
 <script setup>
 import { h, ref } from "vue";
 import {
-  Accordion, Alert, Avatar, Badge, Button, Card, Checkbox, Chip, Divider, EmptyState, GridSystem, Icon, Paper, Pie,
-  Progress, Radio, Rating, SearchField, SegmentedControl, Skeleton, Slider, Switch, Timeline, Tooltip, Typography,
+  Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, Chip, Divider, Drawer, EmptyState, GridSystem,
+  Icon, Layout, Menu, Modal, Paper, Pie, Popover, Progress, Radio, Rating, SearchField, SegmentedControl, Skeleton,
+  Slider, Splitter, Steps, Switch, Tabs, Timeline, ToggleTip, Tooltip, Tour, Typography, Wizard,
 } from "@harjs/vue-ui";
 
 const { Row, Column, Flex, Box, Grid } = GridSystem;
@@ -24,6 +25,11 @@ const agreed = ref(false);
 const plan = ref("a");
 const search = ref("");
 const range = ref([20, 60]);
+const shown = ref(true);
+const collapsed = ref(true);
+const steps = [{ key: "a", title: "One" }, { key: "b", title: "Two", content: "Content" }];
+const trail = [{ label: "Home", href: "/" }, { label: "List", menu: [{ label: "Other" }] }, { label: "Page" }];
+const menu = [{ key: "a", render: "A", icon: h(Icon, { icon: "Add" }) }, { key: "b", type: "group", render: "B", submenu: [{ key: "c" }] }];
 </script>
 
 <template>
@@ -56,6 +62,19 @@ const range = ref([20, 60]);
   <Skeleton :width="120" />
   <Slider v-model="range" label="Slider" multiple />
   <Switch v-model="enabled" label="Switch" description="Description" />
+  <Popover title="Title"><Button>Popover</Button><template #content>Content</template></Popover>
+  <Modal v-model:open="shown" title="Modal">Body<template #footer>Footer</template></Modal>
+  <Drawer v-model:open="shown" title="Drawer" :tabs="[{ title: 'A' }, { title: 'B' }]"><template #default="{ tab }">{{ tab.title }}</template></Drawer>
+  <Tabs name="tabs" :tabs="[{ title: 'A', content: 'A' }, { title: 'B' }]"><template #default="{ index }">{{ index }}</template></Tabs>
+  <ToggleTip content="Info" default-open /><Tour :steps="[{ target: 'body', title: 'Tour' }]" />
+  <Breadcrumb :items="trail" :max-items="2"><template #separator>›</template></Breadcrumb>
+  <Steps name="steps" :steps="steps"><template #content="{ step }">{{ step.title }}</template></Steps>
+  <Wizard name="wizard" :steps="steps" /><Wizard.Drawer v-model:open="shown" name="drawer" :steps="steps" />
+  <Layout name="layout">
+    <Layout.Sider v-model:collapsed="collapsed"><Menu :data="menu" /><template #logo>Logo</template></Layout.Sider>
+    <Layout><Layout.Header>Header<template #actions>Actions</template></Layout.Header><Layout.Content>Content</Layout.Content></Layout>
+  </Layout>
+  <Splitter><Splitter.Panel :config="{ defaultSize: '200px' }">A</Splitter.Panel><Splitter.Panel v-if="shown">B</Splitter.Panel></Splitter>
   <Timeline><Timeline.Item title="Created" :indicator="h(Icon, { icon: 'Add' })">Body</Timeline.Item></Timeline>
   <Tooltip text="Tooltip"><Button>Hover</Button></Tooltip>
   <Typography.Title>Title</Typography.Title>

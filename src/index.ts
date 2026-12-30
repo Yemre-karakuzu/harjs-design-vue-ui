@@ -22,21 +22,35 @@ import Chip from "./components/data-display/chip";
 import Divider from "./components/data-display/divider";
 import EmptyState from "./components/data-display/empty-state";
 import Paper from "./components/data-display/paper";
+import Tabs from "./components/data-display/tabs";
 import Timeline from "./components/data-display/timeline";
+import Tour from "./components/data-display/tour";
 import Typography from "./components/data-display/typography";
 
 // Feedback
 import Alert from "./components/feedback/alert";
+import Drawer from "./components/feedback/drawer";
 import Loading from "./components/feedback/loading";
+import Modal from "./components/feedback/modal";
 import Notification from "./components/feedback/notification";
+import Popover from "./components/feedback/popover";
 import PopupConfirm from "./components/feedback/popup-confirm";
 import Progress from "./components/feedback/progress";
 import Skeleton from "./components/feedback/skeleton";
 import Spinner from "./components/feedback/spinner";
+import ToggleTip from "./components/feedback/toggle-tip";
 import Tooltip from "./components/feedback/tooltip";
+
+// Navigation
+import Breadcrumb from "./components/navigation/breadcrumb";
+import Menu from "./components/navigation/menu";
+import Steps from "./components/navigation/steps";
+import Wizard from "./components/navigation/wizard";
 
 // Layout
 import GridSystem from "./components/layout/grid-system";
+import Layout from "./components/layout/layout";
+import Splitter, { useSplitter } from "./components/layout/splitter";
 
 import Icon from "./components/icons";
 
@@ -67,21 +81,35 @@ export {
   Divider,
   EmptyState,
   Paper,
+  Tabs,
   Timeline,
+  Tour,
   Typography,
 
   // Feedback
   Alert,
+  Drawer,
   Loading,
+  Modal,
   Notification,
+  Popover,
   PopupConfirm,
   Progress,
   Skeleton,
   Spinner,
+  ToggleTip,
   Tooltip,
+
+  // Navigation
+  Breadcrumb,
+  Menu,
+  Steps,
+  Wizard,
 
   // Layout
   GridSystem,
+  Layout,
+  Splitter,
 
   // Icons
   Icon,
@@ -94,4 +122,5 @@ export {
   useNotification,
   useConfirm,
   useLoading,
+  useSplitter,
 };

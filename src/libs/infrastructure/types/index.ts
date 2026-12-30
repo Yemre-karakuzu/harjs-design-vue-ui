@@ -21,6 +21,13 @@ export type {
 } from "../../../components/form/rating/IProps";
 
 export type {
+  IToggleTipConfig,
+  IToggleTipTexts,
+  ToggleTipDirection,
+  ToggleTipSize,
+} from "../../../components/feedback/toggle-tip/IProps";
+
+export type {
   ITimelineConfig,
   ITimelineItemConfig,
   ITimelineItemProps,
@@ -28,6 +35,16 @@ export type {
   TimelineSide,
   TimelineSize,
 } from "../../../components/data-display/timeline/IProps";
+
+export type {
+  ISplitterConfig,
+  ISplitterHandle,
+  ISplitterPanelConfig,
+  ISplitterPanelProps,
+  ISplitterTexts,
+  SplitterOrientation,
+  SplitterSize,
+} from "../../../components/layout/splitter/IProps";
 
 // ============================================================================
 // 1. GLOBAL DESIGN SYSTEM TOKENS (Shared Types)
@@ -108,14 +125,16 @@ export interface StepProps {
   title: string;
   /** Başlığın altındaki Body/md açıklama. */
   description?: string;
-  content: VNodeChild;
+  /** Verilmezse içerik, adımı gösteren bileşenin `content` slot'undan gelir. */
+  content?: VNodeChild;
   icon?: Icons;
 }
 
 /** Holds panel metrics and window toggles for dynamic horizontal navigation hubs. */
 export interface TabProps {
   title: string;
-  content: VNodeChild;
+  /** Verilmezse içerik, sekmeyi gösteren bileşenin varsayılan slot'undan gelir. */
+  content?: VNodeChild;
   icon?: Icon;
   disabled?: boolean;
   config?: { canBeClosed?: boolean };

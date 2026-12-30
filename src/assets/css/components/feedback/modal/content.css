@@ -1,0 +1,18 @@
+.har-modal-wrapper {
+  > .har-modal {
+    > .content {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      padding: var(--space-16) var(--space-20) var(--space-20);
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      &.free {
+        padding: 0;
+        overflow: visible;
+      }
+    }
+  }
+}

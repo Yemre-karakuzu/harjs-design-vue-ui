@@ -1,0 +1,16 @@
+.har-menu {
+  > ul li ul {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--motion-duration-220) var(--motion-ease-standard);
+
+    > div {
+      overflow: hidden;
+      margin-left: var(--space-16);
+    }
+
+    &.opened {
+      grid-template-rows: 1fr;
+    }
+  }
+}

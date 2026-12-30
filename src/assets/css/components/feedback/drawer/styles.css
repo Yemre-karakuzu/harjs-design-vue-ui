@@ -1,0 +1,74 @@
+@import url("./content.css");
+@import url("./header.css");
+@import url("./radius.css");
+@import url("./size.css");
+
+/* Figma Drawer: Canvas/floating, Shadow/default; başlık 20 iç boşluk, gövde 0 20 20, arka plan siyah %50 */
+
+.har-drawer-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-overlay);
+  overflow: hidden;
+
+  > .har-drawer-bg {
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-transparent-overlay);
+    opacity: 0;
+    transition: opacity var(--motion-duration-200) ease;
+  }
+
+  > .har-drawer {
+    --_drawer-offset: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 100%;
+    background-color: var(--color-background-floating);
+    box-shadow: var(--shadow-default);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-interface);
+    letter-spacing: var(--letter-spacing-minus-1);
+    outline: none;
+    transform: translate3d(var(--_drawer-offset), 0, 0);
+    backface-visibility: hidden;
+
+    &.is-left {
+      --_drawer-offset: -100%;
+      left: 0;
+      right: auto;
+    }
+  }
+
+  &.opened {
+    visibility: visible;
+    pointer-events: auto;
+
+    > .har-drawer-bg {
+      opacity: 1;
+    }
+  }
+
+  &.closed {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  &.is-entered {
+    > .har-drawer {
+      transform: translate3d(0, 0, 0);
+      transition: transform var(--motion-duration-260) var(--motion-ease-emphasized);
+      will-change: transform;
+    }
+  }
+
+  &:not(.is-entered) {
+    > .har-drawer {
+      transition: none;
+    }
+  }
+}
