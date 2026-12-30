@@ -1,0 +1,14 @@
+&.__SIZE__ {
+  width: var(__BOX__);
+  height: var(__BOX__);
+
+  &::before {
+    width: var(__MARK__);
+    height: var(__MARK__);
+  }
+
+  + .label {
+    font-size: var(__FONT__);
+    line-height: var(__LINE__);
+  }
+}

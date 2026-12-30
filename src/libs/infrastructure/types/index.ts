@@ -2,6 +2,18 @@ import type { VNode, VNodeChild } from "vue";
 
 // Bileşene özel tipler, bileşen eklendikçe React paketindeki gibi buradan export edilir.
 export type {
+  ISliderConfig,
+  ISliderMark,
+  ISliderTexts,
+  ISliderThumb,
+  SliderCollision,
+  SliderOrientation,
+  SliderOrigin,
+  SliderSize,
+  SliderThumbAlignment,
+} from "../../../components/form/slider/Props";
+
+export type {
   IRatingConfig,
   IRatingTexts,
   RatingHighlight,

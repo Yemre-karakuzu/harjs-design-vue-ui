@@ -2,8 +2,12 @@ import "./assets/css/core/har-core.css";
 
 // Form Elements
 import Button from "./components/form/button";
+import Checkbox from "./components/form/checkbox";
+import Radio from "./components/form/radio";
 import Rating from "./components/form/rating";
+import SearchField from "./components/form/search-field";
 import SegmentedControl from "./components/form/segmented-control";
+import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
 
 // Charts
@@ -29,6 +33,7 @@ import PopupConfirm from "./components/feedback/popup-confirm";
 import Progress from "./components/feedback/progress";
 import Skeleton from "./components/feedback/skeleton";
 import Spinner from "./components/feedback/spinner";
+import Tooltip from "./components/feedback/tooltip";
 
 // Layout
 import GridSystem from "./components/layout/grid-system";
@@ -42,8 +47,12 @@ import { useLayout, useNotification, useConfirm, useLoading } from "./libs/core/
 export {
   // Form Elements
   Button,
+  Checkbox,
+  Radio,
   Rating,
+  SearchField,
   SegmentedControl,
+  Slider,
   Switch,
 
   // Charts
@@ -69,6 +78,7 @@ export {
   Progress,
   Skeleton,
   Spinner,
+  Tooltip,
 
   // Layout
   GridSystem,

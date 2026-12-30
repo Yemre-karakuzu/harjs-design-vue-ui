@@ -29,3 +29,18 @@ test("GetElements iç içe fragment'leri açar, metin ve yorumları atar", () =>
     ["a", "b", "i"],
   );
 });
+
+test("Flatten fragment'leri açar, dolu metni korur", () => {
+  const nodes = [createTextVNode("Kaydet"), createTextVNode(" "), h(Fragment, [h("b"), h(Comment)])];
+  assert.equal(SLOTS.Flatten(nodes).length, 2);
+  assert.equal(SLOTS.Flatten(nodes)[0].children, "Kaydet");
+});
+
+test("WithDefaults çocuğun kendi prop'unu ezmez, yazım farkını gözetmez", () => {
+  const node = SLOTS.WithDefaults(h("b", { size: "sm", "upper-case": true, color: undefined }), {
+    size: "lg",
+    upperCase: false,
+    color: "red",
+  });
+  assert.deepEqual(node.props, { size: "sm", "upper-case": true, color: "red" });
+});

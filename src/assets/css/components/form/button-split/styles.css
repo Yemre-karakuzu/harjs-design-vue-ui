@@ -1,0 +1,43 @@
+/* Caner Button Split: ana buton + Caret Down ikon butonu, Button Group gibi bitişik */
+.har-button-split {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+  align-items: stretch;
+  border-radius: var(--radius-4);
+
+  &.full-width {
+    display: flex;
+    width: 100%;
+
+    > .split-main {
+      flex: 1;
+    }
+  }
+
+  > .har-button.har-button {
+    position: relative;
+    margin: 0;
+
+    &:is(:hover, :focus-visible) {
+      z-index: 1;
+    }
+  }
+
+  > .har-button.split-main {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > .har-button.split-trigger {
+    flex-shrink: 0;
+    margin-left: calc(var(--stroke-1) * -1);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  /* Dolu zeminde iki parça arasında ince ayraç kalır */
+  > .har-button.split-trigger.filled {
+    border-left-color: color-mix(in srgb, var(--color-text-on-dark) 30%, transparent);
+  }
+}
