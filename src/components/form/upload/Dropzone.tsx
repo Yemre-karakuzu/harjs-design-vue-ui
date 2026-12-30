@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref, shallowRef, watch } from "vue";
+import { computed, defineComponent, onMounted, ref, shallowRef, watch } from "vue";
 import type { ValidationError } from "./Props";
 import type { MimeTypes, UploadProgress } from "../../../libs/infrastructure/types";
 import Utils from "../../../libs/infrastructure/shared/Utils";
@@ -161,22 +161,25 @@ const Dropzone = defineComponent(
     };
 
     // effects
-    // Görseller önizleme için okunur; okuma bitmeden liste değişirse eski sonuç atılır
-    watch(
-      () => props.files,
-      async (files, _previous, onCleanup) => {
-        let isCancelled = false;
-        onCleanup(() => {
-          isCancelled = true;
-        });
+    // Görseller önizleme için okunur; okuma bitmeden liste değişirse eski sonuç atılır.
+    // FileReader sunucuda olmadığından izleme mount sonrasında başlar.
+    onMounted(() => {
+      watch(
+        () => props.files,
+        async (files, _previous, onCleanup) => {
+          let isCancelled = false;
+          onCleanup(() => {
+            isCancelled = true;
+          });
 
-        const entries = await Promise.all(
-          files.filter(isImage).map(async (file) => [file.name, await readAsDataUrl(file)] as const),
-        );
-        if (!isCancelled) previews.value = Object.fromEntries(entries);
-      },
-      { immediate: true },
-    );
+          const entries = await Promise.all(
+            files.filter(isImage).map(async (file) => [file.name, await readAsDataUrl(file)] as const),
+          );
+          if (!isCancelled) previews.value = Object.fromEntries(entries);
+        },
+        { immediate: true },
+      );
+    });
 
     return () => {
       if (!selectedFile.value) return null;
