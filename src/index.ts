@@ -41,6 +41,11 @@ import Spinner from "./components/feedback/spinner";
 import ToggleTip from "./components/feedback/toggle-tip";
 import Tooltip from "./components/feedback/tooltip";
 
+// Navigation
+import Breadcrumb from "./components/navigation/breadcrumb";
+import Steps from "./components/navigation/steps";
+import Wizard from "./components/navigation/wizard";
+
 // Layout
 import GridSystem from "./components/layout/grid-system";
 
@@ -91,6 +96,11 @@ export {
   Spinner,
   ToggleTip,
   Tooltip,
+
+  // Navigation
+  Breadcrumb,
+  Steps,
+  Wizard,
 
   // Layout
   GridSystem,

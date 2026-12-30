@@ -1,0 +1,471 @@
+/* Figma Step Item: 40px marker, Completed ve Current Brand ilerleme dili (Success kullanılmaz), Upcoming nötr;
+   connector 2px, tamamlanan Border/brand, kalan Border/subtle. config.theme verilirse --steps-* değerleri renkleri ezer. */
+.har-steps {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-interface);
+  letter-spacing: var(--letter-spacing-minus-1);
+
+  > .sr-only {
+    position: absolute;
+    width: var(--stroke-1);
+    height: var(--stroke-1);
+    margin: calc(var(--stroke-1) * -1);
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &.is-header {
+    padding: var(--space-24) var(--space-28) var(--space-20);
+    background-color: var(--color-background-default);
+    border: var(--stroke-1) solid var(--color-border-subtle);
+    border-radius: var(--radius-16);
+
+    > .header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-16);
+      margin-bottom: var(--space-20);
+
+      > .icon-circle {
+        display: inline-flex;
+        flex-shrink: 0;
+        justify-content: center;
+        align-items: center;
+        width: var(--space-44);
+        height: var(--space-44);
+        color: var(--steps-current, var(--color-icon-brand));
+        border: var(--stroke-2) solid var(--steps-current, var(--color-border-brand));
+        border-radius: var(--radius-full);
+      }
+
+      > .header-copy {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        min-width: 0;
+
+        > .step {
+          color: var(--color-text-secondary);
+          font-size: var(--font-size-14);
+          line-height: var(--line-height-20);
+        }
+
+        > .title {
+          color: var(--color-text-primary);
+          font-size: var(--font-size-20);
+          font-weight: var(--font-weight-strong);
+          line-height: var(--line-height-28);
+        }
+      }
+    }
+
+    > .progress {
+      margin: 0 0 var(--space-24);
+
+      > .track {
+        display: block;
+        width: 100%;
+        height: var(--space-4);
+        overflow: hidden;
+        border-radius: var(--radius-full);
+        background-color: var(--color-background-brand-weakest);
+
+        > .fill {
+          display: block;
+          height: 100%;
+          border-radius: inherit;
+          background-color: var(--steps-completed, var(--color-background-brand-default));
+          transition: width var(--motion-duration-160) ease;
+        }
+      }
+    }
+
+    > .content > .buttons {
+      margin-top: var(--space-24);
+      padding-top: var(--space-20);
+    }
+  }
+
+  > nav > .steps {
+    display: flex;
+    margin: 0 0 var(--space-24);
+    padding: 0 0 var(--space-24);
+    list-style: none;
+
+    > .item {
+      display: flex;
+      min-width: 0;
+
+      > .step-trigger {
+        display: flex;
+        flex: 0 0 auto;
+        max-width: 100%;
+        margin: 0;
+        padding: var(--space-2);
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        border-radius: var(--radius-8);
+        transition: opacity var(--motion-duration-160) ease;
+
+        &:disabled {
+          cursor: not-allowed;
+          opacity: var(--opacity-disabled);
+        }
+
+        &:focus-visible {
+          outline: var(--stroke-2) solid var(--color-border-focus);
+          outline-offset: var(--stroke-2);
+        }
+
+        &:not(:disabled):hover > .item-icon {
+          transform: translateY(calc(var(--stroke-1) * -1));
+        }
+
+        > .item-icon {
+          display: inline-flex;
+          flex-shrink: 0;
+          justify-content: center;
+          align-items: center;
+          box-sizing: border-box;
+          width: var(--space-40);
+          height: var(--space-40);
+          border-radius: var(--radius-full);
+          border: solid var(--stroke-2) transparent;
+          font-size: var(--font-size-14);
+          font-weight: var(--font-weight-strong);
+          font-variant-numeric: tabular-nums;
+          line-height: var(--line-height-20);
+          transition:
+            transform var(--motion-duration-160) ease,
+            background-color var(--motion-duration-160) ease,
+            border-color var(--motion-duration-160) ease,
+            box-shadow var(--motion-duration-160) ease,
+            color var(--motion-duration-160) ease;
+
+          &.pending {
+            color: var(--color-text-primary);
+            background-color: var(--color-background-default);
+            border-color: var(--steps-pending, var(--color-border-subtle));
+          }
+
+          /* Current: Brand dış halka, 4px zemin boşluğu, Brand merkez ve beyaz nokta */
+          &.in-progress {
+            color: var(--color-icon-on-dark);
+            background-color: var(--steps-current, var(--color-background-brand-default));
+            border-color: var(--steps-current, var(--color-border-brand));
+            box-shadow: inset 0 0 0 var(--space-4) var(--color-background-default);
+          }
+
+          &.completed {
+            color: var(--color-icon-on-dark);
+            background-color: var(--steps-completed, var(--color-background-brand-default));
+            border-color: var(--steps-completed, var(--color-background-brand-default));
+          }
+
+          > .check,
+          > .glyph {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          /* Upcoming nötr nokta, Current beyaz nokta */
+          > .dot {
+            width: var(--space-8);
+            height: var(--space-8);
+            border-radius: var(--radius-full);
+            background-color: var(--color-icon-primary);
+          }
+
+          &.in-progress > .dot {
+            background-color: var(--color-icon-on-dark);
+          }
+        }
+
+        > .item-informations {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-4);
+          min-width: 0;
+
+          > .title {
+            color: var(--color-text-primary);
+            font-size: var(--font-size-14);
+            font-weight: var(--font-weight-strong);
+            line-height: var(--line-height-20);
+          }
+
+          > .description {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-14);
+            line-height: var(--line-height-20);
+          }
+        }
+      }
+
+      > .connector {
+        flex: 1 1 auto;
+        border-radius: var(--radius-full);
+        background-color: var(--steps-pending, var(--color-border-subtle));
+        transition: background-color var(--motion-duration-160) ease;
+
+        &.completed {
+          background-color: var(--steps-completed, var(--color-border-brand));
+        }
+      }
+
+      &:not(.is-current):has(> .step-trigger > .item-icon.pending) > .step-trigger > .item-informations {
+        > .title {
+          color: var(--color-text-secondary);
+        }
+
+        > .description {
+          color: var(--color-text-tertiary);
+        }
+      }
+    }
+  }
+
+  /* Caner Steps: öğeler eşit genişlikte, marker ve metin ortalı; connector marker'dan marker'a */
+  &.is-horizontal > nav > .steps {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: var(--space-32);
+    padding: var(--space-4) 0 var(--space-12);
+
+    > .item {
+      position: relative;
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: center;
+
+      > .step-trigger {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-12);
+        text-align: center;
+
+        > .item-informations {
+          align-items: center;
+          padding: 0 var(--space-4);
+        }
+      }
+
+      > .connector {
+        position: absolute;
+        top: calc(var(--space-2) + var(--space-20) - var(--stroke-1));
+        left: calc(50% + var(--space-20));
+        width: calc(100% - var(--space-40));
+        height: var(--stroke-2);
+      }
+    }
+  }
+
+  > .mobile-progress {
+    display: none;
+    margin: calc(var(--space-8) * -1) 0 var(--space-20);
+
+    > .track {
+      display: block;
+      width: 100%;
+      height: var(--space-4);
+      overflow: hidden;
+      border-radius: var(--radius-full);
+      background-color: var(--color-background-brand-weakest);
+
+      > .fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background-color: var(--steps-current, var(--color-background-brand-default));
+        transition: width var(--motion-duration-160) ease;
+      }
+    }
+  }
+
+  > .content {
+    min-width: 0;
+
+    > .panel {
+      animation: steps-panel-in var(--motion-duration-160) ease;
+    }
+
+    > .buttons {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--space-12);
+      margin-top: var(--space-32);
+      padding-top: var(--space-24);
+      border-top: solid var(--stroke-1) var(--color-border-subtle);
+    }
+  }
+
+  &.is-vertical {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--space-32);
+
+    > nav {
+      flex: 0 0 var(--size-248);
+      min-width: var(--size-192);
+
+      > .steps {
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        border: 0;
+
+        > .item {
+          flex: 0 0 auto;
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+
+          > .step-trigger {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--space-12);
+            width: 100%;
+            padding: var(--space-6) var(--space-8);
+          }
+
+          &.is-current > .step-trigger {
+            background-color: var(--color-transparent-brand-8);
+          }
+
+          > .connector {
+            width: var(--space-2);
+            min-width: var(--space-2);
+            height: var(--space-20);
+            margin: var(--space-4) 0 var(--space-4) var(--space-20);
+            align-self: flex-start;
+          }
+        }
+      }
+    }
+
+    > .mobile-progress {
+      display: none;
+    }
+
+    > .content {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &.is-horizontal {
+      > .mobile-progress {
+        display: block;
+      }
+
+      > nav > .steps {
+        margin-bottom: var(--space-16);
+        padding-bottom: var(--space-16);
+
+        > .item {
+          > .step-trigger > .item-informations {
+            display: none;
+          }
+
+          &.is-current > .step-trigger > .item-informations {
+            display: flex;
+          }
+
+        }
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    &.is-vertical {
+      flex-direction: column;
+      gap: var(--space-20);
+
+      > nav {
+        flex: 0 0 auto;
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    &.is-horizontal {
+      > nav > .steps {
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 0;
+
+        > .item {
+          flex: 0 0 auto;
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+
+          > .step-trigger {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--space-12);
+            width: 100%;
+
+            > .item-informations {
+              display: flex;
+            }
+          }
+
+          > .step-trigger > .item-informations {
+            align-items: flex-start;
+            text-align: left;
+          }
+
+          > .connector {
+            position: static;
+            width: var(--space-2);
+            min-width: var(--space-2);
+            height: var(--space-12);
+            margin: var(--space-4) 0 var(--space-4) var(--space-20);
+            align-self: flex-start;
+          }
+        }
+      }
+
+      > .content > .buttons {
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > nav > .steps > .item > .step-trigger > .item-icon,
+    > nav > .steps > .item > .connector,
+    > .mobile-progress > .track > .fill,
+    > .content > .panel {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes steps-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

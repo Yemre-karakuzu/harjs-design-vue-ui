@@ -115,7 +115,8 @@ export interface StepProps {
   title: string;
   /** Başlığın altındaki Body/md açıklama. */
   description?: string;
-  content: VNodeChild;
+  /** Verilmezse içerik, adımı gösteren bileşenin `content` slot'undan gelir. */
+  content?: VNodeChild;
   icon?: Icons;
 }
 
