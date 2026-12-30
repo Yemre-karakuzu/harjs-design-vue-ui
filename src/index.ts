@@ -22,11 +22,13 @@ import Pie from "./components/charts/pie";
 import Accordion from "./components/data-display/accordion";
 import Avatar from "./components/data-display/avatar";
 import Badge from "./components/data-display/badge";
+import Calendar from "./components/data-display/calendar";
 import Card from "./components/data-display/card";
 import Chip from "./components/data-display/chip";
 import DnD from "./components/data-display/dnd";
 import Divider from "./components/data-display/divider";
 import EmptyState from "./components/data-display/empty-state";
+import KanbanBoard from "./components/data-display/kanban-board";
 import Paper from "./components/data-display/paper";
 import Tabs from "./components/data-display/tabs";
 import Timeline from "./components/data-display/timeline";
@@ -90,11 +92,13 @@ export {
   Accordion,
   Avatar,
   Badge,
+  Calendar,
   Card,
   Chip,
   Divider,
   DnD,
   EmptyState,
+  KanbanBoard,
   Paper,
   Tabs,
   Timeline,

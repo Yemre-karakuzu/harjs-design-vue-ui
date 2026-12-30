@@ -290,7 +290,8 @@ export interface KanbanBoardColumnProps<T, TColumnProperties> {
   description?: string;
   titleColor?: string;
   items: T[];
-  renderItem: (item: T, index: number) => VNode;
+  /** Kartın görünümü; KanbanBoard'un `item` slot'u verilirse o kullanılır. */
+  renderItem?: (item: T, index: number) => VNodeChild;
   columnProperties: TColumnProperties;
 }
 

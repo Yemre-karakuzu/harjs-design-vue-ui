@@ -1,0 +1,150 @@
+.har-calendar {
+  > .har-calendar-month-view {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    background-color: var(--color-background-default);
+    border: var(--stroke-1) solid var(--color-border-subtle);
+    border-radius: var(--radius-12);
+
+    > .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+      background-color: var(--color-background-default);
+
+      /* Figma Calendar / Month: 36px hafta günü satırı, Body/md Text/secondary, sola dayalı */
+      > span {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        height: var(--space-36);
+        padding-left: var(--space-12);
+        overflow: hidden;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-14);
+        line-height: var(--line-height-20);
+        text-align: left;
+      }
+    }
+
+    > .days {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+
+      > .week {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        flex: 1 1 auto;
+        min-height: var(--size-112);
+        border-bottom: var(--stroke-1) solid var(--color-border-subtle);
+
+        &:last-child {
+          border-bottom: 0;
+        }
+
+        > .day {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-4);
+          min-width: 0;
+          min-height: var(--size-112);
+          padding: var(--space-8) var(--space-8) 0;
+          border-left: var(--stroke-1) solid var(--color-border-subtle);
+          background: transparent;
+          text-align: left;
+          cursor: pointer;
+
+          &:first-child {
+            border-left: 0;
+          }
+
+          /* Ay dışı günler Neutral/Weaker taşıdığı için hover %8 katman olarak eklenir */
+          &:hover {
+            background-image: linear-gradient(
+              var(--color-transparent-neutral-8),
+              var(--color-transparent-neutral-8)
+            );
+          }
+
+          > .date {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            width: var(--space-24);
+            height: var(--space-24);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-14);
+            font-weight: var(--font-weight-strong);
+            line-height: var(--line-height-20);
+            border-radius: var(--radius-full);
+          }
+
+          > .events {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            width: 100%;
+            min-width: 0;
+
+            > .event {
+              display: block;
+              width: 100%;
+              min-width: 0;
+              padding: 0 var(--space-4);
+              border: 0;
+              border-radius: var(--radius-4);
+              /* Figma: etkinlikler Brand/Weakest zemin + Text/brand */
+              background-color: var(--color-background-brand-weakest);
+              color: var(--color-text-brand);
+              font-family: inherit;
+              font-size: var(--font-size-14);
+              line-height: var(--line-height-20);
+              text-align: left;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              cursor: pointer;
+            }
+
+            > .more {
+              padding: 0 var(--space-4);
+              color: var(--color-text-secondary);
+              font-size: var(--font-size-14);
+              line-height: var(--line-height-20);
+            }
+          }
+
+          &.is-outside {
+            background-color: var(--color-background-neutral-weaker);
+
+            > .date {
+              color: var(--color-text-tertiary);
+            }
+          }
+
+          &.is-today > .date {
+            background-color: var(--color-background-brand-default);
+            color: var(--color-text-on-dark);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .har-calendar {
+    > .har-calendar-month-view > .days > .week,
+    > .har-calendar-month-view > .days > .week > .day {
+      min-height: var(--size-88);
+    }
+  }
+}
