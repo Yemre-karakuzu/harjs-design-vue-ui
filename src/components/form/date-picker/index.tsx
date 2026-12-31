@@ -1,4 +1,4 @@
-import { Teleport, computed, defineComponent, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
+import { Teleport, computed, defineComponent, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from "vue";
 import type { PropType, StyleValue, VNode } from "vue";
 import type Props from "./Props";
 import "../../../assets/css/components/form/date-picker/styles.css";
@@ -124,6 +124,7 @@ const DatePicker = defineComponent(
     const placeholderWidth = ref(0);
 
     // hooks
+    const generatedId = useId();
     const { t } = useTranslation<IDatePickerLocale>(() => String(props.config?.locale ?? "tr"), {
       tr: DatePickerTR,
       en: DatePickerEN,
@@ -635,7 +636,13 @@ const DatePicker = defineComponent(
       ];
 
       return (
-        <div {...attributes} class={_inputsFieldClassName} style={style as StyleValue}>
+        <div
+          {...attributes}
+          class={_inputsFieldClassName}
+          style={style as StyleValue}
+          role={props.label ? "group" : undefined}
+          aria-labelledby={props.label ? `${generatedId}-label` : undefined}
+        >
           <Flex flexDirection={props.direction || "row"} alignItems="center" width="100%" gap="var(--space-8)">
             {() => [
               withNativeDisplay(
@@ -643,6 +650,7 @@ const DatePicker = defineComponent(
                 <Input
                   {...getInputProps("start")}
                   ref={_beginDate}
+                  id={`${generatedId}-start`}
                   variant="borderless"
                   color={props.color}
                   style={{ padding: "0" }}
@@ -673,10 +681,11 @@ const DatePicker = defineComponent(
           {...attrs}
           {...getInputProps("start")}
           ref={_beginDate}
+          id={(attrs.id as string | undefined) ?? `${generatedId}-start`}
           variant={props.variant}
           color={props.validation?.text ? "red" : props.color}
           border={props.border}
-          placeholder={props.placeholder}
+          placeholder={props.label ? undefined : props.placeholder}
           min={toInputValue(String(props.min ?? ""))}
         >
           {/* İkon dekoratiftir; paneli alanın kendisi açar */}
@@ -761,11 +770,13 @@ const DatePicker = defineComponent(
       placeholderWidth.value = _placeholder.value?.getBoundingClientRect().width ?? 0;
     };
     onMounted(measurePlaceholder);
-    watch([() => props.placeholder, () => props.validation], measurePlaceholder, { flush: "post" });
+    watch([() => props.placeholder, () => props.label, () => props.validation], measurePlaceholder, { flush: "post" });
 
     return () => {
       // variables
-      const { placeholder, validation } = props;
+      const { label, validation } = props;
+      // label verilince etiket alanın üstünde sabit durur; placeholder yüzen etiket olmaz
+      const placeholder = label ? undefined : props.placeholder;
       const { isOnlyClock, isClock } = mode.value;
       const clip = `calc(${placeholderWidth.value}px + 7px)`;
       const clipStyle =
@@ -782,7 +793,7 @@ const DatePicker = defineComponent(
         isNative.value ? "native-picker" : undefined,
       ];
 
-      return (
+      const field = (
         <div ref={_datePicker} class={_datePickerClassName}>
           {placeholder ? (
             <label ref={_placeholder}>
@@ -807,6 +818,25 @@ const DatePicker = defineComponent(
           ) : null}
         </div>
       );
+
+      if (!label) return field;
+
+      const isRequired = Boolean(validation) || (attrs.required !== undefined && attrs.required !== false);
+      const inputId = (props.multiple ? undefined : (attrs.id as string | undefined)) ?? `${generatedId}-start`;
+
+      return (
+        <div class="har-input-field">
+          <label id={`${generatedId}-label`} class="har-input-label" for={inputId}>
+            {label}
+            {isRequired ? (
+              <span class="required" aria-hidden="true">
+                {" *"}
+              </span>
+            ) : null}
+          </label>
+          {field}
+        </div>
+      );
     };
   },
   {
@@ -822,6 +852,7 @@ const DatePicker = defineComponent(
       color: { default: "gray" },
       border: { default: () => ({ radius: "4" as const }) },
       size: { default: "md" },
+      label: null,
       placeholder: null,
       validation: null,
       disabled: Boolean,
