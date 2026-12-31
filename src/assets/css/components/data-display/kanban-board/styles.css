@@ -578,6 +578,11 @@
     flex-direction: column;
     align-items: stretch;
 
+    /* Dikey dizilimde flex-basis yüksekliğe dönüşür; arama alanı içeriği kadar kalır */
+    > .search {
+      flex: 0 0 auto;
+    }
+
     > .groups {
       justify-content: flex-start;
     }
