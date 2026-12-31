@@ -8,6 +8,7 @@ import Typography from "../../data-display/typography";
 import { calculatePopoverPosition } from "./position";
 import OVERLAY from "../../../libs/infrastructure/shared/OVERLAY";
 import SLOTS from "../../../libs/infrastructure/shared/SLOTS";
+import STYLE from "../../../libs/infrastructure/shared/STYLE";
 import usePresence from "../../../libs/core/application/hooks/usePresence";
 import useTranslation from "../../../libs/core/application/hooks/useTranslation";
 import type IPopoverLocale from "../../../libs/core/application/locales/popover/IPopoverLocale";
@@ -186,6 +187,7 @@ const Popover = defineComponent(
               ref={_panel}
               id={panelId}
               class={["har-popover", { "is-confirm": onConfirm, "is-entered": entered.value }]}
+              style={STYLE.Compact({ width: STYLE.ToLength(config?.width) })}
               role="dialog"
               aria-modal="true"
               aria-labelledby={title ? titleId : undefined}
@@ -206,7 +208,11 @@ const Popover = defineComponent(
                 </Paragraph>
               ) : null}
 
-              {content ? <div class="content">{content}</div> : null}
+              {content ? (
+                <div class="content" style={STYLE.Compact({ maxHeight: STYLE.ToLength(config?.maxHeight) })}>
+                  {content}
+                </div>
+              ) : null}
 
               {onConfirm ? (
                 <div class="footer">

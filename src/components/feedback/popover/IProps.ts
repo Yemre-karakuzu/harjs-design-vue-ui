@@ -16,6 +16,10 @@ interface IProps {
   fullWidth?: boolean;
   config?: {
     locale?: Intl.LocalesArgument;
+    /** Panelin genişliği; sayı pikseldir. Ekrandan taşmaz. */
+    width?: number | string;
+    /** İçerik alanının en büyük yüksekliği; sayı pikseldir. Aşan içerik kayar, panel ekrandan taşmaz. */
+    maxHeight?: number | string;
     buttons?: {
       okay?: string;
       cancel?: string;
