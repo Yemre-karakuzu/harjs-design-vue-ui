@@ -14,7 +14,10 @@ export interface IMultiple {
 }
 
 export interface ISingle {
-  /** Controlled (`v-model`) tarih; ISO metni, `isOnlyClock` ile "HH:mm". */
+  /**
+   * Controlled (`v-model`) tarih; ISO metni, `isOnlyClock` ile "HH:mm".
+   * `isClock` ile seçilen yerel saat UTC'ye çevrilir: Türkiye'de 17:00, "...T14:00:00.000Z" olur.
+   */
   modelValue: string;
   "onUpdate:modelValue"?: (value: string) => void;
   direction?: "column" | "row";

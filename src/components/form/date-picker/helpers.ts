@@ -132,11 +132,31 @@ export const toMoment = (date: Date): Moment => ({
 export const toCalendarDay = ({ year, month, day }: Moment): CalendarDay | null =>
   day === null ? null : { year, month, day };
 
+const pad = (value: number, length = 2) => String(value).padStart(length, "0");
+
+/** Saat dilimi taşıyan metin: `...T14:00:00.000Z` ya da `...T17:00+03:00`. */
+const ZONED_TIME = /T.*(?:Z|[+-]\d{2}(?::?\d{2})?)$/i;
+
+/**
+ * Saatli değerin kullanıcıya görünen metni: "yyyy-MM-ddTHH:mm". Saat dilimi taşıyan değer yerel saate çevrilir;
+ * taşımayan zaten yerel saattir. Yalnız tarih ya da yalnız saat seçilen alanda değer olduğu gibi kalır.
+ */
+export const toLocalValue = (value: string, { isClock, isOnlyClock }: MomentMode): string => {
+  if (!isClock || isOnlyClock || !ZONED_TIME.test(value)) return value;
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+
+  const day = [pad(date.getFullYear(), 4), pad(date.getMonth() + 1), pad(date.getDate())].join("-");
+  return `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
 /** Boş ya da okunamayan değerde null döner. */
 export const parseMoment = (value: string | undefined, { isClock, isOnlyClock }: MomentMode): Moment | null => {
   if (!value) return null;
 
-  const [date, time] = value.includes("T") ? value.split("T") : isOnlyClock ? ["", value] : [value, ""];
+  const local = toLocalValue(value, { isClock, isOnlyClock });
+  const [date, time] = local.includes("T") ? local.split("T") : isOnlyClock ? ["", local] : [local, ""];
   const [hours, minutes] = isClock || isOnlyClock ? (time ?? "").split(":").map(Number) : [0, 0];
   const clock: ClockTime = { hours: hours || 0, minutes: minutes || 0 };
   if (isOnlyClock) return { ...toMoment(new Date()), ...clock };
@@ -147,13 +167,16 @@ export const parseMoment = (value: string | undefined, { isClock, isOnlyClock }:
   return { year, month: month - 1, day, ...clock };
 };
 
-/** Dışarı bildirilen metin: "HH:mm", ISO tarih ya da gün seçilmemişse boş metin. */
+/**
+ * Dışarı bildirilen metin: "HH:mm", ISO tarih ya da gün seçilmemişse boş metin. Saatli değer seçilen yerel saatin
+ * gerçek anıdır. Yalnız tarih seçilince saat dilimi günü kaydırmasın diye gün UTC gece yarısı olarak yazılır.
+ */
 export const formatMoment = (moment: Moment, { isClock, isOnlyClock }: MomentMode): string => {
   const { year, month, day, hours, minutes } = moment;
-  if (isOnlyClock) return [hours, minutes].map((part) => String(part).padStart(2, "0")).join(":");
+  if (isOnlyClock) return `${pad(hours)}:${pad(minutes)}`;
   if (day === null) return "";
 
-  return new Date(Date.UTC(year, month, day, isClock ? hours : 0, isClock ? minutes : 0, 0)).toISOString();
+  return new Date(isClock ? new Date(year, month, day, hours, minutes) : Date.UTC(year, month, day)).toISOString();
 };
 
 /** `min` öncesinde kalan seçimi `min` değerine çeker; gün seçilmemişse dokunmaz. */

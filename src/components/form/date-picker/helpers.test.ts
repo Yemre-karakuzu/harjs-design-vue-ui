@@ -14,6 +14,7 @@ import {
   shouldDisableEndHour,
   shouldDisableEndMinute,
   shortcutRange,
+  toLocalValue,
 } from "./helpers.ts";
 
 test("isDayBefore: earlier calendar day", () => {
@@ -87,11 +88,60 @@ const CLOCK_MODE = { isClock: true, isOnlyClock: false };
 const TIME_MODE = { isClock: true, isOnlyClock: true };
 const at = (day: number | null, hours = 0, minutes = 0) => ({ year: 2025, month: 2, day, hours, minutes });
 
-test("parseMoment ve formatMoment birbirinin tersidir", () => {
-  const iso = "2025-03-14T09:05:00.000Z";
-  assert.deepEqual(parseMoment(iso, CLOCK_MODE), at(14, 9, 5));
-  assert.equal(formatMoment(at(14, 9, 5), CLOCK_MODE), iso);
-  assert.equal(formatMoment(at(14, 9, 5), DATE_MODE), "2025-03-14T00:00:00.000Z");
+/** Testi verilen saat diliminde çalıştırır; sonuç testin koştuğu makineye bağlı kalmaz. */
+const inZone = (zone: string, run: () => void) => {
+  const previous = process.env.TZ;
+  process.env.TZ = zone;
+  try {
+    run();
+  } finally {
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
+};
+
+test("saatli değer seçilen yerel saatin gerçek anıdır", () => {
+  const cases = [
+    ["Europe/Istanbul", "2025-03-14T14:05:00.000Z"],
+    ["UTC", "2025-03-14T17:05:00.000Z"],
+    ["America/New_York", "2025-03-14T21:05:00.000Z"],
+  ] as const;
+
+  for (const [zone, iso] of cases) {
+    inZone(zone, () => {
+      assert.equal(formatMoment(at(14, 17, 5), CLOCK_MODE), iso);
+      assert.equal(new Date(iso).getHours(), 17);
+      assert.deepEqual(parseMoment(iso, CLOCK_MODE), at(14, 17, 5));
+    });
+  }
+});
+
+test("saatli değer yerel saatte ertesi güne geçebilir", () => {
+  inZone("Europe/Istanbul", () => {
+    assert.deepEqual(parseMoment("2025-03-14T22:30:00.000Z", CLOCK_MODE), at(15, 1, 30));
+    assert.equal(formatMoment(at(15, 1, 30), CLOCK_MODE), "2025-03-14T22:30:00.000Z");
+  });
+});
+
+test("toLocalValue yalnız saat dilimi taşıyan saatli değeri çevirir", () => {
+  inZone("Europe/Istanbul", () => {
+    assert.equal(toLocalValue("2025-03-14T14:00:00.000Z", CLOCK_MODE), "2025-03-14T17:00");
+    assert.equal(toLocalValue("2025-03-14T14:00+00:00", CLOCK_MODE), "2025-03-14T17:00");
+    assert.equal(toLocalValue("2025-03-14T17:00:00", CLOCK_MODE), "2025-03-14T17:00:00");
+    assert.equal(toLocalValue("2025-03-14", CLOCK_MODE), "2025-03-14");
+    assert.equal(toLocalValue("2025-13-40T25:00Z", CLOCK_MODE), "2025-13-40T25:00Z");
+    assert.equal(toLocalValue("2025-03-14T00:00:00.000Z", DATE_MODE), "2025-03-14T00:00:00.000Z");
+    assert.equal(toLocalValue("07:30", TIME_MODE), "07:30");
+  });
+});
+
+test("yalnız tarih seçilince gün hiçbir saat diliminde kaymaz", () => {
+  for (const zone of ["Europe/Istanbul", "America/New_York"]) {
+    inZone(zone, () => {
+      assert.equal(formatMoment(at(14, 9, 5), DATE_MODE), "2025-03-14T00:00:00.000Z");
+      assert.deepEqual(parseMoment("2025-03-14T00:00:00.000Z", DATE_MODE), at(14));
+    });
+  }
   assert.equal(formatMoment(parseMoment("07:30", TIME_MODE)!, TIME_MODE), "07:30");
 });
 

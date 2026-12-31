@@ -34,6 +34,7 @@ import {
   shouldDisableEndMinute,
   shouldUseNativeDatePicker,
   toCalendarDay,
+  toLocalValue,
   toMoment,
 } from "./helpers";
 import type { Moment, MomentMode, Shortcut } from "./helpers";
@@ -585,7 +586,7 @@ const DatePicker = defineComponent(
       if (!isNative.value) return input;
 
       const { isClock, isOnlyClock } = mode.value;
-      const formatted = DATE.FormatDisplay(raw, isClock, isOnlyClock);
+      const formatted = DATE.FormatDisplay(toLocalValue(raw, mode.value), isClock, isOnlyClock);
 
       return (
         <div class="native-field">
@@ -598,7 +599,7 @@ const DatePicker = defineComponent(
     };
 
     const toInputValue = (value: string) =>
-      value ? DATE.ParseValue(value, mode.value.isClock, mode.value.isOnlyClock) : undefined;
+      value ? DATE.ParseValue(toLocalValue(value, mode.value), mode.value.isClock, mode.value.isOnlyClock) : undefined;
 
     const getInputProps = (field: Field) => ({
       type: inputType.value,
