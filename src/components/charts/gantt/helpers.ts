@@ -48,11 +48,10 @@ export const ZOOM_UNIT_WIDTH: Record<GanttZoomLevel, number> = {
   quarter: 120,
 };
 
-export const SNAP_MS: Record<Exclude<GanttSnapUnit, "none">, number> = {
+export const SNAP_MS: Record<Exclude<GanttSnapUnit, "none" | "day">, number> = {
   "15min": 15 * MS_MINUTE,
   "30min": 30 * MS_MINUTE,
   "1hour": MS_HOUR,
-  day: MS_DAY,
 };
 
 export const DENSITY_ROW_HEIGHT: Record<GanttDensity, number> = {
@@ -334,7 +333,7 @@ export const clampToWorkingTimeSameDay = (
   return snapToWorkingTime(date, calendar, prefer === "end" ? "backward" : "forward", resourceId);
 };
 
-export const snapDate = (date: Date, snap: GanttSnapUnit = "none"): Date => {
+export const snapDate = (date: Date, snap: Exclude<GanttSnapUnit, "day"> = "none"): Date => {
   if (snap === "none") return new Date(date.getTime());
   const unit = SNAP_MS[snap];
   const t = date.getTime();
@@ -1102,9 +1101,50 @@ export const collectCollapsedIds = (
       .filter((id) => !openIds.has(id)),
   );
 
+const addDays = (date: Date, days: number): Date => {
+  const next = new Date(date.getTime());
+  next.setDate(next.getDate() + days);
+  return next;
+};
+
+// Tatillerle dolu bir takvimde aramanın sonu
+const MAX_DAY_SEARCH = 366;
+
+/**
+ * `snap: "day"` için yeni aralık. Kenarlar yerel takvimde tam gün kayar, saatleri değişmez;
+ * vardiya saatlerine çekilmez, yalnız çalışılmayan günler atlanır.
+ */
+const resolveDraggedDays = (options: Omit<Parameters<typeof resolveDraggedRange>[0], "snap">) => {
+  const { mode, start, end, deltaMs, minDurationMs, calendar } = options;
+  const isEnd = mode === "resize-end";
+  const edge = isEnd ? end : start;
+  const days = Math.round(deltaMs / MS_DAY);
+  if (days === 0) return { start, end };
+
+  // Gece yarısında biten görevin son günü bir önceki gündür
+  const isWorking = (shift: number) => isWorkingDay(addMs(addDays(edge, shift), isEnd ? -1 : 0), calendar);
+  const step = isEnd ? -1 : 1;
+  let shift = days;
+  for (let i = 0; i < MAX_DAY_SEARCH && !isWorking(shift); i++) shift += step;
+  if (!isWorking(shift)) shift = days;
+
+  if (mode === "move") return { start: addDays(start, shift), end: addDays(end, shift) };
+
+  // Görev en kısa süresinin altına ineceği güne kadar daraltılamaz
+  if (isEnd) {
+    const earliest = addMs(start, minDurationMs);
+    while (shift < 0 && addDays(end, shift) < earliest) shift++;
+    return { start, end: addDays(end, shift) };
+  }
+
+  const latest = addMs(end, -minDurationMs);
+  while (shift > 0 && addDays(start, shift) > latest) shift--;
+  return { start: addDays(start, shift), end };
+};
+
 /**
  * Sürüklenen görevin yeni aralığı. Taşımada başlangıç ızgaraya ve çalışma saatine oturur, süre korunur;
- * boyutlandırmada yalnız tutulan kenar değişir.
+ * boyutlandırmada yalnız tutulan kenar değişir. `snap: "day"` saatlere dokunmaz.
  */
 export const resolveDraggedRange = (options: {
   mode: Exclude<GanttTaskChangePayload["reason"], "update">;
@@ -1116,6 +1156,7 @@ export const resolveDraggedRange = (options: {
   calendar?: GanttWorkingCalendar;
 }): { start: Date; end: Date } => {
   const { mode, start, end, deltaMs, snap, minDurationMs, calendar } = options;
+  if (snap === "day") return resolveDraggedDays(options);
 
   if (mode === "resize-start") {
     const next = clampToWorkingTimeSameDay(snapDate(addMs(start, deltaMs), snap), calendar, "start");

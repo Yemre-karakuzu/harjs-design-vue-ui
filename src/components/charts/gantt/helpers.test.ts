@@ -79,6 +79,35 @@ test("moving a task keeps its duration across days off", () => {
   assert.deepEqual(starts, [2, 5, 5, 5]);
 });
 
+test("day snap shifts whole days and leaves the clock alone", () => {
+  // 5 Ocak 2026 pazartesi; görev günün başından 7 Ocak'ın sonuna kadar sürer
+  const base = {
+    start: new Date(2026, 0, 5),
+    end: new Date(2026, 0, 7, 23, 59),
+    snap: "day" as const,
+    minDurationMs: 15 * 60_000,
+  };
+  const drop = (mode: "move" | "resize-start" | "resize-end", days: number, from = base) =>
+    resolveDraggedRange({ ...from, mode, deltaMs: days * 24 * HOUR });
+
+  assert.deepEqual(drop("move", 1.2), { start: new Date(2026, 0, 6), end: new Date(2026, 0, 8, 23, 59) });
+  assert.deepEqual(drop("move", 0.3), { start: base.start, end: base.end });
+  assert.deepEqual(drop("resize-end", 1), { start: base.start, end: new Date(2026, 0, 8, 23, 59) });
+  assert.deepEqual(drop("resize-start", 1), { start: new Date(2026, 0, 6), end: base.end });
+
+  // Hafta sonu: başlangıç pazartesiye, bitiş cumaya gider
+  assert.deepEqual(drop("move", 5), { start: new Date(2026, 0, 12), end: new Date(2026, 0, 14, 23, 59) });
+  assert.deepEqual(drop("resize-end", 3), { start: base.start, end: new Date(2026, 0, 9, 23, 59) });
+
+  // Gece yarısında biten görev cumartesi 00:00'a uzayabilir
+  const midnight = { ...base, end: new Date(2026, 0, 8) };
+  assert.deepEqual(drop("resize-end", 2, midnight), { start: base.start, end: new Date(2026, 0, 10) });
+
+  // Kenarlar birbirini geçmez
+  assert.deepEqual(drop("resize-end", -10), { start: base.start, end: new Date(2026, 0, 5, 23, 59) });
+  assert.deepEqual(drop("resize-start", 10), { start: new Date(2026, 0, 7), end: base.end });
+});
+
 test("restoreSchedule keeps new tasks and other fields", () => {
   const before = [{ id: 1, name: "Old", start: "2026-10-01", end: "2026-10-02" }];
   const current = [
