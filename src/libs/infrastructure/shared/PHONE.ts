@@ -25,6 +25,22 @@ class PHONE {
     return result;
   };
 
+  /**
+   * Yazılan metni olduğu gibi verir; yalnız maskenin boşluğu silindiyse yanındaki rakamı da siler (Backspace öncekini,
+   * Delete sonrakini). Yoksa maske boşluğu geri ekler ve silme orada takılırdı.
+   */
+  public ReadTyped = (previous: string, next: string, forward: boolean = false): string => {
+    const digitsOf = (text: string) => text.replace(/\D/g, "");
+    if (next.length >= previous.length || digitsOf(next) !== digitsOf(previous)) return next;
+
+    let index = 0;
+    while (index < next.length && next[index] === previous[index]) index += 1;
+
+    const before = next.slice(0, index);
+    const after = next.slice(index);
+    return forward ? before + after.replace(/\d/, "") : before.replace(/\d(\D*)$/, "$1") + after;
+  };
+
   private GetMaskByCountry(countryCode?: string, length?: number): string {
     const masks = countryCode ? this.countryMasks[countryCode] : undefined;
 
