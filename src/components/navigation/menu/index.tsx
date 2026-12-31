@@ -23,7 +23,7 @@ const getThemeVars = (theme: IProps["theme"]): CSSProperties =>
   } as CSSProperties);
 
 const Menu = defineComponent(
-  (props: IProps) => {
+  (props: IProps, { emit }) => {
     // states
     const openMenus = ref<string[]>([]);
     const selectedKey = ref<string | null>(null);
@@ -54,6 +54,9 @@ const Menu = defineComponent(
       if (item.type !== "group") {
         selectedKey.value = key;
         writeSessionItem(SessionStorage.SelectedMenuItem, key);
+        emit("select", item);
+        // Mobilde Sider sayfanın üstünü kaplar; seçilen sayfa görünsün diye kapanır
+        sider?.closeOverlay();
         return;
       }
 
@@ -115,6 +118,7 @@ const Menu = defineComponent(
       variant: { default: "vertical" },
       theme: null,
     },
+    emits: { select: (_item: NavigationMenuProps) => true },
   },
 );
 

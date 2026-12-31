@@ -12,9 +12,11 @@ export interface IMenuItemProps {
   activate: (item: NavigationMenuProps) => void;
 }
 
-interface IProps extends HTMLAttributes {
+interface IProps extends Omit<HTMLAttributes, "onSelect"> {
   data: NavigationMenuProps[];
   variant?: MenuItemVariants;
+  /** Grup dışındaki bir öğe seçilince (`@select`) çalışır; zaten seçili olan öğe de bildirilir. */
+  onSelect?: (item: NavigationMenuProps) => void;
   theme?: {
     textColor?: string;
     iconColor?: string;

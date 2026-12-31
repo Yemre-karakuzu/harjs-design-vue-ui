@@ -63,7 +63,7 @@ import Wizard from "./components/navigation/wizard";
 
 // Layout
 import GridSystem from "./components/layout/grid-system";
-import Layout from "./components/layout/layout";
+import Layout, { useLayoutSider } from "./components/layout/layout";
 import Splitter, { useSplitter } from "./components/layout/splitter";
 
 import Icon from "./components/icons";
@@ -147,6 +147,7 @@ export {
   NotificationProvider,
   LoadingProvider,
   useLayout,
+  useLayoutSider,
   useNotification,
   useConfirm,
   useLoading,
