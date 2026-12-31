@@ -17,7 +17,7 @@
   }
 
   &:not(.is-connectable) {
-    .port {
+    .nodes > .node > .port {
       visibility: hidden;
       pointer-events: none;
     }
@@ -31,7 +31,7 @@
   }
 
   &:not(.is-draggable) {
-    .node {
+    .nodes > .node {
       cursor: default;
 
       &:active {
@@ -126,7 +126,7 @@
         position: relative;
         z-index: 1;
 
-        .node {
+        > .node {
           position: absolute;
           width: max-content;
           height: max-content;

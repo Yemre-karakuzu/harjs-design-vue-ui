@@ -1,11 +1,9 @@
-.har-row,
-.row {
+.har-row {
   display: flex;
   flex-flow: row wrap;
   margin-top: calc(var(--space-12) * -1);
   margin-left: calc(var(--space-12) * -1);
 
-  &:has(+ .row),
   &:has(+ .har-row) {
     margin-bottom: var(--space-12);
   }
@@ -25,8 +23,7 @@
 }
 
 @media (width <= 575px) {
-  .har-row,
-  .row {
+  .har-row {
     > .col {
       min-width: 100%;
     }

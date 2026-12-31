@@ -1,4 +1,4 @@
-:is(.har-row, .row) > [class*="col"] {
+.har-row > [class*="col"] {
   &.left,
   &.center,
   &.right {

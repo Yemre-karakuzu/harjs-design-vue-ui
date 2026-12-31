@@ -1,4 +1,4 @@
-:is(.har-row, .row) {
+.har-row {
   > [class*="col-"] {
     flex: 0 0 calc(100% * var(--har-span) / 12);
     max-width: calc(100% * var(--har-span) / 12);
