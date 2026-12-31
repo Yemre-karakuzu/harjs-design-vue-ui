@@ -1,13 +1,18 @@
-import { defineComponent, nextTick, shallowRef, watch } from "vue";
+import { defineComponent, nextTick, ref, shallowRef, useId, watch } from "vue";
 import type { ComponentPublicInstance } from "vue";
 import type IProps from "./IProps";
 import type { IInputExposed } from "../IProps";
 import Input from "../Input";
 import Flex from "../../../layout/grid-system/flex/Flex";
+import useValidationScroll from "../../../../libs/core/application/hooks/useValidationScroll";
+
+// Bildirilmeyen boolean nitelik şablonda boş metin olarak gelir
+const isRequired = (value: unknown) => value !== undefined && value !== false;
 
 const Pin = defineComponent(
   (props: IProps, { attrs, emit }) => {
     // refs
+    const _pin = ref<HTMLDivElement | null>(null);
     const _inputs = new Map<number, IInputExposed>();
 
     // methods
@@ -16,6 +21,10 @@ const Pin = defineComponent(
 
     // states
     const digits = shallowRef(toDigits(props.modelValue));
+
+    // hooks
+    const generatedId = useId();
+    useValidationScroll(_pin, () => props.validation);
 
     // methods
     const setInput = (index: number) => (instance: Element | ComponentPublicInstance | null) => {
@@ -106,18 +115,24 @@ const Pin = defineComponent(
     return () => {
       // variables
       const { id, autofocus, ...attributes } = attrs;
+      const { label, validation } = props;
+      const inputId = (id as string | undefined) ?? generatedId;
+      const labelId = `${generatedId}-label`;
+      const errorId = `${generatedId}-error`;
 
-      return (
-        <Flex gap="var(--space-10)" alignItems="center" justifyContent="center">
+      // Etiket ve hata metni kutuların değil, kodun tamamınındır; bir kez yazılır
+      const field = (
+        <Flex gap="var(--space-10)" alignItems="center" justifyContent={label ? "flex-start" : "center"}>
           {() =>
             digits.value.map((digit, index) => (
               <Input
                 key={index}
                 {...attributes}
                 ref={setInput(index)}
-                id={index === 0 ? (id as string | undefined) : undefined}
+                id={index === 0 ? inputId : undefined}
                 autofocus={index === 0 && autofocus !== undefined && autofocus !== false ? true : undefined}
                 class={["pin-input", attributes.class]}
+                color={validation?.text ? "red" : props.color}
                 disabled={props.disabled}
                 placeholder={digit === "" ? (props.placeholder ?? "○") : undefined}
                 modelValue={digit}
@@ -133,13 +148,48 @@ const Pin = defineComponent(
           }
         </Flex>
       );
+
+      return (
+        <div
+          ref={_pin}
+          class={["har-input-pin", { "har-input-field": label }]}
+          role="group"
+          aria-labelledby={label ? labelId : undefined}
+          aria-describedby={validation?.text ? errorId : undefined}
+        >
+          {label ? (
+            <label id={labelId} class="har-input-label" for={inputId}>
+              {label}
+              {validation || isRequired(attributes.required) ? (
+                <span class="required" aria-hidden="true">
+                  {" *"}
+                </span>
+              ) : null}
+            </label>
+          ) : null}
+          {field}
+          {validation?.text ? (
+            <span id={errorId} class="har-validation-text">
+              {validation.text}
+            </span>
+          ) : null}
+        </div>
+      );
     };
   },
   {
     name: "Input.Pin",
     // Nitelikler kök yerine her kutuya gider
     inheritAttrs: false,
-    props: { character: null, modelValue: null, placeholder: null, disabled: Boolean },
+    props: {
+      character: null,
+      modelValue: null,
+      label: null,
+      color: null,
+      placeholder: null,
+      validation: null,
+      disabled: Boolean,
+    },
     emits: { "update:modelValue": (_value: string) => true },
   },
 );

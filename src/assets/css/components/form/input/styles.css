@@ -235,6 +235,18 @@
   }
 }
 
+/* Kod alanı: hata metni kutuların altında bir kez yazılır */
+.har-input-pin > .har-validation-text {
+  display: block;
+  margin-top: var(--space-4);
+  text-align: center;
+
+  /* Etiketli alanda kutular sola yaslanır; hata metni de onları izler */
+  .har-input-pin.har-input-field > & {
+    text-align: start;
+  }
+}
+
 /* Floating label'daki zorunluluk işareti */
 .har-input-wrapper > .har-input > label > .required {
   color: var(--color-text-danger);
