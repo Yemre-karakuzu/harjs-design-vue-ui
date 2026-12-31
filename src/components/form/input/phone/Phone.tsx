@@ -11,6 +11,7 @@ const Phone = defineComponent(
   (props: IProps, { emit, expose }) => {
     // refs
     const _input = ref<IInputExposed | null>(null);
+    let _forward = false;
 
     // states
     const text = ref(String(props.modelValue ?? props.defaultValue ?? ""));
@@ -25,6 +26,7 @@ const Phone = defineComponent(
 
     // variables
     const selected = computed(() => props.options?.find((option) => option.value === code.value));
+    const formatted = computed(() => PHONE.FormatByMask(selected.value?.value as string, text.value));
 
     // methods
     const handleClick = () => {
@@ -33,9 +35,15 @@ const Phone = defineComponent(
       input?.setSelectionRange(caret, caret + 1);
     };
 
+    // Delete tuşu Backspace'ten yalnız bu olayda ayrılır; Input değeri bildirmeden önce çalışır
+    const handleInput = (event: Event) => {
+      _forward = (event as InputEvent).inputType === "deleteContentForward";
+    };
+
     const handleChange = (value: string) => {
-      text.value = value;
-      emit("update:modelValue", value as never);
+      const next = PHONE.ReadTyped(formatted.value, value, _forward);
+      text.value = next;
+      emit("update:modelValue", next as never);
     };
 
     const handleSelect = (option: Option | undefined) => {
@@ -65,7 +73,8 @@ const Phone = defineComponent(
         style={props.options ? undefined : { borderRadius: "var(--radius-4)" }}
         disabled={props.disabled}
         validation={props.validation}
-        modelValue={PHONE.FormatByMask(selected.value?.value as string, text.value)}
+        modelValue={formatted.value}
+        onInput={handleInput}
         onUpdate:modelValue={handleChange}
         onClick={handleClick}
       >
