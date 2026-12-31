@@ -44,7 +44,20 @@ test("getConicGradient dilimleri ardışık aralıklara dizer", () => {
   );
 
   assert.match(gradient ?? "", /var\(--yellow-300\) 0% 25%/);
-  assert.match(gradient ?? "", /var\(--yellow-400\) 25% 100%/);
+  assert.match(gradient ?? "", /var\(--green-700\) 25% 100%/);
+});
+
+test("getSlices veride verilen rengi kullanır, ötekilerin sırasını bozmaz", () => {
+  const slices = getSlices([
+    { value: 1, text: "Palet", color: "blue" },
+    { value: 1, text: "CSS", color: "#123456" },
+    { value: 1, text: "Sıradaki" },
+  ]);
+  const defaults = getSlices(Array.from({ length: 3 }, (_, index) => ({ value: 1, text: `Öğe ${index}` })));
+
+  assert.equal(slices[0].background, "var(--blue-600)");
+  assert.equal(slices[1].background, "#123456");
+  assert.equal(slices[2].background, defaults[2].background);
 });
 
 test("formatPercent en çok bir ondalık gösterir", () => {
